@@ -112,9 +112,4 @@
         Condition="PlayModeName() == 'Endless'"
     />
 
-    <Layer
-        File="bpm.png"
-        Command="x,SCREEN_CENTER_X+(262-320);y,SCREEN_CENTER_Y+(251-240);diffusealpha,0;linear,.3;diffusealpha,1"
-    />
-
 </children></ActorFrame>

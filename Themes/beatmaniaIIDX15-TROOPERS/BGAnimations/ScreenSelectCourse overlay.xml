@@ -54,6 +54,54 @@
                 ArtEle:addy(12)
             end
         end"/>
+         
+        
+    #BPM DISPLAY
+        
+    <Layer
+        File="bpm.png"
+        Command="x,262;y,SCREEN_CENTER_Y+(251-240);diffusealpha,0;linear,.3;diffusealpha,1"
+        CurrentSongChangedMessageCommand="queuecommand,ActualUpdate"
+        ActualUpdateCommand="%function(self) 
+            self:finishtweening()
+            local BPMdisplay = SCREENMAN:GetTopScreen():GetChild('BPMDisplay')
+            if BPMdisplay then
+                local BPMTxtEle = BPMdisplay:GetChild('Text')
+                if BPMTxtEle:GetText() == '...' or BPMTxtEle:GetText() == 'Various' then
+                    self:x(262)
+                else
+                    self:x(262-(BPMTxtEle:GetWidth()-48))
+                end
+                self:hidden(0)
+            else
+                self:hidden(1)
+            end
+        end"
+    />
+    
+    <Layer
+        Type="BitmapText"
+        Font="../Numbers/BPMDisplay bpm"
+        Condition="FUCK_EXE"
+        Text=""
+        OnCommand="horizalign,right;x,SCREEN_CENTER_X+(340-320);y,SCREEN_CENTER_Y+(301-240);diffusealpha,0;sleep,0.2;decelerate,0.25;diffusealpha,1;shadowlength,1"
+        OffCommand=""
+        CurrentSongChangedMessageCommand="queuecommand,ActualUpdate"
+        ActualUpdateCommand="%function(self) 
+            self:finishtweening()
+            local BPMdisplay = SCREENMAN:GetTopScreen():GetChild('BPMDisplay')
+            if BPMdisplay then
+                local BPMtxt = BPMdisplay:GetChild('Text'):GetText()
+                if BPMtxt == '...' or BPMtxt == 'Various' then
+                    self:settext('--')
+                else
+                    self:settext(BPMtxt)
+                end
+            else
+                self:settext('')
+            end
+        end"/>
+        
     
     <Layer
         Type="BitmapText"

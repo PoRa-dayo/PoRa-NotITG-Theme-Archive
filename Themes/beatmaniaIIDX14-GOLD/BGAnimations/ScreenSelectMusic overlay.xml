@@ -83,6 +83,63 @@
             BMIIDX14Glob.YouShouldChangeThatShitNOW = false
         end"/>
         
+        
+    #BPM DISPLAY
+        
+    <Layer
+        File="bpm.png"
+        Command="x,262;y,SCREEN_CENTER_Y+(251-240);diffusealpha,0;linear,.3;diffusealpha,1"
+        SongUpdateMessageCommand="queuecommand,ActualUpdate"
+        ActualUpdateCommand="%function(self) 
+            self:finishtweening()
+            local ind = CurWheelIndex()
+            local song = GAMESTATE:GetCurrentSong()
+            local BPMdisplay = SCREENMAN:GetTopScreen():GetChild('BPMDisplay')
+            if song and BPMdisplay then
+                self:x(262-(BPMdisplay:GetChild('Text'):GetWidth()-48))
+                self:hidden(0)
+            elseif (not song) and IsRoulette(ind) then
+                self:x(262)
+                self:hidden(0)
+                self:sleep(0.05)
+                self:queuecommand('SongUpdate')
+            else
+                self:hidden(1)
+                self:sleep(0.1)
+                self:queuecommand('SongUpdate')
+            end
+        end"
+    />
+        
+    <Layer
+        Type="BitmapText"
+        Font="../Numbers/BPMDisplay bpm"
+        Condition="FUCK_EXE and (not GAMESTATE:IsCourseMode())"
+        Text=""
+        OnCommand="horizalign,right;x,SCREEN_CENTER_X+(340-320);y,SCREEN_CENTER_Y+(301-240);diffusealpha,0;sleep,0.2;decelerate,0.25;diffusealpha,1;shadowlength,1"
+        OffCommand=""
+        SongUpdateMessageCommand="queuecommand,ActualUpdate"
+        ActualUpdateCommand="%function(self) 
+            self:finishtweening()
+            local ind = CurWheelIndex()
+            local song = GAMESTATE:GetCurrentSong()
+            local BPMdisplay = SCREENMAN:GetTopScreen():GetChild('BPMDisplay')
+            if song and BPMdisplay then
+                self:hidden(0)
+                self:settext(BPMdisplay:GetChild('Text'):GetText())
+            elseif (not song) and IsRoulette(ind) then
+                self:settext(string.format('%03d', math.floor(BMIIDX14Glob.AllSongs[BMIIDX14Glob.Rand]:GetMinBPM())))
+                self:sleep(0.05)
+                self:queuecommand('SongUpdate')
+            else
+                self:settext('')
+                self:sleep(0.1)
+                self:queuecommand('SongUpdate')
+            end
+        end"/>
+        
+        
+        
     <Layer
         File="ScreenSelectMusic score frame p1"
         Condition="GAMESTATE:IsPlayerEnabled(PLAYER_1)"
@@ -192,27 +249,6 @@
                 end
             elseif IsRoulette(ind) then
                 self:settext(BMIIDX14Glob.AllSongs[BMIIDX14Glob.Rand]:GetDisplayArtist())
-                self:sleep(0.05)
-                self:queuecommand('SongUpdate')
-            else
-                self:settext('')
-                self:sleep(0.1)
-                self:queuecommand('SongUpdate')
-            end
-        end" />
-    <Layer
-        Type="BitmapText"
-        Font="../Numbers/BPMDisplay bpm"
-        Text=""
-        Condition="not GAMESTATE:IsCourseMode()"
-        OnCommand="x,SCREEN_CENTER_X+(340-320);y,SCREEN_CENTER_Y+(301-240);shadowlength,1;horizalign,right"
-        OffCommand=""
-        SongUpdateMessageCommand="%function(self)
-            self:finishtweening()
-            local ind = CurWheelIndex()
-            local song = GAMESTATE:GetCurrentSong()
-            if (not song) and IsRoulette(ind) then
-                self:settext(string.format('%03d', math.floor(BMIIDX14Glob.AllSongs[BMIIDX14Glob.Rand]:GetMinBPM())))
                 self:sleep(0.05)
                 self:queuecommand('SongUpdate')
             else
