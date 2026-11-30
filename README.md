@@ -432,7 +432,7 @@ Original theme by DJ.Tony (SM3.9). Ported and optimized for NotITG 4.9.1 by PoRa
 -Changed the music wheel starting animation to be more like the original IIDX, the selected music wheel item now moves slightly to the left like the original game, added an option to show banner on music wheel.\
 -Scroll bar in course/music select screen now behaves similarly to the original game.\
 -Converted the grade system to a 17-tier one.\
--Added the song subtitle to the song decision screen (ScreenStage).\
+-Added the song subtitle to the song decision screen (ScreenStage), and also changed the song info display animation to be like the one in Stepmania 5 DJ Troopers port.\
 -Noteskins now affect players 1-8, added Judgment Font and Hold Judgment customization options.\
 -Adjusted the layering of the gameplay UI to fit with NotITG's requirements.\
 -The Full Combo animation is no longer unused.\
@@ -471,8 +471,8 @@ Original theme by DJ.Tony (SM3.9). Ported and optimized for NotITG 4.9.1 by PoRa
 -Removed Free mode and Edit Courses from the game mode selection. Remade the Help page to be relevant for this port of the theme.
 
 <img width="200" alt="NotITG-v4 9 1_7sLszMBYCm" src="https://github.com/user-attachments/assets/a4544c3d-3db2-4cc2-a374-6e43a109fd62" />
-<img width="200" alt="NotITG-v4 9 1_GhrlklcEME" src="https://github.com/user-attachments/assets/ef135aaa-1669-4ef0-aac5-7b1736499504" />
-<img width="200" alt="NotITG-v4 9 1_iuGV52xL3Y" src="https://github.com/user-attachments/assets/ae1e99de-71b0-401b-afa2-fdca51693f04" />
+<img width="200" alt="NotITG-v4 9 1_DEPfmkZzl2" src="https://github.com/user-attachments/assets/f17211ac-912e-43fc-8868-808af1e0602f" />
+<img width="200" alt="NotITG-v4 9 1_6hbcipkMjg" src="https://github.com/user-attachments/assets/c70a5a2b-1781-4fae-a4fc-5900fb20210b" />
 <img width="200" alt="NotITG-v4 9 1_Xwb9m7zhP0" src="https://github.com/user-attachments/assets/b6c09fc2-9089-4d26-9d83-7fc74fb25e70" />
 <img width="200" alt="NotITG-v4 9 1_PrPC7Q23sf" src="https://github.com/user-attachments/assets/64a9581c-4409-4f70-81fb-521420a75007" />
 
