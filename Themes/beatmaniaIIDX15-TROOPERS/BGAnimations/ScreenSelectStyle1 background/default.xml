@@ -2,7 +2,7 @@
 
     <Layer
         File="CARD_BG.png"
-        Command="x,SCREEN_CENTER_X;y,SCREEN_CENTER_Y;zoomtowidth,SCREEN_WIDTH;zoomtoheight,SCREEN_HEIGHT;addy,-10;diffusealpha,0;linear,.4;addy,10;diffusealpha,1"
+        Command="x,SCREEN_CENTER_X;y,SCREEN_CENTER_Y;zoomtowidth,SCREEN_WIDTH;addy,-10;diffusealpha,0;linear,.4;addy,10;diffusealpha,1"
     />
 
     <Layer
@@ -12,7 +12,7 @@
 
     <Layer
         File="CARD_SEL_FRAME.png"
-        Command="x,SCREEN_CENTER_X;y,SCREEN_CENTER_Y+(61-240);zoomtowidth,SCREEN_WIDTH;zoomtoheight,SCREEN_HEIGHT;addy,10;diffusealpha,0;linear,.4;addy,-10;diffusealpha,1"
+        Command="x,SCREEN_CENTER_X;y,SCREEN_CENTER_Y+(61-240);zoomtowidth,SCREEN_WIDTH;addy,10;diffusealpha,0;linear,.4;addy,-10;diffusealpha,1"
     />
 
     <Layer

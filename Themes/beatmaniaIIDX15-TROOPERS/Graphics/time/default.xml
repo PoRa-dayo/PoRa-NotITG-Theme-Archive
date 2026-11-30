@@ -18,7 +18,7 @@
 
     <Layer
         File="TIME_LINE.png"
-        Command="x,SCREEN_WIDTH-(640-589);y,SCREEN_CENTER_Y+(101-240);cropright,1;sleep,0.5;linear,0.3;cropright,0"
+        Command="x,SCREEN_WIDTH-(640-633);y,SCREEN_CENTER_Y+(101-240);horizalign,right;zoomx,SCREEN_WIDTH/640;cropright,1;sleep,0.5;linear,0.3;cropright,0"
     />
 
     <Layer

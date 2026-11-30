@@ -9,7 +9,7 @@
             Meshes="boss.txt"
             Materials="boss.txt"
             Bones="boss.txt"
-            Command="x,SCREEN_CENTER_X;y,SCREEN_CENTER_Y;zoomz,5;zoomx,5000;zoomy,5000;addz,-1.5;rotationx,50;spin;effectmagnitude,0,30,0;linear,.5;addz,-5.5;backfacecull,1"
+            Command="x,SCREEN_CENTER_X;y,SCREEN_CENTER_Y;zoomz,5;zoomx,5000;zoomy,5000;addz,-1.5;rotationx,50;spin;effectmagnitude,0,30,0;linear,.5;addz,-5.5;cullmode,back"
             UseLightning="1"
         />
 

@@ -63,6 +63,18 @@ def build_command_string(effects):
 # ------------------------------------------------------------------
 
 with open(INPUT_FILE, "r", encoding="utf-8") as f:
+    # what stuff to replace the entire file first
+    content = f.read()
+    content = content.replace('"', "'")
+    content = content.replace('IsPlayerEnabled(1)', "GAMESTATE:IsPlayerEnabled(0)")
+    content = content.replace('IsPlayerEnabled(2)', "GAMESTATE:IsPlayerEnabled(1)")
+    content = content.replace('IsHumanPlayer(1)', "GAMESTATE:IsHumanPlayer(0)")
+    content = content.replace('IsHumanPlayer(2)', "GAMESTATE:IsHumanPlayer(1)")
+
+with open(INPUT_FILE, "w", encoding="utf-8") as f:
+    f.write(content)
+
+with open(INPUT_FILE, "r", encoding="utf-8") as f:
     lines = f.readlines()
 
 # ------------------------------------------------------------------
@@ -187,12 +199,12 @@ while i < len(lines):
                 elif value.lower() == "false":
                     effects[index] = ("clearzbuffer", "0")
 
-            # Change backfacecull names to numbers
+            # Change backfacecull to cullmode
             elif name == "backfacecull":
                 if value.lower() == "front":
-                    effects[index] = ("backfacecull", "0")
+                    effects[index] = ("cullmode", "back")
                 elif value.lower() == "back":
-                    effects[index] = ("backfacecull", "1")
+                    effects[index] = ("cullmode", "none")
 
             # Gather timing values
             elif name in ("linear", "accelerate", "decelerate", "sleep"):
@@ -338,7 +350,7 @@ for section in sections:
 
         if fov_value:
             xml.extend([
-                '    <ActorFrame OnCommand="%function(self)',
+                '    <Layer Type="ActorFrame" OnCommand="%function(self)',
             f'        self:fov(RealFOV({fov_value}))',
                 '    end"><children>',
                 ""
@@ -369,7 +381,7 @@ for section in sections:
         if fov_value:
             xml.extend([
                 "",
-                "    </children></ActorFrame>"
+                "    </children></Layer>"
             ])
 
         xml.append("")
