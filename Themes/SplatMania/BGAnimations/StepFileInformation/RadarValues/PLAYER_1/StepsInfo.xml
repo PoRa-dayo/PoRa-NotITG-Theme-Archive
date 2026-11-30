@@ -23,7 +23,7 @@
             Font="Splat2"
             Text="taps"
             Condition="GAMESTATE:IsPlayerEnabled(PLAYER_1)"
-            OnCommand="%function(self) self:horizalign('right') self:shadowlength(0) self:x(85) self:y(2) self:zoom(0.2) end"
+            OnCommand="%function(self) self:horizalign('right') self:shadowlength(0) self:x(85) self:y(1) self:zoom(0.2) end"
             StartUpdateTransitionP1MessageCommand="%function(self)
             self:stoptweening()
             self:sleep(0.02*1)
@@ -63,7 +63,7 @@
             Font="Splat2"
             Text="taps"
             Condition="GAMESTATE:IsPlayerEnabled(PLAYER_1)"
-            OnCommand="%function(self) self:horizalign('right') self:shadowlength(0) self:x(85) self:y(12) self:zoom(0.2) end"
+            OnCommand="%function(self) self:horizalign('right') self:shadowlength(0) self:x(85) self:y(11) self:zoom(0.2) end"
             StartUpdateTransitionP1MessageCommand="%function(self)
             self:stoptweening()
             self:sleep(0.02*2)
@@ -183,7 +183,7 @@
             Font="Splat2"
             Text="taps"
             Condition="GAMESTATE:IsPlayerEnabled(PLAYER_1)"
-            OnCommand="%function(self) self:horizalign('right') self:shadowlength(0) self:x(85) self:y(42) self:zoom(0.2) end"
+            OnCommand="%function(self) self:horizalign('right') self:shadowlength(0) self:x(85) self:y(41) self:zoom(0.2) end"
             StartUpdateTransitionP1MessageCommand="%function(self)
             self:stoptweening()
             self:sleep(0.02*5)

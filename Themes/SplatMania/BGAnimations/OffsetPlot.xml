@@ -19,7 +19,7 @@
     -- SC Info refers to the SC Title, Diff, Percent, Judgments, and its background.
     -- Early and Late refers to the Early (-180ms)/Late (+180ms) markers.
 	
-    P1AddX = 288
+    P1X = SCREEN_WIDTH-189
     if GAMESTATE:IsPlayerEnabled(PLAYER_1) then
         P1AddY = GAMESTATE:IsPlayerEnabled(PLAYER_2) and -125 or -15
     else
@@ -31,7 +31,7 @@
     SCHighlightYP1 = -64
     SCScrollBarAddXP1 = -27
     
-    P2AddX = -30
+    P2X = SCREEN_WIDTH-193
     if GAMESTATE:IsPlayerEnabled(PLAYER_2) then
         P2AddY = GAMESTATE:IsPlayerEnabled(PLAYER_1) and 95 or -15
     else
@@ -277,7 +277,7 @@
 	
 end"><children>
 	<!--xy,SCREEN_WIDTH*0.25-oplot_plotWidth/2,SCREEN_HEIGHT*0.5+56+oplot_plotHeight/2-->
-	<Layer Type="ActorFrame" OnCommand="xy,SCREEN_WIDTH*0.5-157+P1AddX,SCREEN_HEIGHT*0.5+72-14+P1AddY;hidden,1;zoom,P1Zoom;rotationz,P1Rotate"
+	<Layer Type="ActorFrame" OnCommand="xy,P1X,SCREEN_HEIGHT*0.5+72-14+P1AddY;hidden,1;zoom,P1Zoom;rotationz,P1Rotate"
 	StepP1LeftPressMessageCommand="%function(self)
 		local pn = 1
 		curcard[pn] = 0;
@@ -1113,7 +1113,7 @@ end"><children>
 
 	</children></Layer>
 	
-	<Layer Type="ActorFrame" OnCommand="xy,SCREEN_WIDTH*0.5+157+P2AddX,SCREEN_HEIGHT*0.5+72-14+P2AddY;hidden,1;zoom,P2Zoom;rotationz,P2Rotate"
+	<Layer Type="ActorFrame" OnCommand="xy,P2X,SCREEN_HEIGHT*0.5+72-14+P2AddY;hidden,1;zoom,P2Zoom;rotationz,P2Rotate"
 	StepP1RightPressMessageCommand="%function(self)
 		local pn = 2
 		curcard[pn] = 0;

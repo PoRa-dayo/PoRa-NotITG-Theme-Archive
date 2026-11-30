@@ -19,6 +19,7 @@
 		self:diffuse(0,0.52,0.52,1)
 		self:fadebottom(0.2)
 		self:fadetop(0.2)
+        self:faderight(0.01)
 		self:zoomx(5)
 		self:zoomy(3)
 		-- Aqui hacemos que el fondo se duplique por si mismo.

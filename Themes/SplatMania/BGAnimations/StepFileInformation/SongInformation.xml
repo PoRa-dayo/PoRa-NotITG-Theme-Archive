@@ -30,6 +30,8 @@
 		end"
 		OffCommand="linear,0.3;diffusealpha,0"
 		/>
+    
+    <Layer Type="ActorFrame" OnCommand="rotationy,-5;"><children>
 --song title
 		<Layer
 		Font="Paintball"
@@ -42,8 +44,6 @@
 		self:horizalign('left')
 		self:shadowlength(1)
 		self:maxwidth(450)
-		self:rotationy(-5)
-		self:rotationz(-1)
 		end"
 		OffCommand="linear,0.3;diffusealpha,0"
 		InitCommand="animate,0;playcommand,UpdateStart"
@@ -96,8 +96,6 @@
 		self:horizalign('left')
 		self:shadowlength(1)
 		self:maxwidth(450)
-		self:rotationy(-5)
-		self:rotationz(-1)
 		end"
 		OffCommand="linear,0.3;diffusealpha,0"
 		InitCommand="animate,0;playcommand,UpdateStart"
@@ -145,8 +143,6 @@
 		self:horizalign('left')
 		self:shadowlength(1)
 		self:maxwidth(SCREEN_WIDTH/1.5)
-		self:rotationy(-5)
-		self:rotationz(-1)
 		end"
 		OffCommand="linear,0.3;diffusealpha,0"
 		InitCommand="animate,0;playcommand,UpdateStart"
@@ -190,6 +186,9 @@
 			self:queuecommand('SlightUpdate')
 		end"
 		/>
+    </children></Layer>
+    
+    
 --background sprites
 		<Layer File="@ThemeFile('EcoInfoBG')"
 			OnCommand="%function(self)
@@ -316,6 +315,7 @@
 		/>
 --high score
         
+    <Layer Type="ActorFrame" OnCommand="rotationy,-7;rotationz,1;x,-10;y,-9"><children>
         <Layer
 		Font="Paintball"
 		Text="Record: "
@@ -327,8 +327,6 @@
 		self:horizalign('left')
 		self:shadowlength(1)
 		self:maxwidth(SCREEN_WIDTH/1.5)
-		self:rotationy(-4.5)
-		self:rotationz(-1)
 		end"
 		OffCommand="linear,0.3;diffusealpha,0"
 		InitCommand="animate,0;playcommand,UpdateStart"
@@ -366,13 +364,11 @@
             OnCommand="%function(self)
             
             self:x(183)
-            self:y(-7)
+            self:y(-10)
             self:zoom(.2)
             self:horizalign('left')
             self:shadowlength(1)
             self:maxwidth(SCREEN_WIDTH/1.5)
-            self:rotationy(-4.5)
-            self:rotationz(-1)
             end"
             OffCommand="linear,0.3;diffusealpha,0"
             InitCommand="animate,0;playcommand,UpdateStart"
@@ -436,13 +432,11 @@
             OnCommand="%function(self)
             
             self:x(230)
-            self:y(-3)
+            self:y(-10)
             self:zoom(.2)
             self:horizalign('left')
             self:shadowlength(1)
             self:maxwidth(SCREEN_WIDTH/1.5)
-            self:rotationy(-4.5)
-            self:rotationz(-1)
             end"
             OffCommand="linear,0.3;diffusealpha,0"
             InitCommand="animate,0;playcommand,UpdateStart"
@@ -492,6 +486,7 @@
                 end
             end"
 		/>
+    </children></Layer>
 
 
 
@@ -635,6 +630,7 @@
 		/>
         
 --the diff hints that show up to indicate easier/harder difficulties existing
+    <Layer Type="ActorFrame" OnCommand="rotationy,-5"><children>
         <Layer
             File="../diff_hint"
             Condition="GAMESTATE:IsPlayerEnabled(PLAYER_1)"
@@ -665,7 +661,7 @@
         <Layer
             File="../diff_hint"
             Condition="GAMESTATE:IsPlayerEnabled(PLAYER_2)"
-            OnCommand="zoom,0.5;x,255;y,140;diffuseshift;effectcolor1,0.5,0.5,0.5,0.5;effectcolor2,#FFFFFF"
+            OnCommand="zoom,0.5;x,260;y,150;diffuseshift;effectcolor1,0.5,0.5,0.5,0.5;effectcolor2,#FFFFFF"
             OffCommand="diffusealpha,1;accelerate,0.25;diffusealpha,0"
             CurrentStepsP2ChangedMessageCommand="%function(self)
                 if IsEasierDifficulty(PLAYER_2) then
@@ -678,7 +674,7 @@
         <Layer
             File="../diff_hint"
             Condition="GAMESTATE:IsPlayerEnabled(PLAYER_2)"
-            OnCommand="zoom,0.5;x,255;y,165;rotationz,180;diffuseshift;effectcolor1,0.5,0.5,0.5,0.5;effectcolor2,#FFFFFF"
+            OnCommand="zoom,0.5;x,260;y,175;rotationz,180;diffuseshift;effectcolor1,0.5,0.5,0.5,0.5;effectcolor2,#FFFFFF"
             OffCommand="diffusealpha,1;accelerate,0.25;diffusealpha,0"
             CurrentStepsP2ChangedMessageCommand="%function(self)
                 if IsHarderDifficulty(PLAYER_2) then
@@ -688,5 +684,6 @@
                 end
             end"
         />
+    </children></Layer>
 
 </children></ActorFrame>

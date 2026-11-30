@@ -31,6 +31,7 @@
 			OnCommand="%function(self)
 			self:addy(OffsetInc)
 			self:addx(-2000) self:decelerate(1) self:addx(2000)
+            self:rotationy(-5)
 			end"
 			OffCommand="%function(self) self:accelerate(1) self:addx(-2000) end"
 			/>

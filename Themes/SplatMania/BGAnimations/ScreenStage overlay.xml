@@ -1,3 +1,5 @@
+<!-- ScreenStage disappear anim is in ScreenGameplay overlay -->
+<!-- ScreenStage for Song 2+ in courses is in ScreenGameplay next course song, both appear and disappear anim -->
 <ActorFrame
 	InitCommand="%function(self)
 	ColorToMimic = {math.random(140,255)/255,math.random(140,255)/255,math.random(140,255)/255}
