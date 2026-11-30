@@ -60,22 +60,20 @@
         
     <Layer
         File="bpm.png"
-        Command="x,262;y,SCREEN_CENTER_Y+(251-240);diffusealpha,0;linear,.3;diffusealpha,1"
+        Command="x,SCREEN_CENTER_X+(262-320);y,SCREEN_CENTER_Y+(251-240);diffusealpha,0;linear,.3;diffusealpha,1"
         CurrentSongChangedMessageCommand="queuecommand,ActualUpdate"
         ActualUpdateCommand="%function(self) 
             self:finishtweening()
             local BPMdisplay = SCREENMAN:GetTopScreen():GetChild('BPMDisplay')
             if BPMdisplay then
                 local BPMTxtEle = BPMdisplay:GetChild('Text')
-                if BPMTxtEle:GetText() == '...' or BPMTxtEle:GetText() == 'Various' then
-                    self:x(262)
-                else
-                    self:x(262-(BPMTxtEle:GetWidth()-48))
-                end
                 self:hidden(0)
             else
                 self:hidden(1)
             end
+        end"
+        BPMLabelXUpdateMessageCommand="%function(self)
+            self:x(SCREEN_CENTER_X+(262-320)-((BMIIDX14Glob.BPMNumWidth or 0)-48))
         end"
     />
     
@@ -89,17 +87,26 @@
         CurrentSongChangedMessageCommand="queuecommand,ActualUpdate"
         ActualUpdateCommand="%function(self) 
             self:finishtweening()
-            local BPMdisplay = SCREENMAN:GetTopScreen():GetChild('BPMDisplay')
-            if BPMdisplay then
-                local BPMtxt = BPMdisplay:GetChild('Text'):GetText()
-                if BPMtxt == '...' or BPMtxt == 'Various' then
+            local BPMDisplayEle = SCREENMAN:GetTopScreen():GetChild('BPMDisplay')
+            if BPMDisplayEle then
+                local BPMText = BPMDisplayEle:GetChild('Text'):GetText()
+                local TargetInd = string.find(BPMText, '~', 1, true)
+                local MinNum = TargetInd and string.sub(BPMText, 1, TargetInd - 1) or BPMText
+                local MaxNum = TargetInd and string.sub(BPMText, TargetInd + 1) or ''
+                if (not tonumber(MinNum)) then
                     self:settext('--')
                 else
-                    self:settext(BPMtxt)
+                    if tonumber(MaxNum) then
+                        self:settext(string.format('%3d', MinNum) .. '~' .. string.format('%3d', MaxNum))
+                    else
+                        self:settext(string.format('%3d', MinNum))
+                    end
                 end
             else
                 self:settext('')
             end
+            BMIIDX14Glob.BPMNumWidth = math.max(48, self:GetWidth())
+            MESSAGEMAN:Broadcast('BPMLabelXUpdate')
         end"/>
         
     

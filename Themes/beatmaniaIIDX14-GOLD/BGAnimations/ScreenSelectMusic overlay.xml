@@ -88,7 +88,7 @@
         
     <Layer
         File="bpm.png"
-        Command="x,262;y,SCREEN_CENTER_Y+(251-240);diffusealpha,0;linear,.3;diffusealpha,1"
+        Command="x,SCREEN_CENTER_X+(262-320);y,SCREEN_CENTER_Y+(251-240);diffusealpha,0;linear,.3;diffusealpha,1"
         SongUpdateMessageCommand="queuecommand,ActualUpdate"
         ActualUpdateCommand="%function(self) 
             self:finishtweening()
@@ -96,10 +96,9 @@
             local song = GAMESTATE:GetCurrentSong()
             local BPMdisplay = SCREENMAN:GetTopScreen():GetChild('BPMDisplay')
             if song and BPMdisplay then
-                self:x(262-(BPMdisplay:GetChild('Text'):GetWidth()-48))
                 self:hidden(0)
             elseif (not song) and IsRoulette(ind) then
-                self:x(262)
+                self:x(SCREEN_CENTER_X+(262-320))
                 self:hidden(0)
                 self:sleep(0.05)
                 self:queuecommand('SongUpdate')
@@ -108,6 +107,9 @@
                 self:sleep(0.1)
                 self:queuecommand('SongUpdate')
             end
+        end"
+        BPMLabelXUpdateMessageCommand="%function(self)
+            self:x(SCREEN_CENTER_X+(262-320)-((BMIIDX14Glob.BPMNumWidth or 0)-48))
         end"
     />
         
@@ -123,12 +125,23 @@
             self:finishtweening()
             local ind = CurWheelIndex()
             local song = GAMESTATE:GetCurrentSong()
-            local BPMdisplay = SCREENMAN:GetTopScreen():GetChild('BPMDisplay')
-            if song and BPMdisplay then
-                self:hidden(0)
-                self:settext(BPMdisplay:GetChild('Text'):GetText())
+            local BPMDisplayEle = SCREENMAN:GetTopScreen():GetChild('BPMDisplay')
+            if song and BPMDisplayEle then
+                local BPMText = BPMDisplayEle:GetChild('Text'):GetText()
+                local TargetInd = string.find(BPMText, '~', 1, true)
+                local MinNum = TargetInd and string.sub(BPMText, 1, TargetInd - 1) or BPMText
+                local MaxNum = TargetInd and string.sub(BPMText, TargetInd + 1) or ''
+                if (not tonumber(MinNum)) then
+                    self:settext('--')
+                else
+                    if tonumber(MaxNum) then
+                        self:settext(string.format('%3d', MinNum) .. '~' .. string.format('%3d', MaxNum))
+                    else
+                        self:settext(string.format('%3d', MinNum))
+                    end
+                end
             elseif (not song) and IsRoulette(ind) then
-                self:settext(string.format('%03d', math.floor(BMIIDX14Glob.AllSongs[BMIIDX14Glob.Rand]:GetMinBPM())))
+                self:settext(string.format('%3d', math.floor(BMIIDX14Glob.AllSongs[BMIIDX14Glob.Rand]:GetMinBPM())))
                 self:sleep(0.05)
                 self:queuecommand('SongUpdate')
             else
@@ -136,6 +149,8 @@
                 self:sleep(0.1)
                 self:queuecommand('SongUpdate')
             end
+            BMIIDX14Glob.BPMNumWidth = math.max(48, self:GetWidth())
+            MESSAGEMAN:Broadcast('BPMLabelXUpdate')
         end"/>
         
         

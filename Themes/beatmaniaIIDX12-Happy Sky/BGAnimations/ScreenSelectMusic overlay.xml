@@ -122,7 +122,7 @@
                 self:hidden(0)
                 self:settext(math.floor(song:GetMinBPM()))
             elseif (not song) and IsRoulette(ind) then
-                self:settext(string.format('%03d', math.floor(BMIIDX12Glob.AllSongs[BMIIDX12Glob.Rand]:GetMinBPM())))
+                self:settext(math.floor(BMIIDX12Glob.AllSongs[BMIIDX12Glob.Rand]:GetMinBPM()))
                 self:sleep(0.05)
                 self:queuecommand('SongUpdate')
             else
