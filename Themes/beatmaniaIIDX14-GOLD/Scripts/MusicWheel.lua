@@ -1,7 +1,7 @@
 --shit code warning
 
 --The behavior of the MusicWheel is weird. In this theme it starts off as a normal ActorFrame with 21 MusicWheelItems in it.
---The names of the groups and songs go from 1 to 21 like what you see on-screen, simple.
+--The wheel items' indices go from 1 to 21, but...
 --Let's say you start off at index 11 at the middle and your currently selected song is Mirin Template, and the song below you is Blacksphere.
 --But as you move the cursor, your position index on the MusicWheel changes, but the entire wheel itself does not update to what you see on-screen.
 --You just simply moved on to index 12, but 11th item in MusicWheel is still Mirin Template, and the 12th one is still Blacksphere.
@@ -469,6 +469,9 @@ end
 
 function UpdateWheelSelection()
     local CWI = CurWheelIndex()
+    if BMIIDX14Glob.SelectedWheelItems[CWI] then
+        return
+    end
     for ind = 1,#BMIIDX14Glob.MusicWheelList do
         if BMIIDX14Glob.SelectedWheelItems[ind] and ind ~= CWI then
             WheelDeselectItem(ind)

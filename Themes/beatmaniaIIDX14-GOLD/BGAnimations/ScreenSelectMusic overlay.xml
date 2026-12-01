@@ -32,7 +32,7 @@
     ScrollCommand="%function(self)
         if BMIIDX14Glob.ScrollUpdateNOW then
             MESSAGEMAN:Broadcast('UpdateScrollThumb')
-            self:sleep(0.1)
+            self:sleep(0.01)
             self:queuecommand('UpdateScroll')
             self:queuecommand('WheelSelect')
         end
