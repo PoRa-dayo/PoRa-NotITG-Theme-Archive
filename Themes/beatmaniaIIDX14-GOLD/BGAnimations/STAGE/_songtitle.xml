@@ -5,12 +5,12 @@
         Font="songtitle 16px"
         Text=""
         Condition="not GAMESTATE:IsCourseMode()"
-        InitCommand="x,SCREEN_CENTER_X;y,SCREEN_CENTER_Y-54;shadowlength,0;maxwidth,380;queuecommand,Update"
+        InitCommand="x,SCREEN_CENTER_X;y,SCREEN_CENTER_Y-64;shadowlength,0;maxwidth,380;queuecommand,Update"
         OnCommand="%function(self)
             self:diffusealpha(1)
 			self:zoom(1)
-			self:linear(.25)
-			self:zoom(2)
+			self:linear(.55)
+			self:zoom(3)
 			self:diffusealpha(0)
         end"
         OffCommand=""
@@ -26,13 +26,13 @@
         Font="songtitle 16px"
         Text=""
         Condition="not GAMESTATE:IsCourseMode()"
-        InitCommand="blend,add;x,SCREEN_CENTER_X;y,SCREEN_CENTER_Y-54;shadowlength,0;maxwidth,380;queuecommand,Update"
+        InitCommand="blend,add;x,SCREEN_CENTER_X;y,SCREEN_CENTER_Y-64;shadowlength,0;maxwidth,380;queuecommand,Update"
         OnCommand="%function(self)
             self:diffusealpha(.5)
 			self:zoom(1.8)
-			self:linear(.15)
+			self:linear(.25)
 			self:zoom(1.4)
-			self:linear(.2)
+			self:linear(.3)
 			self:zoom(1)
 			self:linear(.05)
 			self:diffusealpha(0)
@@ -54,11 +54,11 @@
         Font="songtitle 16px"
         Text=""
         Condition="not GAMESTATE:IsCourseMode()"
-        InitCommand="blend,add;x,SCREEN_CENTER_X;y,SCREEN_CENTER_Y-54;shadowlength,0;maxwidth,380;queuecommand,Update"
+        InitCommand="blend,add;x,SCREEN_CENTER_X;y,SCREEN_CENTER_Y-64;shadowlength,0;maxwidth,380;queuecommand,Update"
         OnCommand="%function(self)
 			self:diffusealpha(.2)
 			self:zoom(3)
-			self:linear(.3)
+			self:linear(.4)
 			self:zoom(1.8)
 			self:linear(1)
 			self:diffusealpha(0)
@@ -76,13 +76,13 @@
         Font="songtitle 16px"
         Text=""
         Condition="not GAMESTATE:IsCourseMode()"
-        InitCommand="x,SCREEN_CENTER_X;y,SCREEN_CENTER_Y-54;shadowlength,0;maxwidth,380;queuecommand,Update"
+        InitCommand="x,SCREEN_CENTER_X;y,SCREEN_CENTER_Y-64;shadowlength,0;maxwidth,380;queuecommand,Update"
         OnCommand="%function(self)
             self:diffusealpha(0)
 			self:zoom(1.6)
-			self:linear(.25)
+			self:linear(.55)
 			self:zoom(1)
-			self:diffusealpha(1)
+			self:diffusealpha(0.5)
 			self:sleep(.15)
 			self:diffusealpha(0)
         end"
@@ -99,11 +99,11 @@
         Font="songtitle 16px"
         Text=""
         Condition="not GAMESTATE:IsCourseMode()"
-        InitCommand="blend,add;x,SCREEN_CENTER_X;y,SCREEN_CENTER_Y-54;shadowlength,0;maxwidth,380;queuecommand,Update"
+        InitCommand="blend,add;x,SCREEN_CENTER_X;y,SCREEN_CENTER_Y-64;shadowlength,0;maxwidth,380;queuecommand,Update"
         OnCommand="%function(self)
             self:diffusealpha(1)
 			self:zoom(2.4)
-			self:linear(.2)
+			self:linear(.5)
 			self:zoom(1)
 			self:linear(.05)
 			self:diffusealpha(0)
@@ -125,9 +125,9 @@
         Font="songtitle 16px"
         Text=""
         Condition="not GAMESTATE:IsCourseMode()"
-        InitCommand="x,SCREEN_CENTER_X;y,SCREEN_CENTER_Y-54;shadowlength,0;maxwidth,380;queuecommand,Update"
+        InitCommand="x,SCREEN_CENTER_X;y,SCREEN_CENTER_Y-64;shadowlength,0;maxwidth,380;queuecommand,Update"
         OnCommand="%function(self)
-            self:y(SCREEN_CENTER_Y-54)
+            self:y(SCREEN_CENTER_Y-64)
 			self:diffusealpha(0)
 			self:sleep(.3)
 			self:zoom(1)
@@ -135,7 +135,7 @@
 			self:sleep(2.1)
 			self:decelerate(.7)
 			self:zoom(.8)
-			self:y(SCREEN_CENTER_Y-42)
+			self:y(SCREEN_CENTER_Y-52)
         end"
         OffCommand=""
         UpdateCommand="%function(self)
@@ -150,9 +150,9 @@
         Font="songtitle 16px"
         Text=""
         Condition="not GAMESTATE:IsCourseMode()"
-        InitCommand="x,SCREEN_CENTER_X;y,SCREEN_CENTER_Y-54;shadowlength,0;maxwidth,380;queuecommand,Update"
+        InitCommand="x,SCREEN_CENTER_X;y,SCREEN_CENTER_Y-64;shadowlength,0;maxwidth,380;queuecommand,Update"
         OnCommand="%function(self)
-            self:y(SCREEN_CENTER_Y-54)
+            self:y(SCREEN_CENTER_Y-64)
 			self:diffusealpha(0)
 			self:zoom(1)
 			self:sleep(2.4)
@@ -160,7 +160,7 @@
 			self:decelerate(.7)
 			self:blend('add')
 			self:zoom(1.3)
-			self:y(SCREEN_CENTER_Y-68)
+			self:y(SCREEN_CENTER_Y-78)
         end"
         OffCommand=""
         UpdateCommand="%function(self)
@@ -175,9 +175,9 @@
         Font="songtitle 16px"
         Text=""
         Condition="not GAMESTATE:IsCourseMode()"
-        InitCommand="x,SCREEN_CENTER_X;y,SCREEN_CENTER_Y-54;shadowlength,0;maxwidth,380;queuecommand,Update"
+        InitCommand="x,SCREEN_CENTER_X;y,SCREEN_CENTER_Y-64;shadowlength,0;maxwidth,380;queuecommand,Update"
         OnCommand="%function(self)
-            self:y(SCREEN_CENTER_Y-54)
+            self:y(SCREEN_CENTER_Y-64)
 			self:diffusealpha(0)
 			self:zoom(1)
 			self:sleep(2.4)
@@ -185,7 +185,7 @@
 			self:decelerate(.7)
 			self:blend('add')
 			self:zoom(1.8)
-			self:y(SCREEN_CENTER_Y-94)
+			self:y(SCREEN_CENTER_Y-104)
         end"
         OffCommand=""
         UpdateCommand="%function(self)
@@ -202,9 +202,9 @@
         Font="artist 16px"
         Text="Subtitle"
         Condition="not GAMESTATE:IsCourseMode()"
-        InitCommand="x,SCREEN_CENTER_X;y,SCREEN_CENTER_Y-82;queuecommand,Update;zoom,0.6;shadowlength,0;maxwidth,380"
+        InitCommand="x,SCREEN_CENTER_X;y,SCREEN_CENTER_Y-92;queuecommand,Update;zoom,0.6;shadowlength,0;maxwidth,380"
         OnCommand="%function(self)
-            self:y(SCREEN_CENTER_Y-82)
+            self:y(SCREEN_CENTER_Y-92)
 			self:zoom(.6)
 			self:addy(-10)
 			self:diffusealpha(0)
@@ -215,7 +215,7 @@
 			self:sleep(2.05)
 			self:decelerate(.7)
 			self:zoom(.5)
-			self:y(SCREEN_CENTER_Y-66)
+			self:y(SCREEN_CENTER_Y-76)
         end"
         OffCommand=""
         UpdateCommand="%function(self)
@@ -230,16 +230,16 @@
         Font="artist 16px"
         Text="Subtitle"
         Condition="not GAMESTATE:IsCourseMode()"
-        InitCommand="x,SCREEN_CENTER_X;y,SCREEN_CENTER_Y-82;queuecommand,Update;zoom,0.6;shadowlength,0;maxwidth,380;blend,add"
+        InitCommand="x,SCREEN_CENTER_X;y,SCREEN_CENTER_Y-92;queuecommand,Update;zoom,0.6;shadowlength,0;maxwidth,380;blend,add"
         OnCommand="%function(self)
-            self:y(SCREEN_CENTER_Y-82)
+            self:y(SCREEN_CENTER_Y-92)
 			self:zoom(.6)
 			self:diffusealpha(0)
 			self:sleep(2.4)
 			self:diffusealpha(.4)
 			self:decelerate(.7)
 			self:zoom(1.2)
-			self:y(SCREEN_CENTER_Y-107)
+			self:y(SCREEN_CENTER_Y-117)
         end"
         OffCommand=""
         UpdateCommand="%function(self)
@@ -254,16 +254,16 @@
         Font="artist 16px"
         Text="Subtitle"
         Condition="not GAMESTATE:IsCourseMode()"
-        InitCommand="x,SCREEN_CENTER_X;y,SCREEN_CENTER_Y-82;queuecommand,Update;zoom,0.6;shadowlength,0;maxwidth,380;blend,add"
+        InitCommand="x,SCREEN_CENTER_X;y,SCREEN_CENTER_Y-92;queuecommand,Update;zoom,0.6;shadowlength,0;maxwidth,380;blend,add"
         OnCommand="%function(self)
-            self:y(SCREEN_CENTER_Y-82)
+            self:y(SCREEN_CENTER_Y-92)
 			self:zoom(.6)
 			self:diffusealpha(0)
 			self:sleep(2.4)
 			self:diffusealpha(.4)
 			self:decelerate(.7)
 			self:zoom(1.7)
-			self:y(SCREEN_CENTER_Y-149)
+			self:y(SCREEN_CENTER_Y-159)
         end"
         OffCommand=""
         UpdateCommand="%function(self)
@@ -279,9 +279,9 @@
         Font="artist 16px"
         Text="Artist"
         Condition="not GAMESTATE:IsCourseMode()"
-        InitCommand="x,SCREEN_CENTER_X;y,SCREEN_CENTER_Y-15;zoom,0.6;shadowlength,0;maxwidth,380;queuecommand,Update"
+        InitCommand="x,SCREEN_CENTER_X;y,SCREEN_CENTER_Y-25;zoom,0.6;shadowlength,0;maxwidth,380;queuecommand,Update"
         OnCommand="%function(self)
-            self:y(SCREEN_CENTER_Y-15)
+            self:y(SCREEN_CENTER_Y-25)
 			self:zoom(.6)
 			self:addy(10)
 			self:diffusealpha(0)
@@ -292,7 +292,7 @@
 			self:sleep(2.05)
 			self:decelerate(.7)
 			self:zoom(.4)
-			self:y(SCREEN_CENTER_Y-16)
+			self:y(SCREEN_CENTER_Y-26)
         end"
         OffCommand="accelerate,0.2;diffusealpha,0"
         UpdateCommand="%function(self)
@@ -307,9 +307,9 @@
         Font="artist 16px"
         Text="Artist"
         Condition="not GAMESTATE:IsCourseMode()"
-        InitCommand="x,SCREEN_CENTER_X;y,SCREEN_CENTER_Y-15;zoom,0.6;shadowlength,0;maxwidth,380;queuecommand,Update"
+        InitCommand="x,SCREEN_CENTER_X;y,SCREEN_CENTER_Y-25;zoom,0.6;shadowlength,0;maxwidth,380;queuecommand,Update"
         OnCommand="%function(self)
-            self:y(SCREEN_CENTER_Y-15)
+            self:y(SCREEN_CENTER_Y-25)
 			self:zoom(.6)
 			self:diffusealpha(0)
 			self:sleep(2.4)
@@ -317,7 +317,7 @@
 			self:decelerate(.7)
 			self:zoom(1)
             self:diffusealpha(0)
-			self:y(SCREEN_CENTER_Y-23)
+			self:y(SCREEN_CENTER_Y-33)
         end"
         OffCommand="accelerate,0.2;diffusealpha,0"
         UpdateCommand="%function(self)
@@ -332,9 +332,9 @@
         Font="artist 16px"
         Text="Artist"
         Condition="not GAMESTATE:IsCourseMode()"
-        InitCommand="x,SCREEN_CENTER_X;y,SCREEN_CENTER_Y-15;zoom,0.6;shadowlength,0;maxwidth,380;queuecommand,Update"
+        InitCommand="x,SCREEN_CENTER_X;y,SCREEN_CENTER_Y-25;zoom,0.6;shadowlength,0;maxwidth,380;queuecommand,Update"
         OnCommand="%function(self)
-            self:y(SCREEN_CENTER_Y-15)
+            self:y(SCREEN_CENTER_Y-25)
 			self:zoom(.6)
 			self:diffusealpha(0)
 			self:sleep(2.4)
@@ -342,7 +342,7 @@
 			self:decelerate(.7)
 			self:zoom(1.5)
             self:diffusealpha(0)
-			self:y(SCREEN_CENTER_Y-30)
+			self:y(SCREEN_CENTER_Y-40)
         end"
         OffCommand="accelerate,0.2;diffusealpha,0"
         UpdateCommand="%function(self)
