@@ -9,7 +9,7 @@
         OnCommand="%function(self)
             self:diffusealpha(1)
 			self:zoom(1)
-			self:linear(.55)
+			self:linear(.3)
 			self:zoom(3)
 			self:diffusealpha(0)
         end"
@@ -28,7 +28,7 @@
         Condition="not GAMESTATE:IsCourseMode()"
         InitCommand="blend,add;x,SCREEN_CENTER_X;y,SCREEN_CENTER_Y-54;shadowlength,0;maxwidth,380;queuecommand,Update"
         OnCommand="%function(self)
-            self:diffusealpha(.5)
+            self:diffusealpha(.3)
 			self:zoom(1.8)
 			self:linear(.25)
 			self:zoom(1.4)
@@ -82,7 +82,7 @@
 			self:zoom(1.6)
 			self:linear(.55)
 			self:zoom(1)
-			self:diffusealpha(0.5)
+			self:diffusealpha(0.3)
 			self:sleep(.15)
 			self:diffusealpha(0)
         end"
@@ -101,7 +101,7 @@
         Condition="not GAMESTATE:IsCourseMode()"
         InitCommand="blend,add;x,SCREEN_CENTER_X;y,SCREEN_CENTER_Y-54;shadowlength,0;maxwidth,380;queuecommand,Update"
         OnCommand="%function(self)
-            self:diffusealpha(1)
+            self:diffusealpha(0.5)
 			self:zoom(2.4)
 			self:linear(.5)
 			self:zoom(1)

@@ -64,6 +64,15 @@
         File="MUSIC_WAKU_BG.png"
         Command="x,SCREEN_CENTER_X;blend,add;texcoordvelocity,-.1,0;diffusealpha,0.8;y,SCREEN_CENTER_Y+(194-240);zoomy,0;sleep,.3;linear,.2;zoomy,1.05;linear,.1;zoomy,1"
     />
+    
+    <Layer
+        File="_songtitle"
+        Condition="not GAMESTATE:IsCourseMode()"
+    />
+    <Layer
+        File="course"
+        Condition="PlayModeName() == 'Nonstop' or PlayModeName() == 'Oni' or PlayModeName() == 'Endless'"
+    />
 
     <Layer
         File="../_white.png"
@@ -184,15 +193,6 @@
     <Layer
         File="SITE.png"
         Command="x,SCREEN_CENTER_X;y,SCREEN_CENTER_Y;blend,add;diffusealpha,0;sleep,2.4;diffusealpha,.6;linear,.4;zoom,1.8"
-    />
-    
-    <Layer
-        File="_songtitle"
-        Condition="not GAMESTATE:IsCourseMode()"
-    />
-    <Layer
-        File="course"
-        Condition="PlayModeName() == 'Nonstop' or PlayModeName() == 'Oni' or PlayModeName() == 'Endless'"
     />
 
     <Layer
