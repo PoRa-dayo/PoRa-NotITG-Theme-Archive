@@ -1,0 +1,7 @@
+<ActorFrame>
+	<children>
+        # Dummy layer to lock input for 1 second
+        <Layer OnCommand="diffusealpha,0;linear,0.8"/>
+		<Layer File="../_bfade in" />
+	</children>
+</ActorFrame>
