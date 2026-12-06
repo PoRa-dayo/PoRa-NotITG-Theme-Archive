@@ -592,6 +592,48 @@ function SelectMusicCheckScores()
     end
 end
 
+function SongTitle(self)
+    self:settext(' ')
+    if GAMESTATE:IsCourseMode() then
+        local course = GAMESTATE:GetCurrentCourse()
+        if course then
+            self:settext( course:GetDisplayFullTitle() )
+        end
+    else
+        local songg = GAMESTATE:GetCurrentSong()
+        if songg then
+            self:settext( songg:GetDisplayMainTitle() )
+        end
+    end
+end
+
+function GetStepsDescriptionText(n)
+	local steps = GAMESTATE:GetCurrentSteps(n)
+	if not steps then
+		text = ''
+	else
+		text = steps:GetDescription()
+	end
+	if string.lower(text) == 'blank' then text = '' end
+	return text
+end
+
+function GameplayDiffIcon(self, pn)
+    if pn==1 and not GAMESTATE:IsPlayerEnabled(PLAYER_1) then
+        self:hidden(1)
+        return
+    end
+    if pn==2 and not GAMESTATE:IsPlayerEnabled(PLAYER_2) then
+        self:hidden(1)
+        return
+    end
+    if GAMESTATE:GetCurrentSong() then
+        self:setstate(PDiff(pn-1)*2+(pn-1))
+    else
+        self:hidden(1)
+    end
+end
+
 
 
 function RainbowBGOption()

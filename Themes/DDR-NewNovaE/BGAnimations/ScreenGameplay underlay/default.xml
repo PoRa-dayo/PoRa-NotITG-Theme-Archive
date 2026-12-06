@@ -1,4 +1,63 @@
 <ActorFrame> <children>
+	<Layer
+		File="ScreenGameplay life frame"
+		OnCommand="x,SCREEN_CENTER_X;y,SCREEN_CENTER_Y+(37-240)"
+        OffCommand=""
+	/>
+	<Layer
+		File="ScreenGameplay score frame"
+		OnCommand="x,320;y,SCREEN_CENTER_Y+(442-240);cropright,0.5"
+        OffCommand=""
+	/>
+    <Layer
+		File="ScreenGameplay score frame"
+		OnCommand="x,SCREEN_WIDTH-320;y,SCREEN_CENTER_Y+(442-240);cropleft,0.5"
+        OffCommand=""
+	/>
+    <Layer
+		File="ScreenGameplay difficulty icons"
+        OnCommand="x,10000"
+		DiffP1NormalMessageCommand="%function(self)
+            self:sleep(0.1)
+            self:queuecommand('Update')
+            self:x(60)
+            self:y(426)
+            self:cropbottom(0.5)
+            self:animate(0)
+        end"
+        DiffP1ReverseMessageCommand="%function(self)
+            self:sleep(0.1)
+            self:queuecommand('Update')
+            self:x(60)
+            self:y(48)
+            self:croptop(0.5)
+            self:animate(0)
+        end"
+        CurrentSongChangedMessageCommand="sleep,0.1;queuecommand,Update"
+        UpdateCommand="%function(self) GameplayDiffIcon(self,1) end"
+	/>
+    <Layer
+		File="ScreenGameplay difficulty icons"
+		OnCommand="x,10000"
+		DiffP2NormalMessageCommand="%function(self)
+            self:sleep(0.1)
+            self:queuecommand('Update')
+            self:x(SCREEN_RIGHT-60)
+            self:y(426)
+            self:cropbottom(0.5)
+            self:animate(0)
+        end"
+        DiffP2ReverseMessageCommand="%function(self)
+            self:sleep(0.1)
+            self:queuecommand('Update')
+            self:x(SCREEN_RIGHT-60)
+            self:y(48)
+            self:croptop(0.5)
+            self:animate(0)
+        end"
+        CurrentSongChangedMessageCommand="sleep,0.1;queuecommand,Update"
+        UpdateCommand="%function(self) GameplayDiffIcon(self,2) end"
+	/>
     <ActorFrame
 		OnCommand="%function(self)
 			self:stopeffect()

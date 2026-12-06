@@ -1,9 +1,42 @@
 <ActorFrame><children>
-	<!-- This is only going to include the Score frames, since i let Sm do the rest -->
-	<Layer File="Frame.png" OnCommand="x,SCREEN_LEFT+110;y,SCREEN_CENTER_Y+(442-240)" />
-	<Layer File="Frame.png" OnCommand="zoomx,-1;x,SCREEN_RIGHT-110;y,SCREEN_CENTER_Y+(442-240)" />
-    
-    --FOR OFFSET PLOT AND ITS LIFE GRAPH: START
+    <Layer
+		Font="Common normal"
+		Text="Loading mods..."
+		Condition="GAMESTATE:IsPlayerEnabled(PLAYER_1)"
+		InitCommand="x,SCREEN_LEFT+30;y,SCREEN_CENTER_Y+230;zoom,0.5;horizalign,left;vertalign,bottom"
+		OnCommand="%function(self)
+            self:maxwidth(400)
+            self:sleep(0.1)
+            self:queuecommand('GetModText')
+            self:shadowlength(0)
+		end"
+        OffCommand="linear,1;addy,100"
+		GetModTextCommand="%function(self)
+		self:settext( string.gsub(SCREENMAN:GetTopScreen():GetChild('PlayerOptionsP1'):GetText(), 'Overhead,', '' ) )
+		self:sleep(0.1)
+		self:queuecommand('GetModText')
+		end"
+		/>
+
+	<Layer
+		Font="Common normal"
+		Text="Loading mods..."
+		Condition="GAMESTATE:IsPlayerEnabled(PLAYER_2)"
+		InitCommand="x,SCREEN_RIGHT-30;y,SCREEN_CENTER_Y+230;zoom,0.5;horizalign,right;vertalign,bottom"
+		OnCommand="%function(self)
+            self:maxwidth(400)
+            self:sleep(0.1)
+            self:queuecommand('GetModText')
+            self:shadowlength(0)
+		end"
+        OffCommand="linear,1;addy,100"
+		GetModTextCommand="%function(self)
+		self:settext( string.gsub(SCREENMAN:GetTopScreen():GetChild('PlayerOptionsP2'):GetText(), 'Overhead,', '' ) )
+		self:sleep(0.1)
+		self:queuecommand('GetModText')
+		end"
+    />
+	--FOR OFFSET PLOT AND ITS LIFE GRAPH: START
 
 	<Layer Type="Quad"
 		InitCommand="hidden,1"

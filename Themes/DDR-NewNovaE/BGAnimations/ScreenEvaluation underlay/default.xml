@@ -1,0 +1,62 @@
+<ActorFrame InitCommand="%function(self)
+
+	local prof = PROFILEMAN:GetMachineProfile()
+	for pn=0,1 do
+		_G['uksrt_cached_highscore_'..pn] = 0
+		if GAMESTATE:IsPlayerEnabled(pn) then
+			local sco = prof:GetHighScoreForSongAndSteps( GAMESTATE:GetCurrentSong(), GAMESTATE:GetCurrentSteps(pn):GetDifficulty() )
+			if sco then
+				_G['uksrt_cached_highscore_'..pn] = math.floor(sco:GetPercentDP()*10000)/10000
+			end
+		end
+	end
+	
+end"> <children>
+	
+	<Layer Type="ActorFrame"
+		Condition="GAMESTATE:IsPlayerEnabled(PLAYER_1)"
+	> <children>
+		
+		<Layer 
+			File="ScreenEvaluation MachineRecord 01"
+			OnCommand="x,70;y,408;draworder,1;diffusealpha,0;sleep,1;queuecommand,Set;" 
+			OffCommand="linear,0.3;diffusealpha,0"
+            SetCommand="%function(self)
+				local pn = 0
+                local perc = math.floor(STATSMAN:GetCurStageStats():GetPlayerStageStats(pn):GetPercentDancePoints()*10000)/10000
+                if perc > _G['uksrt_cached_highscore_'..pn] then
+                    self:linear(0.7)
+                    self:diffusealpha(0.7)
+                    self:glowshift()
+                    self:spin()
+                    self:effectmagnitude(0,0,-65)
+                end
+			end"
+		/>
+	
+	</children> </Layer>
+
+	<Layer Type="ActorFrame"
+		Condition="GAMESTATE:IsPlayerEnabled(PLAYER_2)"
+	> <children>
+		
+		<Layer 
+			File="ScreenEvaluation MachineRecord 01"
+			OnCommand="x,SCREEN_WIDTH-70;y,408;draworder,1;diffusealpha,0;sleep,1;queuecommand,Set" 
+			OffCommand="linear,0.3;diffusealpha,0"
+            SetCommand="%function(self)
+				local pn = 1
+                local perc = math.floor(STATSMAN:GetCurStageStats():GetPlayerStageStats(pn):GetPercentDancePoints()*10000)/10000
+                if perc > _G['uksrt_cached_highscore_'..pn] then
+                    self:linear(0.7)
+                    self:diffusealpha(0.7)
+                    self:glowshift()
+                    self:spin()
+                    self:effectmagnitude(0,0,-65)
+                end
+			end"
+		/>
+
+	</children> </Layer>
+	
+</children> </ActorFrame>
