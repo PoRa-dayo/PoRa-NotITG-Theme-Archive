@@ -19,29 +19,29 @@
     -- SC Info refers to the SC Title, Diff, Percent, Judgments, and its background.
     -- Early and Late refers to the Early (-180ms)/Late (+180ms) markers.
 	
-    P1AddX = -36
-    P1AddY = -75
-    P1Zoom = 0.8
+    P1AddX = -47
+    P1AddY = -4
+    P1Zoom = 0.76
     SCHighlightAddHeightP1 = -13
     SCHighlightYP1 = -67
     SCScrollBarAddXP1 = 0
     
-    P2AddX = 36
-    P2AddY = -75
-    P2Zoom = 0.8
+    P2AddX = 47
+    P2AddY = -4
+    P2Zoom = 0.76
     SCHighlightAddHeightP2 = -13
     SCHighlightYP2 = -67
     SCScrollBarAddXP2 = 0
     
     SCInfoAddXP1 = 0
     SCInfoAddXP2 = 0
-    SCTitleZoom = 0.75*1.1
-    SCDiffZoom = 0.6*1.1
-    SCPercentZoom = 0.55*1.1
-    SCJudgeZoom = 0.5*1.1
-    SCTitleMaxWidth = 294/.75*.85
+    SCTitleZoom = 0.75
+    SCDiffZoom = 0.6
+    SCPercentZoom = 0.55*0.9
+    SCJudgeZoom = 0.5*0.9
+    SCTitleMaxWidth = 294/.75
     
-    EarlyLateZoom = 0.4*1.3
+    EarlyLateZoom = 0.4
     EarlyAddX = 0
     EarlyAddY = 5
     LateAddX = 0
@@ -190,7 +190,7 @@
 		if not yo then yo = 0 end
 		return -1*y/oplot_maxOffset*h/2 + yo
 	end
-    
+        
     function oplot_fitYnoOffset(y,h,yo)
 		if not h then h = oplot_plotHeight end
 		if not yo then yo = 0 end
@@ -351,15 +351,10 @@ end"><children>
 	
 		<!-- Background -->
 		<Layer Type="Quad" InitCommand="y,0;zoomto,BGWidth,112;diffuse,BGColorP1[1],BGColorP1[2],BGColorP1[3],BGColorP1[4]"
-        UpdateSpellDisplayP1MessageCommand="%function(self)
+		UpdateSpellDisplayP1MessageCommand="%function(self)
 			local pn = 1
-			if curcard[pn] == 0 then
-				self:zoomto(BGWidth,112)
-				self:y(0)
-			else
-				self:zoomto(BGWidth,176)
-				self:y(-30)
-			end
+			self:zoomto(BGWidth,176)
+			self:y(-30)
 		end"
 		/>
 		
@@ -708,15 +703,15 @@ end"><children>
 		end"
 		/>
 		
-		<Layer Var="oplot_s1_title" File="_shared1" Text="" />
-		<Layer Var="oplot_s1_diff" File="_shared1" Text="" />
-		<Layer Var="oplot_s1_perc" File="_shared1" Text="" />
-		<Layer Var="oplot_s1_1" File="_shared1" Text="" />
-		<Layer Var="oplot_s1_2" File="_shared1" Text="" />
-		<Layer Var="oplot_s1_3" File="_shared1" Text="" />
-		<Layer Var="oplot_s1_4" File="_shared1" Text="" />
-		<Layer Var="oplot_s1_5" File="_shared1" Text="" />
-		<Layer Var="oplot_s1_6" File="_shared1" Text="" />
+		<Layer Var="oplot_s1_title" File="_sg stroke" Text="" />
+		<Layer Var="oplot_s1_diff" File="_sg stroke" Text="" />
+		<Layer Var="oplot_s1_perc" File="_sg stroke" Text="" />
+		<Layer Var="oplot_s1_1" File="_sg stroke" Text="" />
+		<Layer Var="oplot_s1_2" File="_sg stroke" Text="" />
+		<Layer Var="oplot_s1_3" File="_sg stroke" Text="" />
+		<Layer Var="oplot_s1_4" File="_sg stroke" Text="" />
+		<Layer Var="oplot_s1_5" File="_sg stroke" Text="" />
+		<Layer Var="oplot_s1_6" File="_sg stroke" Text="" />
 		
 		<!-- Convert noterows to timestamps and plot dots -->
 		<Layer Type="Polygon" DrawMode="Quads" OnCommand="sleep,0.02;queuecommand,Make"
@@ -993,24 +988,24 @@ end"><children>
 		end"
 		UpdateSpellDisplayP1MessageCommand="hidden,curcard[1]"><children>
 			<Layer Type="Quad" InitCommand="xywh,0,0,2,oplot_plotHeight-4;diffusealpha,.2"/>
-			<Layer Type="BitmapText" File="_shared1" Text="R" InitCommand="xy,2,-oplot_plotHeight/3-6;diffusealpha,.2;vertalign,top;zoom,0.5;horizalign,left"/>
+			<Layer Type="BitmapText" File="_sg stroke" Text="R" InitCommand="xy,2,-oplot_plotHeight/3-6;diffusealpha,.2;vertalign,top;zoom,0.5;horizalign,left"/>
 		</children></Layer>
 
 		<!-- Early/late markers -->
-		<Layer Type="BitmapText" File="_shared1"
+		<Layer Type="BitmapText" File="_sg stroke"
 			OnCommand="xy,oplot_plotWidth/2+EarlyAddX,-oplot_plotHeight/2-6+EarlyAddY;shadowlength,0;zoom,EarlyLateZoom;diffusealpha,.2;horizalign,right;vertalign,top;queuecommand,DoText"
 			DoTextCommand="%function(self)
 				self:settext('Late (+'..oplot_maxOffset..'ms)')
 			end"
 		/>
-		<Layer Type="BitmapText" File="_shared1"
+		<Layer Type="BitmapText" File="_sg stroke"
 			OnCommand="xy,oplot_plotWidth/2+LateAddX,oplot_plotHeight/2-6+LateAddY;shadowlength,0;zoom,EarlyLateZoom;diffusealpha,.2;horizalign,right;vertalign,bottom;queuecommand,DoText"
 			DoTextCommand="%function(self)
 				self:settext('Early (-'..oplot_maxOffset..'ms)')
 			end"
 		/>
 		
-		<Layer Type="BitmapText" Text="" Font="_shared1"
+		<Layer Type="BitmapText" Text="" Font="_sg stroke"
 		UpdateSpellDisplayP1MessageCommand="%function(self)
 			local pn = 1
 			if curcard[pn] == 0 then
@@ -1038,7 +1033,7 @@ end"><children>
 			
 		end" />
 		
-		<Layer Type="BitmapText" Text="" Font="_shared1"
+		<Layer Type="BitmapText" Text="" Font="_sg stroke"
 		UpdateSpellDisplayP1MessageCommand="%function(self)
 			local pn = 1
 			if curcard[pn] == 0 then
@@ -1175,13 +1170,8 @@ end"><children>
 		<Layer Type="Quad" InitCommand="y,0;zoomto,BGWidth,112;diffuse,BGColorP2[1],BGColorP2[2],BGColorP2[3],BGColorP2[4]"
         UpdateSpellDisplayP2MessageCommand="%function(self)
 			local pn = 2
-			if curcard[pn] == 0 then
-				self:zoomto(BGWidth,112)
-				self:y(0)
-			else
-				self:zoomto(BGWidth,176)
-				self:y(-30)
-			end
+			self:zoomto(BGWidth,176)
+			self:y(-30)
 		end"
 		/>
 		
@@ -1537,15 +1527,15 @@ end"><children>
 		end"
 		/>
 		
-		<Layer Var="oplot_s2_title" File="_shared1" Text="" />
-		<Layer Var="oplot_s2_diff" File="_shared1" Text="" />
-		<Layer Var="oplot_s2_perc" File="_shared1" Text="" />
-		<Layer Var="oplot_s2_1" File="_shared1" Text="" />
-		<Layer Var="oplot_s2_2" File="_shared1" Text="" />
-		<Layer Var="oplot_s2_3" File="_shared1" Text="" />
-		<Layer Var="oplot_s2_4" File="_shared1" Text="" />
-		<Layer Var="oplot_s2_5" File="_shared1" Text="" />
-		<Layer Var="oplot_s2_6" File="_shared1" Text="" />
+		<Layer Var="oplot_s2_title" File="_sg stroke" Text="" />
+		<Layer Var="oplot_s2_diff" File="_sg stroke" Text="" />
+		<Layer Var="oplot_s2_perc" File="_sg stroke" Text="" />
+		<Layer Var="oplot_s2_1" File="_sg stroke" Text="" />
+		<Layer Var="oplot_s2_2" File="_sg stroke" Text="" />
+		<Layer Var="oplot_s2_3" File="_sg stroke" Text="" />
+		<Layer Var="oplot_s2_4" File="_sg stroke" Text="" />
+		<Layer Var="oplot_s2_5" File="_sg stroke" Text="" />
+		<Layer Var="oplot_s2_6" File="_sg stroke" Text="" />
 		
 		<!-- Convert noterows to timestamps and plot dots -->
 		<Layer Type="Polygon" DrawMode="Quads" OnCommand="sleep,0.02;queuecommand,Make"
@@ -1812,24 +1802,24 @@ end"><children>
 		end"
 		UpdateSpellDisplayP2MessageCommand="hidden,curcard[2]"><children>
 			<Layer Type="Quad" InitCommand="xywh,0,0,2,oplot_plotHeight;diffusealpha,.2"/>
-			<Layer Type="BitmapText" File="_shared1" Text="R" InitCommand="xy,2,-oplot_plotHeight/2-6;diffusealpha,.2;vertalign,top;zoom,0.5;horizalign,left"/>
+			<Layer Type="BitmapText" File="_sg stroke" Text="R" InitCommand="xy,2,-oplot_plotHeight/2-6;diffusealpha,.2;vertalign,top;zoom,0.5;horizalign,left"/>
 		</children></Layer>
 
 		<!-- Early/late markers -->
-		<Layer Type="BitmapText" File="_shared1"
+		<Layer Type="BitmapText" File="_sg stroke"
 			OnCommand="xy,oplot_plotWidth/2+EarlyAddX,-oplot_plotHeight/2-6+EarlyAddY;shadowlength,0;zoom,EarlyLateZoom;diffusealpha,.2;horizalign,right;vertalign,top;queuecommand,DoText"
 			DoTextCommand="%function(self)
 				self:settext('Late (+'..oplot_maxOffset..'ms)')
 			end"
 		/>
-		<Layer Type="BitmapText" File="_shared1"
+		<Layer Type="BitmapText" File="_sg stroke"
 			OnCommand="xy,oplot_plotWidth/2+LateAddX,oplot_plotHeight/2-6+LateAddY;shadowlength,0;zoom,EarlyLateZoom;diffusealpha,.2;horizalign,right;vertalign,bottom;queuecommand,DoText"
 			DoTextCommand="%function(self)
 				self:settext('Early (-'..oplot_maxOffset..'ms)')
 			end"
 		/>
 		
-		<Layer Type="BitmapText" Text="" Font="_shared1"
+		<Layer Type="BitmapText" Text="" Font="_sg stroke"
 		UpdateSpellDisplayP2MessageCommand="%function(self)
 			local pn = 2
 			if curcard[pn] == 0 then
@@ -1857,7 +1847,7 @@ end"><children>
 			
 		end" />
 		
-		<Layer Type="BitmapText" Text="" Font="_shared1"
+		<Layer Type="BitmapText" Text="" Font="_sg stroke"
 		UpdateSpellDisplayP2MessageCommand="%function(self)
 			local pn = 2
 			if curcard[pn] == 0 then

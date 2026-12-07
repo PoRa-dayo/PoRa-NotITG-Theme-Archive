@@ -1,4 +1,14 @@
 <ActorFrame> <children>
+    <Layer
+		Type="Quad"
+		OnCommand="%function(self) 
+            self:hidden(1)
+            self:queuecommand('Audio')
+        end"
+        AudioCommand="%function(self) 
+            AudioPlay('Common back')
+        end"
+	/>
 	<Layer
 		Type="Quad"
 		InitCommand="diffuse,#000000;stretchto,SCREEN_LEFT,SCREEN_TOP,SCREEN_RIGHT,SCREEN_BOTTOM"

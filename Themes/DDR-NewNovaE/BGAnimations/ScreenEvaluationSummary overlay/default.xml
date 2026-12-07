@@ -1,0 +1,6 @@
+<ActorFrame> <children>
+    <Layer OnCommand="hidden,1"
+    OffCommand="%function(self)
+        AudioPlay('_swoosh')
+    end"/>
+</children> </ActorFrame>

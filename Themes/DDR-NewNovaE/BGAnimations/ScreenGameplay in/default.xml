@@ -21,7 +21,7 @@
 	<Layer File="../_yourchoice.png" OnCommand="cropleft,0.2;cropright,0.2;x,SCREEN_CENTER_X;y,SCREEN_CENTER_Y+(-45-240);" />
 </children></Layer>
 
-	<Layer File="@'../ScreenStage overlay/stage '..GetStageText()" Condition="not GAMESTATE:IsCourseMode()" OnCommand="x,SCREEN_CENTER_X;y,SCREEN_CENTER_Y+10;" />
-	<Layer File="nonstop.png" Condition="GAMESTATE:IsCourseMode() and GAMESTATE:GetPlayMode() == 1" OnCommand="x,SCREEN_CENTER_X;y,SCREEN_CENTER_Y+10;" />
-	<Layer File="oni.png" Condition="GAMESTATE:IsCourseMode() and GAMESTATE:GetPlayMode() == 2" OnCommand="x,SCREEN_CENTER_X;y,SCREEN_CENTER_Y+10;" />
+	<Layer File="@'../ScreenStage overlay/stage '..GetStageText()" Condition="not GAMESTATE:IsCourseMode()" OnCommand="x,SCREEN_CENTER_X;y,SCREEN_CENTER_Y+10;diffusealpha,1;sleep,2;linear,0.1;diffusealpha,0" />
+	<Layer File="nonstop.png" Condition="GAMESTATE:IsCourseMode() and GAMESTATE:GetPlayMode() == 1" OnCommand="x,SCREEN_CENTER_X;y,SCREEN_CENTER_Y+10;diffusealpha,1;sleep,2;linear,0.1;diffusealpha,0" />
+	<Layer File="oni.png" Condition="GAMESTATE:IsCourseMode() and GAMESTATE:GetPlayMode() == 2" OnCommand="x,SCREEN_CENTER_X;y,SCREEN_CENTER_Y+10;diffusealpha,1;sleep,2;linear,0.1;diffusealpha,0" />
 </children></ActorFrame>
