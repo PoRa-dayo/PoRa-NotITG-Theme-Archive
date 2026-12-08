@@ -1,0 +1,13 @@
+<ActorFrame><children>
+    <Layer
+		File="music scroll background"
+		OnCommand="%function(self)
+            self:x(SCREEN_CENTER_X)
+            self:y(SCREEN_CENTER_Y)
+            if SCREEN_WIDTH>640 then
+                self:fadeleft(0.1)
+                self:faderight(0.1)
+            end
+		end"
+    />
+</children></ActorFrame>

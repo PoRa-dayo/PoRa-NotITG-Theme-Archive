@@ -636,11 +636,11 @@ end
 
 
 
-function RainbowBGOption()
-	local modList = {"OFF","ON"}
+function BGStyleOption()
+	local modList = {"NewNovaE","SuperNOVAE","Single Color"}
     
 	local Params = {
-		Name = "Rainbow BG",
+		Name = "BG Style",
 		LayoutType = "ShowAllInRow",
 		SelectType = "SelectOne",
 		OneChoiceForAllPlayers = true,
@@ -648,11 +648,11 @@ function RainbowBGOption()
 	}
     
     local loadFunc = function(self, list, pn)
-        if not PROFILEMAN:GetMachineProfile():GetSaved().NEWNOVAERainbowBG then
+        if not PROFILEMAN:GetMachineProfile():GetSaved().NEWNOVAEBGStyle then
             list[1] = true
-        elseif PROFILEMAN:GetMachineProfile():GetSaved().NEWNOVAERainbowBG then 
+        elseif PROFILEMAN:GetMachineProfile():GetSaved().NEWNOVAEBGStyle then 
             for ind, val in ipairs(modList) do
-                if ind == PROFILEMAN:GetMachineProfile():GetSaved().NEWNOVAERainbowBG then
+                if ind == PROFILEMAN:GetMachineProfile():GetSaved().NEWNOVAEBGStyle then
                     list[ind] = true
                 end
             end
@@ -664,7 +664,166 @@ function RainbowBGOption()
     local saveFunc = function(self, list, pn)
         for ind, val in ipairs(list) do
             if val then
-                PROFILEMAN:GetMachineProfile():GetSaved().NEWNOVAERainbowBG = ind
+                PROFILEMAN:GetMachineProfile():GetSaved().NEWNOVAEBGStyle = ind
+                MESSAGEMAN:Broadcast('BGCheck')
+                MESSAGEMAN:Broadcast('BGStyleChanged')
+            end
+        end
+    end
+    
+	return CreateOptionRow(Params, modList, loadFunc, saveFunc)
+end
+
+function BGSingleColorROption()
+	local modList = {"0","0.05","0.1","0.15","0.2","0.25","0.3","0.35","0.4","0.45","0.5","0.55","0.6","0.65","0.7","0.75","0.8","0.85","0.9","0.95","1"}
+    
+	local Params = {
+		Name = "BG Red",
+		LayoutType = "ShowAllInRow",
+		SelectType = "SelectOne",
+		OneChoiceForAllPlayers = true,
+        ExportOnChange = true,
+        EnabledForPlayers = IsBGSingleColor() and {PLAYER_1,PLAYER_2} or {},
+        ReloadRowMessages = { "BGStyleChanged" }
+	}
+    
+    local loadFunc = function(self, list, pn)
+        if not PROFILEMAN:GetMachineProfile():GetSaved().NEWNOVAEBGSingleColorR then
+            list[#list] = true
+        elseif PROFILEMAN:GetMachineProfile():GetSaved().NEWNOVAEBGSingleColorR then 
+            for ind, val in ipairs(modList) do
+                if ind == PROFILEMAN:GetMachineProfile():GetSaved().NEWNOVAEBGSingleColorR then
+                    list[ind] = true
+                end
+            end
+        else
+            list[1] = true
+        end
+    end
+
+    local saveFunc = function(self, list, pn)
+        for ind, val in ipairs(list) do
+            if val then
+                PROFILEMAN:GetMachineProfile():GetSaved().NEWNOVAEBGSingleColorR = ind
+                MESSAGEMAN:Broadcast('BGCheck')
+            end
+        end
+    end
+    
+	return CreateOptionRow(Params, modList, loadFunc, saveFunc)
+end
+
+function BGSingleColorGOption()
+	local modList = {"0","0.05","0.1","0.15","0.2","0.25","0.3","0.35","0.4","0.45","0.5","0.55","0.6","0.65","0.7","0.75","0.8","0.85","0.9","0.95","1"}
+    
+	local Params = {
+		Name = "BG Green",
+		LayoutType = "ShowAllInRow",
+		SelectType = "SelectOne",
+		OneChoiceForAllPlayers = true,
+        ExportOnChange = true,
+        EnabledForPlayers = IsBGSingleColor() and {PLAYER_1,PLAYER_2} or {},
+        ReloadRowMessages = { "BGStyleChanged" }
+	}
+    
+    local loadFunc = function(self, list, pn)
+        if not PROFILEMAN:GetMachineProfile():GetSaved().NEWNOVAEBGSingleColorG then
+            list[1] = true
+        elseif PROFILEMAN:GetMachineProfile():GetSaved().NEWNOVAEBGSingleColorG then 
+            for ind, val in ipairs(modList) do
+                if ind == PROFILEMAN:GetMachineProfile():GetSaved().NEWNOVAEBGSingleColorG then
+                    list[ind] = true
+                end
+            end
+        else
+            list[1] = true
+        end
+    end
+
+    local saveFunc = function(self, list, pn)
+        for ind, val in ipairs(list) do
+            if val then
+                PROFILEMAN:GetMachineProfile():GetSaved().NEWNOVAEBGSingleColorG = ind
+                MESSAGEMAN:Broadcast('BGCheck')
+            end
+        end
+    end
+    
+	return CreateOptionRow(Params, modList, loadFunc, saveFunc)
+end
+
+function BGSingleColorBOption()
+	local modList = {"0","0.05","0.1","0.15","0.2","0.25","0.3","0.35","0.4","0.45","0.5","0.55","0.6","0.65","0.7","0.75","0.8","0.85","0.9","0.95","1"}
+    
+	local Params = {
+		Name = "BG Blue",
+		LayoutType = "ShowAllInRow",
+		SelectType = "SelectOne",
+		OneChoiceForAllPlayers = true,
+        ExportOnChange = true,
+        EnabledForPlayers = IsBGSingleColor() and {PLAYER_1,PLAYER_2} or {},
+        ReloadRowMessages = { "BGStyleChanged" }
+	}
+    
+    local loadFunc = function(self, list, pn)
+        if not PROFILEMAN:GetMachineProfile():GetSaved().NEWNOVAEBGSingleColorB then
+            list[1] = true
+        elseif PROFILEMAN:GetMachineProfile():GetSaved().NEWNOVAEBGSingleColorB then 
+            for ind, val in ipairs(modList) do
+                if ind == PROFILEMAN:GetMachineProfile():GetSaved().NEWNOVAEBGSingleColorB then
+                    list[ind] = true
+                end
+            end
+        else
+            list[1] = true
+        end
+    end
+
+    local saveFunc = function(self, list, pn)
+        for ind, val in ipairs(list) do
+            if val then
+                PROFILEMAN:GetMachineProfile():GetSaved().NEWNOVAEBGSingleColorB = ind
+                MESSAGEMAN:Broadcast('BGCheck')
+            end
+        end
+    end
+    
+	return CreateOptionRow(Params, modList, loadFunc, saveFunc)
+end
+
+function GetSingleBGColor(ColorStr)
+    return (tonumber(PROFILEMAN:GetMachineProfile():GetSaved()["NEWNOVAEBGSingleColor"..ColorStr])-1)/20
+end
+
+function ColoredDecoOption()
+	local modList = {"OFF","ON"}
+    
+	local Params = {
+		Name = "Colored Deco",
+		LayoutType = "ShowAllInRow",
+		SelectType = "SelectOne",
+		OneChoiceForAllPlayers = true,
+        ExportOnChange = true
+	}
+    
+    local loadFunc = function(self, list, pn)
+        if not PROFILEMAN:GetMachineProfile():GetSaved().NEWNOVAEColoredDeco then
+            list[1] = true
+        elseif PROFILEMAN:GetMachineProfile():GetSaved().NEWNOVAEColoredDeco then 
+            for ind, val in ipairs(modList) do
+                if ind == PROFILEMAN:GetMachineProfile():GetSaved().NEWNOVAEColoredDeco then
+                    list[ind] = true
+                end
+            end
+        else
+            list[1] = true
+        end
+    end
+
+    local saveFunc = function(self, list, pn)
+        for ind, val in ipairs(list) do
+            if val then
+                PROFILEMAN:GetMachineProfile():GetSaved().NEWNOVAEColoredDeco = ind
                 MESSAGEMAN:Broadcast('BGCheck')
             end
         end
@@ -702,12 +861,43 @@ function SpinningBallOption()
         for ind, val in ipairs(list) do
             if val then
                 PROFILEMAN:GetMachineProfile():GetSaved().NEWNOVAESpinningBall = ind
-                MESSAGEMAN:Broadcast('SpinningBallCheck')
+                MESSAGEMAN:Broadcast('BGCheck')
             end
         end
     end
     
 	return CreateOptionRow(Params, modList, loadFunc, saveFunc)
+end
+
+function IsBGNewNOVAE()
+    return PROFILEMAN:GetMachineProfile():GetSaved().NEWNOVAEBGStyle == 1
+end
+function IsBGSuperNOVAE()
+    return PROFILEMAN:GetMachineProfile():GetSaved().NEWNOVAEBGStyle == 2
+end
+function IsBGSingleColor()
+    return PROFILEMAN:GetMachineProfile():GetSaved().NEWNOVAEBGStyle == 3
+end
+function IsBGColoredDeco()
+    return PROFILEMAN:GetMachineProfile():GetSaved().NEWNOVAEColoredDeco == 2
+end
+function IsBGSpinningBall()
+    return PROFILEMAN:GetMachineProfile():GetSaved().NEWNOVAESpinningBall == 1
+end
+function ColorBGDeco(self)
+    if IsBGNewNOVAE() and IsBGColoredDeco() then
+        if not GAMESTATE:IsCourseMode() then
+            self:diffuse(0.3,0.3,1,1)
+        elseif GAMESTATE:IsCourseMode() and GAMESTATE:GetPlayMode() == 1 then
+            self:diffuse(1,1,0.3,1)
+        elseif GAMESTATE:IsCourseMode() and GAMESTATE:GetPlayMode() == 2 then
+            self:diffuse(1,0.3,0.3,1)
+        end
+    elseif IsBGColoredDeco() then
+        self:diffuse(GetSingleBGColor('R'),GetSingleBGColor('G'),GetSingleBGColor('B'),1)
+    else
+        self:diffuse(1,1,1,1)
+    end
 end
 
 

@@ -1,7 +1,7 @@
 <ActorFrame><children>
     <Layer Type="ActorFrame"
         UpdateCommand="%function(self)
-            self:hidden(PROFILEMAN:GetMachineProfile():GetSaved().NEWNOVAERainbowBG == 2 and 1 or 0)
+            self:hidden(IsBGNewNOVAE() and 0 or 1)
         end"
         OnCommand="queuecommand,Update"
         BGCheckMessageCommand="queuecommand,Update"
@@ -13,73 +13,83 @@
     
     <Layer File="../_bg_gray.png"
         UpdateCommand="%function(self)
-            self:hidden(PROFILEMAN:GetMachineProfile():GetSaved().NEWNOVAERainbowBG == 2 and 0 or 1)
+            self:hidden(IsBGSuperNOVAE() and 0 or 1)
         end"
         BGCheckMessageCommand="queuecommand,Update"
         OnCommand="queuecommand,Update;zoomtowidth,SCREEN_WIDTH+5;x,SCREEN_CENTER_X;y,SCREEN_CENTER_Y;rainbow;effectperiod,300"
+    />
+    
+    <Layer File="../_bg_gray.png"
+        UpdateCommand="%function(self)
+            self:hidden(IsBGSingleColor() and 0 or 1)
+            self:diffuse(GetSingleBGColor('R'),GetSingleBGColor('G'),GetSingleBGColor('B'),1)
+        end"
+        BGCheckMessageCommand="queuecommand,Update"
+        OnCommand="queuecommand,Update;zoomtowidth,SCREEN_WIDTH+5;x,SCREEN_CENTER_X;y,SCREEN_CENTER_Y"
     />
 
 	<Layer Type="ActorFrame" OnCommand="fov,170"><children>
     
         <Layer Type="ActorFrame" OnCommand="x,SCREEN_CENTER_X+(300-320);y,SCREEN_CENTER_Y+(540-240);rotationx,-20;rotationz,90;zoom,12;spin;effectmagnitude,3,2,0"><children>
             <Layer File="../sphere_back.txt" UpdateCommand="%function(self)
-                self:hidden(PROFILEMAN:GetMachineProfile():GetSaved().NEWNOVAERainbowBG == 2 and 1 or 0)
+                self:hidden((IsBGSuperNOVAE() and IsBGColoredDeco()) and 1 or 0)
+                ColorBGDeco(self)
             end" BGCheckMessageCommand="queuecommand,Update" OnCommand="queuecommand,Update;diffuse,1,1,1,1" />
             
             <Layer File="../sphere_back.txt" UpdateCommand="%function(self)
-                self:hidden(PROFILEMAN:GetMachineProfile():GetSaved().NEWNOVAERainbowBG == 2 and 0 or 1)
+                self:hidden((IsBGSuperNOVAE() and IsBGColoredDeco()) and 0 or 1)
             end" BGCheckMessageCommand="queuecommand,Update" OnCommand="queuecommand,Update;rainbow;effectperiod,300" />
 		</children></Layer>
         
         <Layer Type="ActorFrame" OnCommand="x,SCREEN_CENTER_X+(300-320);y,SCREEN_CENTER_Y+(540-240);rotationx,-20;rotationz,90;zoom,12;spin;effectmagnitude,30,22,45"><children>
             <Layer File="../ring1_back.txt" UpdateCommand="%function(self)
-                self:hidden(PROFILEMAN:GetMachineProfile():GetSaved().NEWNOVAERainbowBG == 2 and 1 or 0)
+                self:hidden((IsBGSuperNOVAE() and IsBGColoredDeco()) and 1 or 0)
+                ColorBGDeco(self)
             end" BGCheckMessageCommand="queuecommand,Update" OnCommand="queuecommand,Update;diffuse,1,1,1,1" />
             
             <Layer File="../ring1_back.txt" UpdateCommand="%function(self)
-                self:hidden(PROFILEMAN:GetMachineProfile():GetSaved().NEWNOVAERainbowBG == 2 and 0 or 1)
+                self:hidden((IsBGSuperNOVAE() and IsBGColoredDeco()) and 0 or 1)
             end" BGCheckMessageCommand="queuecommand,Update" OnCommand="queuecommand,Update;rainbow;effectperiod,300" />
         </children></Layer>
         
         <Layer Type="ActorFrame" OnCommand="x,SCREEN_CENTER_X+(300-320);y,SCREEN_CENTER_Y+(540-240);rotationx,-20;zoom,12;spin;effectmagnitude,-30,22,-45"><children>
             <Layer File="../ring1_back.txt" UpdateCommand="%function(self)
-                self:hidden(PROFILEMAN:GetMachineProfile():GetSaved().NEWNOVAERainbowBG == 2 and 1 or 0)
+                self:hidden((IsBGSuperNOVAE() and IsBGColoredDeco()) and 1 or 0)
+                ColorBGDeco(self)
             end" BGCheckMessageCommand="queuecommand,Update" OnCommand="queuecommand,Update;diffuse,1,1,1,1" />
             
             <Layer File="../ring1_back.txt" UpdateCommand="%function(self)
-                self:hidden(PROFILEMAN:GetMachineProfile():GetSaved().NEWNOVAERainbowBG == 2 and 0 or 1)
+                self:hidden((IsBGSuperNOVAE() and IsBGColoredDeco()) and 0 or 1)
             end" BGCheckMessageCommand="queuecommand,Update" OnCommand="queuecommand,Update;rainbow;effectperiod,300" />
         </children></Layer>
         
         <Layer Type="ActorFrame"
             UpdateCommand="%function(self)
-                if PROFILEMAN:GetMachineProfile():GetSaved().NEWNOVAESpinningBall == 2 then
-                    self:hidden(1)
-                else
-                    self:hidden(0)
-                end
+                self:hidden(IsBGSpinningBall() and 0 or 1)
             end"
-            SpinningBallCheckMessageCommand="queuecommand,Update"
+            BGCheckMessageCommand="queuecommand,Update"
             OnCommand="queuecommand,Update;x,SCREEN_CENTER_X;y,SCREEN_CENTER_Y;z,-20;rotationx,-20;zoom,9;spin;effectmagnitude,3,2,0"
         ><children>
         
             <Layer Type="ActorFrame" OnCommand="x,30;blend,add;diffuse,1,1,1,1;spin;effectmagnitude,10,100,10;cullmode,none"><children>
                 <Layer File="../SuperNovaBallFog (DoubleFaced).txt" UpdateCommand="%function(self)
-                    self:hidden(PROFILEMAN:GetMachineProfile():GetSaved().NEWNOVAERainbowBG == 2 and 1 or 0)
-                end" BGCheckMessageCommand="queuecommand,Update" OnCommand="queuecommand,Update" />
+                    self:hidden((IsBGSuperNOVAE() and IsBGColoredDeco()) and 1 or 0)
+                    ColorBGDeco(self)
+                end" BGCheckMessageCommand="queuecommand,Update" OnCommand="queuecommand,Update;diffuse,1,1,1,1" />
             
                 <Layer File="../SuperNovaBallFog (DoubleFaced).txt" UpdateCommand="%function(self)
-                    self:hidden(PROFILEMAN:GetMachineProfile():GetSaved().NEWNOVAERainbowBG == 2 and 0 or 1)
+                    self:hidden((IsBGSuperNOVAE() and IsBGColoredDeco()) and 0 or 1)
                 end" BGCheckMessageCommand="queuecommand,Update" OnCommand="queuecommand,Update;rainbow;effectperiod,300" />
             </children></Layer>
             
             <Layer Type="ActorFrame" OnCommand="x,30;blend,add;diffuse,0.6,0.6,0.6,1;spin;effectmagnitude,10,100,10;cullmode,none"><children>
                 <Layer File="../SuperNovaBall (DoubleFaced).txt" UpdateCommand="%function(self)
-                    self:hidden(PROFILEMAN:GetMachineProfile():GetSaved().NEWNOVAERainbowBG == 2 and 1 or 0)
-                end" BGCheckMessageCommand="queuecommand,Update" OnCommand="queuecommand,Update" />
+                    self:hidden((IsBGSuperNOVAE() and IsBGColoredDeco()) and 1 or 0)
+                    ColorBGDeco(self)
+                end" BGCheckMessageCommand="queuecommand,Update" OnCommand="queuecommand,Update;diffuse,1,1,1,1" />
             
                 <Layer File="../SuperNovaBall (DoubleFaced).txt" UpdateCommand="%function(self)
-                    self:hidden(PROFILEMAN:GetMachineProfile():GetSaved().NEWNOVAERainbowBG == 2 and 0 or 1)
+                    self:hidden((IsBGSuperNOVAE() and IsBGColoredDeco()) and 0 or 1)
                 end" BGCheckMessageCommand="queuecommand,Update" OnCommand="queuecommand,Update;rainbow;effectperiod,300" />
             </children></Layer>
             
