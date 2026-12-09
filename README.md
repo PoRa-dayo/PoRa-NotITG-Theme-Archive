@@ -624,6 +624,7 @@ An old tech and space-y DDR SuperNova-inspired theme, ported to NotITG.\
 -Maximum feet shown is now 10 like the original instead of 12. Added a difficulty number indicator next to the difficulty name.\
 -Theme fonts can now display more characters, including some Japanese characters.\
 -The BPM counter's graphic is now animated like the original DDR SuperNova theme for SM3.9.\
+-The difficulties' colors are now colored like the original SM3.9 theme instead of using ITG2's colors.\
 -Grading system is now similar to A.O.I.'s.\
 -Added a mine counter next to the misses counter, and a N.G. counter next to the OK counter in results screen.\
 -Added offset plot and spellcard viewer.\
