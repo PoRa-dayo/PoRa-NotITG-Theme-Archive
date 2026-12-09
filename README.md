@@ -609,10 +609,10 @@ Thanks to DarkOverord for posting most of the game's assets on spriters-resource
 # DANCE DANCE REVOLUTION NEWNOVAE
 ***NOTE: This theme requires you to have the theme OITGThemerFallback for it to work!!! And just like any other fallback theme, do not actually use OITGThemerFallback.***
 
-An old tech and space-y DDR SuperNova-inspired theme, ported to NotITG.\
+An old tech and space-y DDR SuperNova-inspired theme, ported to NotITG.
 
 ## Credits:
--Original theme by is06. Original NotITG port by Jose Varela, no longer maintained. Optimized for NotITG 4.9.1 by PoRa with permission from Jose Varela.
+-Original theme by is06. Original NotITG port by Jose Varela, no longer maintained. Huge thanks to MadkaT for finding the original SM3.9 theme in the first place before it became lost media. Optimized for NotITG 4.9.1 by PoRa with permission from Jose Varela.
 
 ## Changelogs:
 -On the title screen, SELECT GAME is moved to Options. GAME START is now ARCADE MODE. Added PLAY MODS (takes you to 2P Versus Dance immediately). EDIT COURSES is removed (does not work in NotITG). ABOUT NEWNOVAE no longer crashes the game.\
