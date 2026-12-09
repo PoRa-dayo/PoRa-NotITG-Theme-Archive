@@ -619,6 +619,7 @@ An old tech and space-y DDR SuperNova-inspired theme, ported to NotITG.
 -Theme Options is added to Options, which lets you modify various aspects of the background, based on the background of the original DDR NewNovaE and the background of the original DDR SuperNovaE. The spinning ball is now enabled by default.\
 -Some missing graphic and SFX elements now use assets from the original DDR SuperNovaE (some modified) instead of using the SM3.95 default ones.\
 -Fixed some weird spacing issues with the timer.\
+-Increased the font size of the help text in the bottom-right corner on most menus.\
 -Moved the Aspect Ratio/Resolution options around and replaced it with a more modern one. Removed Network Options (NotITG doesn't have that). Removed Show Caution and Show Instructions options as it just causes other themes to break.\
 -Machine/Profile Percentage High Score, Marathon/Long indicator, and Step Artist are now shown in song selection screen.\
 -Maximum feet shown is now 10 like the original instead of 12. Added a difficulty number indicator next to the difficulty name.\
