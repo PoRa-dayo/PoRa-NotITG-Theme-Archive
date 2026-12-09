@@ -792,7 +792,14 @@ function BGSingleColorBOption()
 end
 
 function GetSingleBGColor(ColorStr)
-    return (tonumber(PROFILEMAN:GetMachineProfile():GetSaved()["NEWNOVAEBGSingleColor"..ColorStr])-1)/20
+    local Ind = tonumber(PROFILEMAN:GetMachineProfile():GetSaved()["NEWNOVAEBGSingleColor"..ColorStr])
+    if Ind then
+        return (Ind-1)/20
+    elseif ColorStr == "R" then
+        return 1
+    else
+        return 0
+    end
 end
 
 function ColoredDecoOption()
@@ -870,19 +877,19 @@ function SpinningBallOption()
 end
 
 function IsBGNewNOVAE()
-    return PROFILEMAN:GetMachineProfile():GetSaved().NEWNOVAEBGStyle == 1
+    return (PROFILEMAN:GetMachineProfile():GetSaved().NEWNOVAEBGStyle or 1) == 1
 end
 function IsBGSuperNOVAE()
-    return PROFILEMAN:GetMachineProfile():GetSaved().NEWNOVAEBGStyle == 2
+    return (PROFILEMAN:GetMachineProfile():GetSaved().NEWNOVAEBGStyle or 1) == 2
 end
 function IsBGSingleColor()
-    return PROFILEMAN:GetMachineProfile():GetSaved().NEWNOVAEBGStyle == 3
+    return (PROFILEMAN:GetMachineProfile():GetSaved().NEWNOVAEBGStyle or 1) == 3
 end
 function IsBGColoredDeco()
-    return PROFILEMAN:GetMachineProfile():GetSaved().NEWNOVAEColoredDeco == 2
+    return (PROFILEMAN:GetMachineProfile():GetSaved().NEWNOVAEColoredDeco or 1) == 2
 end
 function IsBGSpinningBall()
-    return PROFILEMAN:GetMachineProfile():GetSaved().NEWNOVAESpinningBall == 1
+    return (PROFILEMAN:GetMachineProfile():GetSaved().NEWNOVAESpinningBall or 1) == 1
 end
 function ColorBGDeco(self)
     if IsBGNewNOVAE() and IsBGColoredDeco() then
