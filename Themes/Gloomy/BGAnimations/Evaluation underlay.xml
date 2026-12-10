@@ -1,0 +1,62 @@
+<ActorFrame><children>
+	<ActorFrame InitCommand="%function(self) Failed = {} if GAMESTATE:IsPlayerEnabled(PLAYER_1) then Failed[1] = STATSMAN:GetCurStageStats():GetPlayerStageStats(PLAYER_1):GetGrade() == GRADE_FAILED end if GAMESTATE:IsPlayerEnabled(PLAYER_2) then Failed[2] = STATSMAN:GetCurStageStats():GetPlayerStageStats(PLAYER_2):GetGrade() == GRADE_FAILED end end" />
+	<Layer Condition="vocalize" File="@VocalizePath()..'read.xml'" Command="sleep,.5;queuecommand,Voice" />
+	<ActorFrame InitCommand="%EvaluationInit" FirstUpdateCommand="%Evaluation" />
+	<Layer Type="Quad" InitCommand="stretchto,0,0,SCREEN_RIGHT,SCREEN_BOTTOM;diffuse,0.02,0.75,0.91,1" Command="%function(self) if Failed[1] then self:cropleft(1/GetNumPlayersEnabled()) end if Failed[2] then self:cropright(1/GetNumPlayersEnabled()) end end" />
+	<Layer File="@ThemeFile('grass_back_passed.png')" Condition="OnePassed()" InitCommand="x,SCREEN_CENTER_X;y,SCREEN_CENTER_Y-143" Command="%function(self) if Failed[1] then self:cropleft(1/GetNumPlayersEnabled()) elseif Failed[2] then self:cropright(1/GetNumPlayersEnabled()) end end" />
+	<Layer File="@ThemeFile('grass_back_failed.png')" Condition="Failed[1] or Failed[2]" InitCommand="x,SCREEN_CENTER_X;y,SCREEN_CENTER_Y-143" Command="%function(self) if GAMESTATE:IsPlayerEnabled(PLAYER_1) and not Failed[1] then self:cropleft(1/GetNumPlayersEnabled()) end if GAMESTATE:IsPlayerEnabled(PLAYER_2) and not Failed[2] then self:cropright(1/GetNumPlayersEnabled()) end end" />
+
+	<Layer File="@ThemeFile('grass_front_passed.png')" InitCommand="x,SCREEN_CENTER_X;y,SCREEN_CENTER_Y+34" Command="%function(self) if Failed[1] then self:cropleft(1/GetNumPlayersEnabled()) elseif Failed[2] then self:cropright(1/GetNumPlayersEnabled()) end end" />
+	<Layer File="@ThemeFile('grass_front_failed.png')" InitCommand="x,SCREEN_CENTER_X;y,SCREEN_CENTER_Y+34" Command="%function(self) if GAMESTATE:IsPlayerEnabled(PLAYER_1) and not Failed[1] then self:cropleft(1/GetNumPlayersEnabled()) end if GAMESTATE:IsPlayerEnabled(PLAYER_2) and not Failed[2] then self:cropright(1/GetNumPlayersEnabled()) end end" />
+
+	<Layer File="@ThemeFile('sign1.png')" Condition="GAMESTATE:IsPlayerEnabled(PLAYER_1) and not Failed[1]" Command="x,SCREEN_CENTER_X-266;y,SCREEN_CENTER_Y-178" />
+	<Layer File="@ThemeFile('sign1p_failed.png')" Condition="Failed[1]" Command="x,SCREEN_CENTER_X-266;y,SCREEN_CENTER_Y-178" />
+	<Layer File="@ThemeFile('sign2.png')" Condition="GAMESTATE:IsPlayerEnabled(PLAYER_2) and not Failed[2]" Command="x,SCREEN_CENTER_X+266;y,SCREEN_CENTER_Y-178" />
+	<Layer File="@ThemeFile('sign2p_failed.png')" Condition="Failed[2]" Command="x,SCREEN_CENTER_X+266;y,SCREEN_CENTER_Y-178" />
+
+	<Layer File="@ThemeFile('barely_blood.png')" Condition="GAMESTATE:IsPlayerEnabled(PLAYER_1) and not Failed[1]" Command="y,203;zoom,0.6;queuecommand,X" XCommand="%function(self) if Screen():GetChild('LifeGraphP1'):GetChild('') then self:x(Screen():GetChild('LifeGraphP1'):GetChild(''):GetX()+SCREEN_CENTER_X-221.5) else self:zoom(0) end end" />
+	<Layer File="@ThemeFile('graph_passed.png')" Condition="not Failed[1]" Command="stretchto,SCREEN_CENTER_X-310,140,SCREEN_CENTER_X-133,197" />
+	<Layer File="@ThemeFile('graph_failed.png')" Condition="Failed[1]" Command="stretchto,SCREEN_CENTER_X-310,140,SCREEN_CENTER_X-133,197" />
+
+	<Layer File="@ThemeFile('barely_blood.png')" Condition="GAMESTATE:IsPlayerEnabled(PLAYER_2) and not Failed[2]" Command="y,203;zoom,0.6;queuecommand,X" XCommand="%function(self) if Screen():GetChild('LifeGraphP2'):GetChild('') then self:x(Screen():GetChild('LifeGraphP2'):GetChild(''):GetX()+SCREEN_CENTER_X+221.5) self:zoom(0) end end" />
+	<Layer File="@ThemeFile('graph_passed.png')" Condition="not Failed[2]" Command="stretchto,SCREEN_CENTER_X+310,140,SCREEN_CENTER_X+133,197" />
+	<Layer File="@ThemeFile('graph_failed.png')" Condition="Failed[2]" Command="stretchto,SCREEN_CENTER_X+310,140,SCREEN_CENTER_X+133,197" />
+
+	<Layer File="@ThemeFile('grass_front_passed.png')" InitCommand="x,SCREEN_CENTER_X;y,SCREEN_CENTER_Y+34;ztest,1" Command="%function(self) if Failed[1] then self:cropleft(1/GetNumPlayersEnabled()) elseif Failed[2] then self:cropright(1/GetNumPlayersEnabled()) end end" />
+	<Layer File="@ThemeFile('grass_front_failed.png')" InitCommand="x,SCREEN_CENTER_X;y,SCREEN_CENTER_Y+34;ztest,1" Command="%function(self) if GAMESTATE:IsPlayerEnabled(PLAYER_1) and not Failed[1] then self:cropleft(1/GetNumPlayersEnabled()) end if GAMESTATE:IsPlayerEnabled(PLAYER_2) and not Failed[2] then self:cropright(1/GetNumPlayersEnabled()) end end" />
+
+	<Layer Type="Quad" Condition="GAMESTATE:IsPlayerEnabled(PLAYER_1)" InitCommand="stretchto,SCREEN_CENTER_X-312,138,SCREEN_CENTER_X-310,197;diffuse,0,0.5,0,1" Command="%function(self) if Failed[1] then self:diffuse(0,0,0,1) end end" />
+	<Layer Type="Quad" Condition="GAMESTATE:IsPlayerEnabled(PLAYER_1)" InitCommand="stretchto,SCREEN_CENTER_X-310,138,SCREEN_CENTER_X-131,140;diffuse,0,0.5,0,1" Command="%function(self) if Failed[1] then self:diffuse(0,0,0,1) end end" />
+	<Layer Type="Quad" Condition="GAMESTATE:IsPlayerEnabled(PLAYER_1)" InitCommand="stretchto,SCREEN_CENTER_X-131,140,SCREEN_CENTER_X-133,199;diffuse,0,0.5,0,1" Command="%function(self) if Failed[1] then self:diffuse(0,0,0,1) end end" />
+	<Layer Type="Quad" Condition="GAMESTATE:IsPlayerEnabled(PLAYER_1)" InitCommand="stretchto,SCREEN_CENTER_X-312,197,SCREEN_CENTER_X-133,199;diffuse,0,0.5,0,1" Command="%function(self) if Failed[1] then self:diffuse(0,0,0,1) end end" />
+	
+	<Layer Type="Quad" Condition="GAMESTATE:IsPlayerEnabled(PLAYER_2)" InitCommand="stretchto,SCREEN_CENTER_X+312,138,SCREEN_CENTER_X+310,197;diffuse,0,0.5,0,1" Command="%function(self) if Failed[2] then self:diffuse(0,0,0,1) end end" />
+	<Layer Type="Quad" Condition="GAMESTATE:IsPlayerEnabled(PLAYER_2)" InitCommand="stretchto,SCREEN_CENTER_X+310,138,SCREEN_CENTER_X+131,140;diffuse,0,0.5,0,1" Command="%function(self) if Failed[2] then self:diffuse(0,0,0,1) end end" />
+	<Layer Type="Quad" Condition="GAMESTATE:IsPlayerEnabled(PLAYER_2)" InitCommand="stretchto,SCREEN_CENTER_X+131,140,SCREEN_CENTER_X+133,199;diffuse,0,0.5,0,1" Command="%function(self) if Failed[2] then self:diffuse(0,0,0,1) end end" />
+	<Layer Type="Quad" Condition="GAMESTATE:IsPlayerEnabled(PLAYER_2)" InitCommand="stretchto,SCREEN_CENTER_X+312,197,SCREEN_CENTER_X+133,199;diffuse,0,0.5,0,1" Command="%function(self) if Failed[2] then self:diffuse(0,0,0,1) end end" />
+
+	<Layer File="@ThemeFile('blood_1p.png')" Condition="GAMESTATE:IsPlayerEnabled(PLAYER_1) and not GAMESTATE:IsPlayerEnabled(PLAYER_2)" Command="x,SCREEN_CENTER_X-154;y,SCREEN_CENTER_Y+50" />
+	<Layer File="@ThemeFile('blood_2p.png')" Condition="GAMESTATE:IsPlayerEnabled(PLAYER_2) and not GAMESTATE:IsPlayerEnabled(PLAYER_1)" Command="x,SCREEN_CENTER_X+154;y,SCREEN_CENTER_Y+50" />
+	<Layer File="@ThemeFile('blood_versus.png')" Condition="GAMESTATE:IsPlayerEnabled(PLAYER_1) and GAMESTATE:IsPlayerEnabled(PLAYER_2)" Command="x,SCREEN_CENTER_X-2;y,SCREEN_CENTER_Y+50" />
+
+	<Layer Type="ActorFrame" Condition="GAMESTATE:IsPlayerEnabled(PLAYER_1)" Command="%function(self) if Failed[1] then self:queuecommand('Failed') end end" ><children>
+
+		<Layer Type="ActorFrame" Command="queuecommand,Check" CheckCommand="%function(self) if not Screen():GetChild('PersonalRecordP1') and not Screen():GetChild('MachineRecordP1') then self:zoom(0) end end" ><children>
+			<Layer File="@ThemeFile('carrot_record.png')" Command="x,SCREEN_CENTER_X-297;y,237" />
+			<Layer Font="_hero" Text="PERSONAL/MACHINE" Command="x,SCREEN_CENTER_X-263;y,227;shadowlength,0;zoom,0.48;queuecommand,Set" SetCommand="%function(self) if Screen():GetChild('MachineRecordP1') then self:settext('MACHINE') else self:settext('PERSONAL') end end" />
+			<Layer Font="_hero" Text="RECORD" Command="x,SCREEN_CENTER_X-261;y,235;shadowlength,0;zoom,0.48;queuecommand,Set" SetCommand="%function(self) local s = Screen():GetChild('MachineRecordP1'); if not s then s = Screen():GetChild('PersonalRecordP1') end; if s then self:settext('RECORD '..s:GetWidth()) end end" />
+		</children></Layer>
+
+	</children></Layer>
+	
+	<Layer Type="ActorFrame" Condition="GAMESTATE:IsPlayerEnabled(PLAYER_2)" Command="%function(self) if Failed[2] then self:queuecommand('Failed') end end" ><children>
+
+		<Layer Type="ActorFrame" Command="%function(self) if not Screen():GetChild('PersonalRecordP2') and not Screen():GetChild('MachineRecordP2') then self:zoom(0) end end" ><children>
+			<Layer File="@ThemeFile('carrot_record.png')" Command="x,SCREEN_CENTER_X+241;y,237" />
+			<Layer Font="_hero" Text="PERSONAL/MACHINE" Command="x,SCREEN_CENTER_X+275;y,227;shadowlength,0;zoom,0.48;queuecommand,Set" SetCommand="%function(self) if Screen():GetChild('MachineRecordP2') then self:settext('MACHINE') else self:settext('PERSONAL') end end" />
+			<Layer Font="_hero" Text="RECORD" Command="x,SCREEN_CENTER_X+277;y,235;shadowlength,0;zoom,0.48;queuecommand,Set" SetCommand="%function(self) local s = Screen():GetChild('MachineRecordP2'); if not s then s = Screen():GetChild('PersonalRecordP2') end; if s then self:settext('RECORD '..s:GetWidth()) end end" />
+		</children></Layer>
+
+	</children></Layer>
+	<Layer File="@ThemeFile('StageAndTime')" Command="queuecommand,Fail" FailCommand="%function(self) if Failed[1] or AllFailed() then self:playcommand('P1Fail') end if Failed[2] or AllFailed() then self:playcommand('P2Fail') end end "/>
+</children></ActorFrame>

@@ -1,0 +1,23 @@
+General
+	-- Transitions in/out for every screen
+		-- Find better claw slash
+	-- All sounds
+	-- Fix fatty font
+
+PlayerOptions
+	-- BPM / rate display
+	-- ?????
+
+Gameplay
+	-- Combo Bite Mark
+	-- Danger Claw Slash
+
+Sounds We Need:
+	-- Difficulty Up
+	-- Difficulty Down
+	-- Common Start
+	-- Music Wheel Scroll
+	-- Menu next
+	-- Menu prev
+	-- Menu select
+	

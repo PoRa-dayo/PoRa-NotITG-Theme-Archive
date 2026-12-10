@@ -1,0 +1,9 @@
+<ActorFrame><children>
+	<Layer File="Background.xml" />
+	<Layer File="SongInfo.xml" />
+	<Layer File="DifficultyList.xml" />
+	<Layer File="PaneDisplay.xml" />
+	<Layer File="Bearpocalypse.xml" />
+	<Layer File="@ThemeFile('StageAndTime.xml')" />
+	<Layer Type="Quad" Command="stretchto,SCREEN_LEFT,SCREEN_TOP,SCREEN_RIGHT,SCREEN_BOTTOM;diffuse,0,0,0,0" BlackMessageCommand="diffuse,0,0,0,1" />
+</children></ActorFrame>

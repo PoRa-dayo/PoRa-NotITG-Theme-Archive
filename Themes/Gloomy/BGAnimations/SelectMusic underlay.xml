@@ -1,0 +1,6 @@
+<ActorFrame><children>
+	<ActorFrame InitCommand="%SelectMusicInit" FirstUpdateCommand="%SelectMusic" CaptureCommand="%SongInfo" CurrentSongChangedMessageCommand="queuecommand,Capture" CurrentStepsP1ChangedMessageCommand="queuecommand,Capture" CurrentStepsP2ChangedMessageCommand="queuecommand,Capture" />
+	<Layer File="@ThemeFile('skybg-01.png')" Command="x,SCREEN_CENTER_X;y,SCREEN_CENTER_Y;zoomtowidth,SCREEN_WIDTH" />
+	<Layer File="@ThemeFile('bgclouds-02.png')" Command="x,SCREEN_CENTER_X;y,SCREEN_CENTER_Y" />
+	<Layer File="@ThemeFile('songselected.png')" Command="x,SCREEN_CENTER_X;y,SCREEN_CENTER_Y+69" />
+</children></ActorFrame>

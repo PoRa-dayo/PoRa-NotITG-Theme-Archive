@@ -1,0 +1,26 @@
+<ActorFrame><children>
+	<Layer Type="ActorFrame" Condition="GAMESTATE:IsPlayerEnabled(PLAYER_1)" Command="%function(self) if Failed[1] then self:queuecommand('Failed') end end" ><children>
+
+		<Layer Font="_hero" Text="score" Command="x,SCREEN_CENTER_X-283;y,16;shadowlength,0;zoom,0.5;diffuse,0,0,0,1" />
+		<Layer Font="_hero" Text="fuck the" Command="x,SCREEN_CENTER_X-284;y,46;shadowlength,0;zoom,0.33;diffuse,0,0,0,1" />
+		<Layer Font="_hero" Text="score" Command="x,SCREEN_CENTER_X-283;y,51;shadowlength,0;zoom,0.5;diffuse,0,0,0,1" />
+		<Layer Font="_hero" Text="TOTAL:" Command="x,SCREEN_CENTER_X-248;y,16;shadowlength,0;zoom,0.5;diffuse,0,0,0,1" />
+		<Layer Font="_hero" Text="TOTAL:" Command="x,SCREEN_CENTER_X-248;y,51;shadowlength,0;zoom,0.5;diffuse,0,0,0,1" />
+
+		<Layer Font="_num2" Text="SCORE TOTAL" Command="x,SCREEN_CENTER_X-264;y,29;shadowlength,0;zoom,0.34;diffuse,0,0,0,1;queuecommand,Set" SetCommand="%function(self) self:settext(string.format('%01.2f',ScoreList[1][0])) end"/>
+		<Layer Font="_num2" Text="FtS Total" Command="x,SCREEN_CENTER_X-264;y,64;shadowlength,0;zoom,0.34;diffuse,0,0,0,1;queuecommand,Set" SetCommand="%function(self) self:settext(string.format('%01.2f',FtSList[1][0])) end" />
+		
+	</children></Layer>
+	<Layer Type="ActorFrame" Condition="GAMESTATE:IsPlayerEnabled(PLAYER_2)" Command="%function(self) if Failed[2] then self:queuecommand('Failed') end end" ><children>
+
+		<Layer Font="_hero" Text="score" Command="x,SCREEN_CENTER_X+248;y,16;shadowlength,0;zoom,0.5;diffuse,0,0,0,1" />
+		<Layer Font="_hero" Text="fuck the" Command="x,SCREEN_CENTER_X+247;y,46;shadowlength,0;zoom,0.33;diffuse,0,0,0,1" />
+		<Layer Font="_hero" Text="score" Command="x,SCREEN_CENTER_X+248;y,51;shadowlength,0;zoom,0.5;diffuse,0,0,0,1" />
+		<Layer Font="_hero" Text="TOTAL:" Command="x,SCREEN_CENTER_X+283;y,16;shadowlength,0;zoom,0.5;diffuse,0,0,0,1" />
+		<Layer Font="_hero" Text="TOTAL:" Command="x,SCREEN_CENTER_X+283;y,51;shadowlength,0;zoom,0.5;diffuse,0,0,0,1" />
+
+		<Layer Font="_num2" Text="" Command="x,SCREEN_CENTER_X+267;y,29;shadowlength,0;zoom,0.34;diffuse,0,0,0,1;queuecommand,Set" SetCommand="%function(self) self:settext(string.format('%01.2f',ScoreList[2][0])) end" />
+		<Layer Font="_num2" Text="" Command="x,SCREEN_CENTER_X+267;y,64;shadowlength,0;zoom,0.34;diffuse,0,0,0,1;queuecommand,Set" SetCommand="%function(self) self:settext(string.format('%01.2f',FtSList[2][0])) end" />
+
+	</children></Layer>
+</children></ActorFrame>

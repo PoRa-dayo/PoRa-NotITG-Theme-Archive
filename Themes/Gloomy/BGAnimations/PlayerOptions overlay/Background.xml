@@ -1,0 +1,6 @@
+<ActorFrame><children>
+	<Layer File="@ThemeFile('grass_back.png')" Command="x,SCREEN_CENTER_X;y,SCREEN_BOTTOM-7;vertalign,bottom" />
+	<Layer File="@ThemeFile('grass_front.png')" Command="x,SCREEN_CENTER_X;y,SCREEN_BOTTOM;vertalign,bottom" />
+	<Layer File="@ThemeFile('bunnycuteearbow.png')" Condition="GAMESTATE:IsPlayerEnabled(PLAYER_1)" Command="x,SCREEN_CENTER_X-256;y,400;zoom,0.245" />
+	<Layer File="@ThemeFile('bunnyearscrazy.png')" Condition="GAMESTATE:IsPlayerEnabled(PLAYER_2)" Command="x,SCREEN_CENTER_X+257;y,404;zoom,0.245" />
+</children></ActorFrame>

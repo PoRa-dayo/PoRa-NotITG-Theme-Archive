@@ -1,0 +1,15 @@
+<ActorFrame><children>
+	<Layer 
+		Font="_anja" 
+		Text="Stage Text" 
+		InitCommand="x,SCREEN_CENTER_X-21;y,449;shadowlength,0;diffuse,0,0,0,1;horizalign,right" 
+		Command="%function(self) local str = 'SONG ' .. table.getn(AllScores)+1; self:settext(str) end" 
+		P1FailCommand="diffuse,1,1,1,1" />
+	<Layer
+		Font="_num2" 
+		Text="Timer"
+		InitCommand="x,SCREEN_CENTER_X+5;y,456;shadowlength,0;diffuse,0,0,0,1;zoom,0.4;horizalign,left"
+		Command="%function(self) if GAMESTATE:GetEnv('Mods') then self:playcommand('Timer') else self:queuecommand('Timer') end end"
+		P2FailCommand="diffuse,1,1,1,1"
+		TimerCommand="%TimedSet.Timer" />
+</children></ActorFrame>

@@ -1,0 +1,12 @@
+<ActorFrame><children>
+	<ActorFrame InitCommand="%function(self) scoreRow = {} scoreRowY = 90 end" />
+	<Layer Type="Quad" Command="stretchto,SCREEN_LEFT,SCREEN_TOP,SCREEN_RIGHT,SCREEN_BOTTOM;diffuse,0,0,0,1" />
+	<Layer Font="_anja" Text="" InitCommand="%function(self) self:horizalign('left') self:x(8) self:y(4) self:zoom(0.8) self:settext('Page ' .. math.floor((scoreIndex+4)/5) .. ' / ' .. math.floor((table.getn(AllScores)+4)/5)) end" />
+	<Layer Type="ActorFrame" InitCommand="%function(self) self:x(SCREEN_CENTER_X) self:y(60+math.max(4+scoreIndex - table.getn(AllScores),0)*scoreRowY/2) end" ><children>
+		<Layer File="@ThemeFile('ScoreRow.xml')" InitCommand="%function(self) k = scoreIndex scoreIndex = k + 1 table.insert(scoreRow,self) self:y(scoreRowY*(table.getn(scoreRow)-1)) if AllScores[k] then self:playcommand('Set') else self:zoom(0) end end" />
+		<Layer File="@ThemeFile('ScoreRow.xml')" InitCommand="%function(self) k = scoreIndex scoreIndex = k + 1 table.insert(scoreRow,self) self:y(scoreRowY*(table.getn(scoreRow)-1)) if AllScores[k] then self:playcommand('Set') else self:zoom(0) end end" />
+		<Layer File="@ThemeFile('ScoreRow.xml')" InitCommand="%function(self) k = scoreIndex scoreIndex = k + 1 table.insert(scoreRow,self) self:y(scoreRowY*(table.getn(scoreRow)-1)) if AllScores[k] then self:playcommand('Set') else self:zoom(0) end end" />
+		<Layer File="@ThemeFile('ScoreRow.xml')" InitCommand="%function(self) k = scoreIndex scoreIndex = k + 1 table.insert(scoreRow,self) self:y(scoreRowY*(table.getn(scoreRow)-1)) if AllScores[k] then self:playcommand('Set') else self:zoom(0) end end" />
+		<Layer File="@ThemeFile('ScoreRow.xml')" InitCommand="%function(self) k = scoreIndex scoreIndex = k + 1 table.insert(scoreRow,self) self:y(scoreRowY*(table.getn(scoreRow)-1)) if AllScores[k] then self:playcommand('Set') else self:zoom(0) end end" />
+	</children></Layer>
+</children></ActorFrame>

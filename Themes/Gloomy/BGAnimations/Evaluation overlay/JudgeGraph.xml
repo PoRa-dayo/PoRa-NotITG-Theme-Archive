@@ -1,0 +1,104 @@
+<ActorFrame> <children>
+	<ActorFrame InitCommand="%function(self) j = j + 1 end" />
+	<Layer Type="Quad" InitCommand="%function(self) self:stretchto(-2,-judgeGraphHeight-2,judgeGraphWidth+2,2) self:diffuse(JudgmentColor(j,1)) end" />
+	<Layer Type="Quad" InitCommand="%function(self) self:stretchto(0,-judgeGraphHeight,judgeGraphWidth,0) self:diffuse(0,0,0,1) end" />
+	<Layer Type="ActorFrame" InitCommand="%function(self) self:aux(j) judgeFrame = 0 end" Command="%function(self) self:diffuse(JudgmentColor(self:getaux(),1)) end"><children>
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+	
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+		<Layer Condition="JudgeGraphCondition()" Type="Quad" InitCommand="%JudgeGraph" />
+	</children></Layer>
+</children> </ActorFrame>
+

@@ -1,0 +1,80 @@
+<ActorFrame><children>
+	<ActorFrame 
+		InitCommand="%function() 
+			JudgeY = 20
+			function JudgmentLabel(self) self:shadowlength(0) self:diffuse(0,0,0,1) self:zoom(0.5) end 
+			function JudgeNumber(self) self:horizalign('right') self:shadowlength(0) self:diffuse(1,1,1,1) self:zoom(0.9) self:addy(4) self:addx(2) self:queuecommand('Set') end 
+			function StatsNumber(self) self:horizalign('right') self:shadowlength(0) self:diffuse(0.7,0.85,0.7,1) self:zoom(0.6) self:addy(6) self:addx(2) self:queuecommand('Set') end 
+		end" 
+	/>
+	<Layer Condition="GAMESTATE:IsPlayerEnabled(PLAYER_1)" Type="ActorFrame" InitCommand="x,SCREEN_CENTER_X-222;y,271" Command="%function(self) if Failed[1] then self:queuecommand('Failed') end end" ><children> 
+		
+		<Layer Font="_hero" Text="FANTASTIC" InitCommand="y,0*JudgeY;horizalign,right" Command="%JudgmentLabel" />
+		<Layer Font="_hero" Text="EXCELLENT" InitCommand="y,1*JudgeY;horizalign,right" Command="%JudgmentLabel" />
+		<Layer Font="_hero" Text="GREAT" InitCommand="y,2*JudgeY;horizalign,right" Command="%JudgmentLabel" />
+		<Layer Font="_hero" Text="DECENT" InitCommand="y,3*JudgeY;horizalign,right" Command="%JudgmentLabel" />
+		<Layer Font="_hero" Text="WAY OFF" InitCommand="y,4*JudgeY;horizalign,right" Command="%JudgmentLabel" />
+		<Layer Font="_hero" Text="MISS" InitCommand="y,5*JudgeY;horizalign,right" Command="%JudgmentLabel" />
+
+		<Layer Font="_num1" Text="" InitCommand="y,0*JudgeY;x,75" Command="%JudgeNumber" SetCommand="%function(self) self:settext(_G[judgmentList[1]][1]) end" FailedCommand="diffuse,0,0,0,1" />
+		<Layer Font="_num1" Text="" InitCommand="y,1*JudgeY;x,75" Command="%JudgeNumber" SetCommand="%function(self) self:settext(_G[judgmentList[2]][1]) end" FailedCommand="diffuse,0,0,0,1" />
+		<Layer Font="_num1" Text="" InitCommand="y,2*JudgeY;x,75" Command="%JudgeNumber" SetCommand="%function(self) self:settext(_G[judgmentList[3]][1]) end" FailedCommand="diffuse,0,0,0,1" />
+		<Layer Font="_num1" Text="" InitCommand="y,3*JudgeY;x,75" Command="%JudgeNumber" SetCommand="%function(self) self:settext(_G[judgmentList[4]][1]) end" FailedCommand="diffuse,0,0,0,1" />
+		<Layer Font="_num1" Text="" InitCommand="y,4*JudgeY;x,75" Command="%JudgeNumber" SetCommand="%function(self) self:settext(_G[judgmentList[5]][1]) end" FailedCommand="diffuse,0,0,0,1" />
+		<Layer Font="_num1" Text="" InitCommand="y,5*JudgeY;x,75" Command="%JudgeNumber" SetCommand="%function(self) self:settext(_G[judgmentList[6]][1]) end" FailedCommand="diffuse,0,0,0,1" />
+
+		<Layer Font="_hero" Text="HOLDS" InitCommand="y,125+0;horizalign,right" Command="%JudgmentLabel" FailedCommand="diffuse,0.53,0.53,0.53,1" />
+		<Layer Font="_hero" Text="ROLLS" InitCommand="y,125+14;horizalign,right" Command="%JudgmentLabel" FailedCommand="diffuse,0.53,0.53,0.53,1" />
+		<Layer Font="_hero" Text="MINES" InitCommand="y,125+28;horizalign,right" Command="%JudgmentLabel" FailedCommand="diffuse,0.53,0.53,0.53,1" />
+		<Layer Font="_hero" Text="HANDS" InitCommand="y,125+42;horizalign,right" Command="%JudgmentLabel" FailedCommand="diffuse,0.53,0.53,0.53,1" />
+
+		<Layer Font="_num1" Text="" InitCommand="y,125+0;x,75" Command="%StatsNumber" SetCommand="%function(self) self:settext(_G[judgmentList[7]][1]) end" FailedCommand="diffuse,0.7,0.7,0.7,1" />
+		<Layer Font="_num1" Text="" InitCommand="y,125+14;;x,75" Command="%StatsNumber" SetCommand="%function(self) self:settext(_G[judgmentList[8]][1]) end" FailedCommand="diffuse,0.7,0.7,0.7,1" />
+		<Layer Font="_num1" Text="" InitCommand="y,125+28;x,75" Command="%StatsNumber" SetCommand="%function(self) self:settext(_G[judgmentList[9]][1]) end" FailedCommand="diffuse,0.7,0.7,0.7,1" />
+		<Layer Font="_num1" Text="" InitCommand="y,125+42;x,75" Command="%StatsNumber" SetCommand="%function(self) self:settext(_G[judgmentList[11]][1]) end" FailedCommand="diffuse,0.7,0.7,0.7,1" />
+
+		<ActorFrame InitCommand="%function() j = 0 n = 1 end" />
+		<Layer File="JudgeGraph.xml" InitCommand="%function(self) self:x(90) self:y(20*j - 6) end" />
+		<Layer File="JudgeGraph.xml" InitCommand="%function(self) self:x(90) self:y(20*j - 6) end" />
+		<Layer File="JudgeGraph.xml" InitCommand="%function(self) self:x(90) self:y(20*j - 6) end" />
+		<Layer File="JudgeGraph.xml" InitCommand="%function(self) self:x(90) self:y(20*j - 6) end" />
+		<Layer File="JudgeGraph.xml" InitCommand="%function(self) self:x(90) self:y(20*j - 6) end" />
+		<Layer File="JudgeGraph.xml" InitCommand="%function(self) self:x(90) self:y(20*j - 6) end" />
+
+	</children></Layer>
+	<Layer Condition="GAMESTATE:IsPlayerEnabled(PLAYER_2)" Type="ActorFrame" InitCommand="x,SCREEN_CENTER_X+222;y,271" Command="%function(self) if Failed[2] then self:queuecommand('Failed') end end" ><children>
+
+		<Layer Font="_hero" Text="FANTASTIC" InitCommand="y,0*JudgeY;horizalign,left" Command="%JudgmentLabel" />
+		<Layer Font="_hero" Text="EXCELLENT" InitCommand="y,1*JudgeY;horizalign,left" Command="%JudgmentLabel" />
+		<Layer Font="_hero" Text="GREAT" InitCommand="y,2*JudgeY;horizalign,left" Command="%JudgmentLabel" />
+		<Layer Font="_hero" Text="DECENT" InitCommand="y,3*JudgeY;horizalign,left" Command="%JudgmentLabel" />
+		<Layer Font="_hero" Text="WAY OFF" InitCommand="y,4*JudgeY;horizalign,left" Command="%JudgmentLabel" />
+		<Layer Font="_hero" Text="MISS" InitCommand="y,5*JudgeY;horizalign,left" Command="%JudgmentLabel" />
+
+		<Layer Font="_num1" Text="" InitCommand="y,0*JudgeY;x,-12" Command="%JudgeNumber" SetCommand="%function(self) self:settext(_G[judgmentList[1]][2]) end" FailedCommand="diffuse,0,0,0,1" />
+		<Layer Font="_num1" Text="" InitCommand="y,1*JudgeY;x,-12" Command="%JudgeNumber" SetCommand="%function(self) self:settext(_G[judgmentList[2]][2]) end" FailedCommand="diffuse,0,0,0,1" />
+		<Layer Font="_num1" Text="" InitCommand="y,2*JudgeY;x,-12" Command="%JudgeNumber" SetCommand="%function(self) self:settext(_G[judgmentList[3]][2]) end" FailedCommand="diffuse,0,0,0,1" />
+		<Layer Font="_num1" Text="" InitCommand="y,3*JudgeY;x,-12" Command="%JudgeNumber" SetCommand="%function(self) self:settext(_G[judgmentList[4]][2]) end" FailedCommand="diffuse,0,0,0,1" />
+		<Layer Font="_num1" Text="" InitCommand="y,4*JudgeY;x,-12" Command="%JudgeNumber" SetCommand="%function(self) self:settext(_G[judgmentList[5]][2]) end" FailedCommand="diffuse,0,0,0,1" />
+		<Layer Font="_num1" Text="" InitCommand="y,5*JudgeY;x,-12" Command="%JudgeNumber" SetCommand="%function(self) self:settext(_G[judgmentList[6]][2]) end" FailedCommand="diffuse,0,0,0,1" />
+
+		<Layer Font="_hero" Text="HOLDS" InitCommand="y,125+0;horizalign,left" Command="%JudgmentLabel" FailedCommand="diffuse,0.53,0.53,0.53,1" />
+		<Layer Font="_hero" Text="ROLLS" InitCommand="y,125+14;horizalign,left" Command="%JudgmentLabel" FailedCommand="diffuse,0.53,0.53,0.53,1" />
+		<Layer Font="_hero" Text="MINES" InitCommand="y,125+28;horizalign,left" Command="%JudgmentLabel" FailedCommand="diffuse,0.53,0.53,0.53,1" />
+		<Layer Font="_hero" Text="HANDS" InitCommand="y,125+42;horizalign,left" Command="%JudgmentLabel" FailedCommand="diffuse,0.53,0.53,0.53,1" />
+
+		<Layer Font="_num1" Text="" InitCommand="y,125+0;x,-14" Command="%StatsNumber" SetCommand="%function(self) self:settext(_G[judgmentList[7]][2]) end" FailedCommand="diffuse,0.7,0.7,0.7,1" />
+		<Layer Font="_num1" Text="" InitCommand="y,125+14;x,-14" Command="%StatsNumber" SetCommand="%function(self) self:settext(_G[judgmentList[8]][2]) end" FailedCommand="diffuse,0.7,0.7,0.7,1" />
+		<Layer Font="_num1" Text="" InitCommand="y,125+28;x,-14" Command="%StatsNumber" SetCommand="%function(self) self:settext(_G[judgmentList[9]][2]) end" FailedCommand="diffuse,0.7,0.7,0.7,1" />
+		<Layer Font="_num1" Text="" InitCommand="y,125+42;x,-14" Command="%StatsNumber" SetCommand="%function(self) self:settext(_G[judgmentList[11]][2]) end" FailedCommand="diffuse,0.7,0.7,0.7,1" />
+
+		<ActorFrame InitCommand="%function() j = 0 n = 2 end" />
+		<Layer File="JudgeGraph.xml" InitCommand="%function(self) self:x(-178) self:y(20*j - 6) end" />
+		<Layer File="JudgeGraph.xml" InitCommand="%function(self) self:x(-178) self:y(20*j - 6) end" />
+		<Layer File="JudgeGraph.xml" InitCommand="%function(self) self:x(-178) self:y(20*j - 6) end" />
+		<Layer File="JudgeGraph.xml" InitCommand="%function(self) self:x(-178) self:y(20*j - 6) end" />
+		<Layer File="JudgeGraph.xml" InitCommand="%function(self) self:x(-178) self:y(20*j - 6) end" />
+		<Layer File="JudgeGraph.xml" InitCommand="%function(self) self:x(-178) self:y(20*j - 6) end" />
+
+	</children></Layer>
+</children></ActorFrame>

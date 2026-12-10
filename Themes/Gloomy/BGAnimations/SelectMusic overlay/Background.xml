@@ -1,0 +1,8 @@
+<ActorFrame><children>
+	<Layer File="@ThemeFile('grass_back.png')" Command="x,SCREEN_CENTER_X;y,SCREEN_BOTTOM-7;vertalign,bottom" />
+	<Layer File="@ThemeFile('sign1.png')" Condition="GAMESTATE:IsPlayerEnabled(PLAYER_1)" Command="x,SCREEN_CENTER_X-189;y,SCREEN_BOTTOM-79;" />
+	<Layer File="@ThemeFile('sign2.png')" Condition="GAMESTATE:IsPlayerEnabled(PLAYER_2)" Command="x,SCREEN_CENTER_X+190;y,SCREEN_BOTTOM-79;" />
+	<Layer File="@ThemeFile('grass_front.png')" Command="x,SCREEN_CENTER_X;y,SCREEN_BOTTOM;vertalign,bottom" />
+	<Layer File="@ThemeFile('gloomy 3x4.png')" Condition="GAMESTATE:IsPlayerEnabled(PLAYER_1)" Command="@'x,SCREEN_CENTER_X-281;y,373;zoom,0.34;animate,0;aux,'..math.random(0,11)..';queuecommand,Gloom'" CurrentSongChangedMessageCommand="queuecommand,Gloom" CurrentStepsP1ChangedMessageCommand="queuecommand,Gloom" GloomCommand="%function(self) local r = math.random(0,10) if r >= self:getaux() then r = r+1 end self:setstate(r) self:aux(r) end" />
+	<Layer File="@ThemeFile('gloomy 3x4.png')" Condition="GAMESTATE:IsPlayerEnabled(PLAYER_2)" Command="@'x,SCREEN_CENTER_X+280;y,373;zoom,0.34;animate,0;aux,'..math.random(0,11)..';queuecommand,Gloom'" CurrentSongChangedMessageCommand="queuecommand,Gloom" CurrentStepsP2ChangedMessageCommand="queuecommand,Gloom" GloomCommand="%function(self) local r = math.random(0,10) if r >= self:getaux() then r = r+1 end self:setstate(r) self:aux(r) end" />
+</children></ActorFrame>

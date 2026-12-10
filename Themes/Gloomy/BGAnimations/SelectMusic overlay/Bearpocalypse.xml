@@ -1,0 +1,22 @@
+<ActorFrame><children>
+	<Layer Type="ActorFrame" Condition="GAMESTATE:IsPlayerEnabled(PLAYER_1)" ><children>
+		<Layer File="@ThemeFile('speechbubble.png')" Command="x,SCREEN_CENTER_X-232;y,276" />
+
+		<Layer Font="_hero" Text="Player Ghost Data:" Command="x,SCREEN_CENTER_X-288;y,258;horizalign,left;shadowlength,0;zoom,0.5;diffuse,0,0,0,1" />
+		<Layer Font="_anja" Text="does it exists" Command="horizalign,left;x,SCREEN_CENTER_X-195;y,257.5;shadowlength,0;zoom,0.5;diffuse,0.92,0.56,0.68,1" SongInfoMessageCommand="queuecommand,Text" TextCommand="%function(self) local str,val = GhostDataText(1,1); if val == 0 then self:diffuse(0.5,0.5,0.5,1); self:zoom(0.45); self:y(258.5) elseif val == 1 then self:diffuse(0.3,0.8,0.3,1) else self:diffuse(1,0.5,0.5,1) end self:settext(str) end" />
+
+		<Layer Font="_hero" Text="Machine Ghost Data:" Command="x,SCREEN_CENTER_X-293;y,271;horizalign,left;shadowlength,0;zoom,0.5;diffuse,0,0,0,1" />
+		<Layer Font="_anja" Text="does it exist?" Command="horizalign,left;x,SCREEN_CENTER_X-191;y,270.5;shadowlength,0;zoom,0.5;diffuse,0.92,0.56,0.68,1" SongInfoMessageCommand="queuecommand,Text" TextCommand="%function(self) local str,val = GhostDataText(1,0); if val == 1 then self:diffuse(0.3,0.8,0.3,1) else self:diffuse(1,0.5,0.5,1) end self:settext(str) end" />
+
+	</children></Layer>
+	<Layer Type="ActorFrame" Condition="GAMESTATE:IsPlayerEnabled(PLAYER_2)" ><children>
+		<Layer File="@ThemeFile('speechbubble.png')" Command="x,SCREEN_CENTER_X+232;y,276;rotationy,180" />
+
+		<Layer Font="_hero" Text="Player Ghost Data:" Command="x,SCREEN_CENTER_X+177;y,258;horizalign,left;shadowlength,0;zoom,0.5;diffuse,0,0,0,1" />
+		<Layer Font="_anja" Text="does it exists" Command="horizalign,left;x,SCREEN_CENTER_X+270;y,257.5;shadowlength,0;zoom,0.5;diffuse,0.92,0.56,0.68,1" SongInfoMessageCommand="queuecommand,Text" TextCommand="%function(self) local str,val = GhostDataText(2,2); if val == 0 then self:diffuse(0.5,0.5,0.5,1); self:zoom(0.45); self:y(258.5) elseif val == 1 then self:diffuse(0.3,0.8,0.3,1) else self:diffuse(1,0.5,0.5,1) end self:settext(str) end" />
+
+		<Layer Font="_hero" Text="Machine Ghost Data:" Command="x,SCREEN_CENTER_X+172;y,271;horizalign,left;shadowlength,0;zoom,0.5;diffuse,0,0,0,1" />
+		<Layer Font="_anja" Text="does it exist?" Command="horizalign,left;x,SCREEN_CENTER_X+274;y,270.5;shadowlength,0;zoom,0.5;diffuse,0.92,0.56,0.68,1" SongInfoMessageCommand="queuecommand,Text" TextCommand="%function(self) local str,val = GhostDataText(2,0); if val == 1 then self:diffuse(0.3,0.8,0.3,1) else self:diffuse(1,0.5,0.5,1) end self:settext(str) end" />
+
+		</children></Layer>
+</children></ActorFrame>

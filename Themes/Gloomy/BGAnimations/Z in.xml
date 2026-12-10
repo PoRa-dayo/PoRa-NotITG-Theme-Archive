@@ -1,0 +1,19 @@
+<ActorFrame><children>
+    <Layer Type="Quad" OnCommand="hidden,1;queuecommand,Audio"
+    AudioCommand="%function(self)
+        Sound('Common transition')
+    end"/>
+	<Layer Type="ActorFrame" Command="x,SCREEN_CENTER_X;y,SCREEN_CENTER_Y-30" InitCommand="%function() slashCount = 0 function slash(self) self:zoom(1.4) self:x(35*slashCount*(math.mod(slashCount,2)-0.5)) self:y(-60+65*(math.mod(slashCount+2,4))) self:rotationz(-15) self:rotationy(math.mod(180*slashCount,360)) self:sleep(slashCount*0.06) slashCount = slashCount + 1 self:queuecommand('Go') end end" ><children>
+		<Layer File="@ThemeFile('Claw mark.png')" Command="%slash" InitCommand="cropbottom,1;cropright,1;zwrite,1;blend,noeffect" GoCommand="linear,0.2;cropbottom,0;cropright,0" />
+		<Layer File="@ThemeFile('Claw mark.png')" Command="%slash" InitCommand="cropbottom,1;cropright,1;zwrite,1;blend,noeffect" GoCommand="linear,0.2;cropbottom,0;cropright,0" />
+		<Layer File="@ThemeFile('Claw mark.png')" Command="%slash" InitCommand="cropbottom,1;cropright,1;zwrite,1;blend,noeffect" GoCommand="linear,0.2;cropbottom,0;cropright,0" />
+		<Layer File="@ThemeFile('Claw mark.png')" Command="%slash" InitCommand="cropbottom,1;cropright,1;zwrite,1;blend,noeffect" GoCommand="linear,0.2;cropbottom,0;cropright,0" />
+		<Layer File="@ThemeFile('Claw mark.png')" Command="%slash" InitCommand="cropbottom,1;cropright,1;zwrite,1;blend,noeffect" GoCommand="linear,0.2;cropbottom,0;cropright,0" />
+		<Layer File="@ThemeFile('Claw mark.png')" Command="%slash" InitCommand="cropbottom,1;cropright,1;zwrite,1;blend,noeffect" GoCommand="linear,0.2;cropbottom,0;cropright,0" />
+		<Layer File="@ThemeFile('Claw mark.png')" Command="%slash" InitCommand="cropbottom,1;cropright,1;zwrite,1;blend,noeffect" GoCommand="linear,0.2;cropbottom,0;cropright,0" />
+		<Layer File="@ThemeFile('Claw mark.png')" Command="%slash" InitCommand="cropbottom,1;cropright,1;zwrite,1;blend,noeffect" GoCommand="linear,0.2;cropbottom,0;cropright,0" />
+		<Layer File="@ThemeFile('Claw mark.png')" Command="%slash" InitCommand="cropbottom,1;cropright,1;zwrite,1;blend,noeffect" GoCommand="linear,0.2;cropbottom,0;cropright,0" />
+		<Layer File="@ThemeFile('Claw mark.png')" Command="%slash" InitCommand="cropbottom,1;cropright,1;zwrite,1;blend,noeffect" GoCommand="linear,0.2;cropbottom,0;cropright,0" />
+	</children></Layer>
+	<Layer Type="Quad" InitCommand="ztest,1;stretchto,SCREEN_LEFT,SCREEN_TOP,SCREEN_RIGHT,SCREEN_BOTTOM;diffuse,0,0,0,1" Command="sleep,0.6;diffuse,0,0,0,0" />
+</children></ActorFrame>

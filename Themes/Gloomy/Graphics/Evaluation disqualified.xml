@@ -1,0 +1,3 @@
+<ActorFrame><children>
+	<Layer Font="_anja" Text="DISQUALIFIED FROM RANKING" Command="shadowlength,0;zoom,0.54;diffuse,0,0,0,1" Fail1Command="%function(self) if Failed[1] then self:diffuse(0.38,0.38,0.38,1) end end" Fail2Command="%function(self) if Failed[2] then self:diffuse(0.38,0.38,0.38,1)  end end" />
+</children></ActorFrame>

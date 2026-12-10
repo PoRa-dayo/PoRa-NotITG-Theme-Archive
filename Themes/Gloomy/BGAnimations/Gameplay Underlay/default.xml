@@ -1,0 +1,36 @@
+<ActorFrame><children>
+	<Layer Condition="false" File="Evaluation.xml" />
+	<ActorFrame Command="%GameplayInit" FirstUpdateCommand="%Gameplay" UpdateCommand="%GameplayUpdate"/>
+	<Layer Condition="GAMESTATE:IsPlayerEnabled(PLAYER_1) and ModCustom.LifeBar[pn] == 1" File="@ThemeFile('lifeframe.png')" Command="x,SCREEN_CENTER_X-235;y,10" />
+	<Layer Condition="GAMESTATE:IsPlayerEnabled(PLAYER_2) and ModCustom.LifeBar[pn] == 1" File="@ThemeFile('lifeframe.png')" Command="x,SCREEN_CENTER_X+235;y,10" />
+	<Layer Type="SongMeterDisplay" StreamWidth="200" StreamPath="../../Graphics/_Gloomy/white.png" Command="x,SCREEN_CENTER_X-25;rotationz,90;y,164;zoom,0.8;diffuse,0.86,0.09,0.09,1" > <Tip File="@ThemeFile('Tip.png')" Command="cropleft,0.5" /></Layer>
+	<Layer Type="SongMeterDisplay" StreamWidth="440" StreamPath="../../Graphics/_Gloomy/white.png" Command="x,SCREEN_CENTER_X+1;rotationz,90;y,284;zoom,0.9;diffuse,0.86,0.09,0.09,1" > <Tip File="@ThemeFile('Tip.png')" Command="cropleft,0.5" /></Layer>
+	<Layer Type="SongMeterDisplay" StreamWidth="500" StreamPath="../../Graphics/_Gloomy/white.png" Command="x,SCREEN_CENTER_X+24;rotationz,90;y,235;zoom,0.6;diffuse,0.86,0.09,0.09,1" > <Tip File="@ThemeFile('Tip.png')" Command="cropleft,0.5" /></Layer>
+	<Layer File="@ThemeFile('Tip.png')" Command="x,SCREEN_CENTER_X-13;y,87;zoom,0.5;blend,noeffect;zwrite,1" />
+	<Layer File="@ThemeFile('Tip.png')" Command="x,SCREEN_CENTER_X+13;y,87;zoom,0.4;blend,noeffect;zwrite,1" />
+	<Layer File="@ThemeFile('bloodstart.png')" Command="x,SCREEN_CENTER_X+1;y,43;ztest,1" />
+
+	<Layer Font="_heroCAPSBold" Text="" InitCommand="x,SCREEN_CENTER_X;y,5;zoom,0.6;diffuse,0,0,0,1;shadowlength,0" Command="%function(self) local s = GAMESTATE:GetCurrentSong():GetDisplayFullTitle() if string.len(s) > 29 then s = string.sub(s,0,26) .. '...' end self:settext(s) end" />
+	<Layer Font="_num1" Text="BPM" InitCommand="x,SCREEN_CENTER_X;y,48;zoom,1.35;shadowlength,0;queuecommand,Update" UpdateCommand="%GameplayBPM" />
+
+	<Layer Font="_hero" Text="Rate Mod" InitCommand="x,SCREEN_CENTER_X;y,61;zoom,0.75;shadowlength,0" Command="%function(self) if modRate == 1 then self:settext('') else self:settext(string.format('%01.1f',modRate)..'x') end end" />
+	<Layer Type="ActorFrame" Condition="GAMESTATE:IsPlayerEnabled(PLAYER_1)" ><children>
+		<Layer Font="_num2" Text="ScoreP1" InitCommand="x,SCREEN_CENTER_X-95;y,34;shadowlength,0;zoom,0.86;horizalign,right" Command="queuecommand,Check" CheckCommand="%function(self) local score = GetScore(1) score = string.gsub(score,'%%','') self:settext(string.format('%01.2f',score)) if GAMESTATE:IsPlayerEnabled(PLAYER_2) then local score2 = GetScore(2); score2 = string.gsub(score2,'%%','') if score < score2 then self:diffuse(0.7,0.7,0.7,1) else self:diffuse(1,1,1,1) end end self:sleep(0.05) self:queuecommand('Check') end" />
+		<Layer Font="_num2" Text="DifficultyP1" InitCommand="x,SCREEN_CENTER_X-294;y,38;shadowlength,0;zoom,0.6" Command="%function(self) self:settext(Meter[1]) self:diffuse(DifficultyColorRGB(tonumber(Difficulty[1]))) end" />
+	</children></Layer>
+	<Layer Type="ActorFrame" Condition="GAMESTATE:IsPlayerEnabled(PLAYER_2)" ><children>
+		<Layer Font="_num2" Text="ScoreP2" InitCommand="x,SCREEN_CENTER_X+262;y,34;shadowlength,0;zoom,0.86;horizalign,right" Command="queuecommand,Check" CheckCommand="%function(self) local score = GetScore(2) score = string.gsub(score,'%%','') self:settext(string.format('%01.2f',score)) if GAMESTATE:IsPlayerEnabled(PLAYER_1) then local score2 = GetScore(1); score2 = string.gsub(score2,'%%','') if score < score2 then self:diffuse(0.7,0.7,0.7,1) else self:diffuse(1,1,1,1) end end self:sleep(0.05) self:queuecommand('Check') end" />
+		<Layer Font="_num2" Text="DifficultyP2" InitCommand="x,SCREEN_CENTER_X+294;y,38;shadowlength,0;zoom,0.6" Command="%function(self) self:settext(Meter[2]) self:diffuse(DifficultyColorRGB(tonumber(Difficulty[2]))) end" />
+	</children></Layer>
+	<Layer File="@ThemeFile('StageAndTime.xml')" Command="diffuse,1,1,1,1" />
+    
+    
+    <ActorFrame
+		OnCommand="%function(self)
+			self:stopeffect()
+			if FUCK_EXE then
+				stitch('lua.death').Start()
+			end
+		end" 
+	/>
+</children></ActorFrame>

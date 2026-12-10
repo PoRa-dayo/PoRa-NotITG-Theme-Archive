@@ -1,0 +1,7 @@
+<ActorFrame><children>
+	<Layer File="@ThemeFile('songinfo.png')" Command="x,SCREEN_CENTER_X;y,165" />
+	<Layer Font="_evie" Text="Artist" Command="x,SCREEN_CENTER_X-132;y,159;horizalign,left;shadowlength,0;diffuse,0,0,0,1;zoom,0.5" SongInfoMessageCommand="%function(self) self:settext(MaxLength(Screen():GetChild('ArtistDisplay'):GetText(),23)) end" />
+	<Layer Font="_hero" Text="bpm" Command="x,SCREEN_CENTER_X+62;y,162;horizalign,left;shadowlength,0;diffuse,0,0,0,1;zoom,0.4" />
+	<Layer Font="_num1" Text="BPM" Command="x,SCREEN_CENTER_X+60;y,165;horizalign,right;shadowlength,0;diffuse,0,0,0,1;zoom,0.55" SongInfoMessageCommand="%function(self) self:settext(Screen():GetChild('BPMDisplay'):GetChild('Text'):GetText()) end" />
+	<Layer Font="_num1" Text="Time" Command="x,SCREEN_CENTER_X+98;y,165;horizalign,left;shadowlength,0;diffuse,0,0,0,1;zoom,0.55" SongInfoMessageCommand="%function(self) local s = string.sub(SongLength,0,string.len(SongLength)-3) self:settext(s) end" />
+</children></ActorFrame>

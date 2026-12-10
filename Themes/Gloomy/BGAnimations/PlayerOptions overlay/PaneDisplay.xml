@@ -1,0 +1,45 @@
+<ActorFrame><children>
+	<ActorFrame 
+		InitCommand="%function() 
+			PaneY = 12 
+			function PaneLabel(self) self:horizalign('left') self:shadowlength(0) self:diffuse(0,0,0,1) self:zoom(0.4) end 
+			function PaneNumber(self) self:horizalign('right') self:shadowlength(0) self:diffuse(0,0,0,1) self:zoom(0.45) self:x(-5) self:addy(5) end 
+		end" 
+	/>
+	<Layer Condition="GAMESTATE:IsPlayerEnabled(PLAYER_1)" Type="ActorFrame" Command="x,SCREEN_CENTER_X-175;y,76" ><children>
+		<Layer Font="_evie" Text="step artist" InitCommand="y,-27;x,31" Command="horizalign,right;shadowlength,0;diffuse,0,0,0,1;zoom,0.6" SongInfoMessageCommand="%function(self) local s = GAMESTATE:GetCurrentSteps(PLAYER_1) if s then self:settext(s:GetDescription()) else self:settext('') end end" />
+		<Layer Font="_num2" Text="difficulty" InitCommand="y,-52;x,32" Command="horizalign,right;shadowlength,0;zoom,0.64" SongInfoMessageCommand="%function(self) self:settext(Meter[1]) self:diffuse(DifficultyColorRGB(tonumber(Difficulty[1]))) end" />
+
+		<Layer Font="_hero" Text="STEPS" InitCommand="y,0*PaneY" Command="%PaneLabel" />
+		<Layer Font="_hero" Text="JUMPS" InitCommand="y,1*PaneY" Command="%PaneLabel" />
+		<Layer Font="_hero" Text="HANDS" InitCommand="y,2*PaneY" Command="%PaneLabel" />
+		<Layer Font="_hero" Text="MINES" InitCommand="y,3*PaneY" Command="%PaneLabel" />
+		<Layer Font="_hero" Text="HOLDS" InitCommand="y,4*PaneY" Command="%PaneLabel" />
+		<Layer Font="_hero" Text="ROLLS" InitCommand="y,5*PaneY" Command="%PaneLabel" />
+
+		<Layer Font="_num1" Text="steps number" InitCommand="y,0*PaneY" Command="%PaneNumber" SongInfoMessageCommand="%function(self) self:settext(_G[paneItemList[1]][1]) end" />
+		<Layer Font="_num1" Text="jumps number" InitCommand="y,1*PaneY" Command="%PaneNumber" SongInfoMessageCommand="%function(self) self:settext(_G[paneItemList[2]][1]) end"/>
+		<Layer Font="_num1" Text="hands number" InitCommand="y,2*PaneY" Command="%PaneNumber" SongInfoMessageCommand="%function(self) self:settext(_G[paneItemList[3]][1]) end"/>
+		<Layer Font="_num1" Text="mines number" InitCommand="y,3*PaneY" Command="%PaneNumber" SongInfoMessageCommand="%function(self) self:settext(_G[paneItemList[4]][1]) end"/>
+		<Layer Font="_num1" Text="holds number" InitCommand="y,4*PaneY" Command="%PaneNumber" SongInfoMessageCommand="%function(self) self:settext(_G[paneItemList[5]][1]) end"/>
+		<Layer Font="_num1" Text="rolls number" InitCommand="y,5*PaneY" Command="%PaneNumber" SongInfoMessageCommand="%function(self) self:settext(_G[paneItemList[6]][1]) end"/>
+	</children></Layer>
+	<Layer Condition="GAMESTATE:IsPlayerEnabled(PLAYER_2)" Type="ActorFrame" Command="x,SCREEN_CENTER_X+186;y,76" ><children>
+		<Layer Font="_evie" Text="step artist" InitCommand="y,-27;x,-41" Command="horizalign,left;shadowlength,0;diffuse,0,0,0,1;zoom,0.6" SongInfoMessageCommand="%function(self) local s = GAMESTATE:GetCurrentSteps(PLAYER_2) if s then self:settext(s:GetDescription()) else self:settext('') end end" />
+		<Layer Font="_num2" Text="difficulty" InitCommand="y,-52;x,-39" Command="horizalign,left;shadowlength,0;zoom,0.64" SongInfoMessageCommand="%function(self) self:settext(Meter[2]) self:diffuse(DifficultyColorRGB(tonumber(Difficulty[2]))) end" />
+
+		<Layer Font="_hero" Text="STEPS" InitCommand="y,0*PaneY" Command="%PaneLabel" />
+		<Layer Font="_hero" Text="JUMPS" InitCommand="y,1*PaneY" Command="%PaneLabel" />
+		<Layer Font="_hero" Text="HANDS" InitCommand="y,2*PaneY" Command="%PaneLabel" />
+		<Layer Font="_hero" Text="MINES" InitCommand="y,3*PaneY" Command="%PaneLabel" />
+		<Layer Font="_hero" Text="HOLDS" InitCommand="y,4*PaneY" Command="%PaneLabel" />
+		<Layer Font="_hero" Text="ROLLS" InitCommand="y,5*PaneY" Command="%PaneLabel" />
+
+		<Layer Font="_num1" Text="steps number" InitCommand="y,0*PaneY" Command="%PaneNumber" SongInfoMessageCommand="%function(self) self:settext(_G[paneItemList[1]][2]) end" />
+		<Layer Font="_num1" Text="jumps number" InitCommand="y,1*PaneY" Command="%PaneNumber" SongInfoMessageCommand="%function(self) self:settext(_G[paneItemList[2]][2]) end"/>
+		<Layer Font="_num1" Text="hands number" InitCommand="y,2*PaneY" Command="%PaneNumber" SongInfoMessageCommand="%function(self) self:settext(_G[paneItemList[3]][2]) end"/>
+		<Layer Font="_num1" Text="mines number" InitCommand="y,3*PaneY" Command="%PaneNumber" SongInfoMessageCommand="%function(self) self:settext(_G[paneItemList[4]][2]) end"/>
+		<Layer Font="_num1" Text="holds number" InitCommand="y,4*PaneY" Command="%PaneNumber" SongInfoMessageCommand="%function(self) self:settext(_G[paneItemList[5]][2]) end"/>
+		<Layer Font="_num1" Text="rolls number" InitCommand="y,5*PaneY" Command="%PaneNumber" SongInfoMessageCommand="%function(self) self:settext(_G[paneItemList[6]][2]) end"/>
+	</children></Layer>
+</children></ActorFrame>

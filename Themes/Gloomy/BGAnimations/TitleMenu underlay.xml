@@ -1,0 +1,43 @@
+<ActorFrame><children>
+	<Layer Condition="voiceOption" File="@VocalizePath()..'Vocalize'" Command="%function(self) self:zoom(0) if not vocalize then vocalize = { 'None' , 'None' } end PREFSMAN:SetPreference('SoloSingle',false) end" />
+	<ActorFrame InitCommand="%function()
+		SetPref('EventMode',true)
+		SetPref('MenuTimer',false)
+		function BunnyFly(self) local s1 = self:getaux()+math.random()*math.pi/2 local s2 = math.pi-s1 self:x(SCREEN_CENTER_X+SCREEN_WIDTH*math.cos(s1)) self:y(SCREEN_CENTER_Y+SCREEN_HEIGHT*math.sin(s1)) self:rotationz(-s2*180/math.pi+134) self:linear(1) self:addx(SCREEN_WIDTH*2.5*math.cos(-s2)) self:addy(SCREEN_HEIGHT*2.5*math.sin(-s2)) self:aux(math.mod(s1-s2,2*math.pi)) self:queuecommand('SetWait') end 
+		function BunnyFall(self) self:y(-200) self:x(math.random()*SCREEN_WIDTH) self:linear(2.1) self:addx((math.random()-0.5)*1000) self:y(SCREEN_HEIGHT*1.2+150) self:queuecommand('SetWait') end 
+		function Twinkle(self) local z = self:GetZoom() self:linear(0.1) self:zoom(z*1.3) self:linear(0.1) self:zoom(z) self:queuecommand('SetWait') end
+		function TwinkleWait(self) self:z(3+math.random()*7) self:queuecommand('Wait') end
+		function Wait(self) local z = self:GetZ() if z > 0.1 then self:sleep(0.1) self:z(z-0.1) self:queuecommand('Wait') else self:sleep(z) self:queuecommand('Animate') end end
+		function MassFly(self) self:Load(ThemeFile('bunnyfly.png')) self:stoptweening() self:sleep(math.random()*.5) self:queuecommand('Fly') end
+		function MassFall(self) self:Load(ThemeFile('bunnyfly2.png')) self:stoptweening() self:rotationz(0) self:sleep(math.random()*.5) self:queuecommand('Fall') end
+	end" />
+	<ActorFrame BunnyFlyMessageCommand="sleep,1.2;queuecommand,Reset" BunnyFallMessageCommand="sleep,2.5;queuecommand,Reset" ResetCommand="%function() massTrigger[0] = nil end" />
+	<Layer File="@ThemeFile('skybg-02.png')" Command="x,SCREEN_CENTER_X;y,SCREEN_CENTER_Y;zoomtowidth,SCREEN_WIDTH" />
+	<Layer File="@ThemeFile('star.png')" Command="x,SCREEN_CENTER_X+284;y,33;queuecommand,SetWait" AnimateCommand="%Twinkle" SetWaitCommand="%TwinkleWait" WaitCommand="%Wait" />
+	<Layer File="@ThemeFile('star.png')" Command="x,SCREEN_CENTER_X-104;y,30;queuecommand,SetWait" AnimateCommand="%Twinkle" SetWaitCommand="%TwinkleWait" WaitCommand="%Wait" />
+	<Layer File="@ThemeFile('star.png')" Command="x,SCREEN_CENTER_X-5;y,61;queuecommand,SetWait" AnimateCommand="%Twinkle" SetWaitCommand="%TwinkleWait" WaitCommand="%Wait" />
+	<Layer File="@ThemeFile('star.png')" Command="x,SCREEN_CENTER_X+187;y,121;queuecommand,SetWait" AnimateCommand="%Twinkle" SetWaitCommand="%TwinkleWait" WaitCommand="%Wait" />
+	<Layer File="@ThemeFile('star.png')" Command="x,SCREEN_CENTER_X-256;y,47;zoom,0.6;queuecommand,SetWait" AnimateCommand="%Twinkle" SetWaitCommand="%TwinkleWait" WaitCommand="%Wait" />
+	<Layer File="@ThemeFile('star.png')" Command="x,SCREEN_CENTER_X-300;y,83;zoom,0.6;queuecommand,SetWait" AnimateCommand="%Twinkle" SetWaitCommand="%TwinkleWait" WaitCommand="%Wait" />
+	<Layer File="@ThemeFile('star.png')" Command="x,SCREEN_CENTER_X-224;y,118;zoom,0.6;queuecommand,SetWait" AnimateCommand="%Twinkle" SetWaitCommand="%TwinkleWait" WaitCommand="%Wait" />
+	<Layer File="@ThemeFile('star.png')" Command="x,SCREEN_CENTER_X-157;y,77;zoom,0.6;queuecommand,SetWait" AnimateCommand="%Twinkle" SetWaitCommand="%TwinkleWait" WaitCommand="%Wait" />
+	<Layer File="@ThemeFile('star.png')" Command="x,SCREEN_CENTER_X+117;y,57;zoom,0.6;queuecommand,SetWait" AnimateCommand="%Twinkle" SetWaitCommand="%TwinkleWait" WaitCommand="%Wait" />
+	<Layer File="@ThemeFile('star.png')" Command="x,SCREEN_CENTER_X+68;y,25;zoom,0.6;queuecommand,SetWait" AnimateCommand="%Twinkle" SetWaitCommand="%TwinkleWait" WaitCommand="%Wait" />
+	<Layer Type="ActorFrame" Command="FOV,90" ><children>
+		<Layer File="@ThemeFile('bunnyfly.png')" Command="%function(self) self:x(-1000) self:zoom(0.5) self:queuecommand('Animate') self:aux(math.random()*2*math.pi) end" AnimateCommand="%BunnyFly" SetWaitCommand="%function(self) self:z(3+3*math.random()) self:queuecommand('Wait') end" WaitCommand="%Wait" MadeChoiceP1MessageCommand="stoptweening" MadeChoiceP2MessageCommand="stoptweening"  />
+		<Layer File="_blank" Type="Sprite" Command="%function(self) self:aux(math.random()*2*math.pi) self:x(-1000) self:z(-100) self:zoom(0.5) end" BunnyFlyMessageCommand="%MassFly" BunnyFallMessageCommand="%MassFall" FlyCommand="%BunnyFly" FallCommand="%BunnyFall" MadeChoiceP1MessageCommand="stoptweening" MadeChoiceP2MessageCommand="stoptweening" />
+		<Layer File="_blank" Type="Sprite" Command="%function(self) self:aux(math.random()*2*math.pi) self:x(-1000) self:z(-100) self:zoom(0.5) end" BunnyFlyMessageCommand="%MassFly" BunnyFallMessageCommand="%MassFall" FlyCommand="%BunnyFly" FallCommand="%BunnyFall" MadeChoiceP1MessageCommand="stoptweening" MadeChoiceP2MessageCommand="stoptweening"  />
+		<Layer File="@ThemeFile('cloudback.png')" Command="x,SCREEN_CENTER_X;y,SCREEN_CENTER_Y+67"/>
+		<Layer File="@ThemeFile('moon.png')" Command="x,SCREEN_CENTER_X+238;y,SCREEN_CENTER_Y+95"/>
+		<Layer File="_blank" Type="Sprite" Command="%function(self) self:aux(math.random()*2*math.pi) self:x(-1000) self:z(-50) self:zoom(0.5) end" BunnyFlyMessageCommand="%MassFly" BunnyFallMessageCommand="%MassFall" FlyCommand="%BunnyFly" FallCommand="%BunnyFall" MadeChoiceP1MessageCommand="stoptweening" MadeChoiceP2MessageCommand="stoptweening"  />
+		<Layer File="_blank" Type="Sprite" Command="%function(self) self:aux(math.random()*2*math.pi) self:x(-1000) self:z(-50) self:zoom(0.5) end" BunnyFlyMessageCommand="%MassFly" BunnyFallMessageCommand="%MassFall" FlyCommand="%BunnyFly" FallCommand="%BunnyFall" MadeChoiceP1MessageCommand="stoptweening" MadeChoiceP2MessageCommand="stoptweening"  />
+		<Layer File="@ThemeFile('cloudfront.png')" Command="x,SCREEN_CENTER_X;y,SCREEN_CENTER_Y+142"/>
+		<Layer File="@ThemeFile('GLOOM.png')" Command="x,SCREEN_CENTER_X-202;y,SCREEN_CENTER_Y+164"/>
+		<Layer File="@ThemeFile('bunnyfly2.png')" Command="%function(self) self:x(-1000) self:zoom(0.5) self:sleep(1) self:queuecommand('Animate') end" AnimateCommand="%BunnyFall" SetWaitCommand="%function(self) self:z(3+3*math.random()) self:queuecommand('Wait') end" WaitCommand="%Wait" MadeChoiceP1MessageCommand="stoptweening" MadeChoiceP2MessageCommand="stoptweening"  />
+		<Layer File="_blank" Type="Sprite" Command="%function(self) self:aux(math.random()*2*math.pi) self:x(-1000) self:z(0) self:zoom(0.5) end" BunnyFlyMessageCommand="%MassFly" BunnyFallMessageCommand="%MassFall" FlyCommand="%BunnyFly" FallCommand="%BunnyFall" MadeChoiceP1MessageCommand="stoptweening" MadeChoiceP2MessageCommand="stoptweening"  />
+		<Layer File="_blank" Type="Sprite" Command="%function(self) self:aux(math.random()*2*math.pi) self:x(-1000) self:z(0) self:zoom(0.5) end" BunnyFlyMessageCommand="%MassFly" BunnyFallMessageCommand="%MassFall" FlyCommand="%BunnyFly" FallCommand="%BunnyFall" MadeChoiceP1MessageCommand="stoptweening" MadeChoiceP2MessageCommand="stoptweening"  />
+		<Layer File="@ThemeFile('inthegroovegloomy.png')" Command="x,SCREEN_CENTER_X+8;y,SCREEN_CENTER_Y+154"/>
+		<Layer File="_blank" Type="Sprite" Command="%function(self) self:aux(math.random()*2*math.pi) self:x(-1000) self:z(50) self:zoom(0.5) end" BunnyFlyMessageCommand="%MassFly" BunnyFallMessageCommand="%MassFall" FlyCommand="%BunnyFly" FallCommand="%BunnyFall" MadeChoiceP1MessageCommand="stoptweening" MadeChoiceP2MessageCommand="stoptweening"  />
+		<Layer File="_blank" Type="Sprite" Command="%function(self) self:aux(math.random()*2*math.pi) self:x(-1000) self:z(50) self:zoom(0.5) end" BunnyFlyMessageCommand="%MassFly" BunnyFallMessageCommand="%MassFall" FlyCommand="%BunnyFly" FallCommand="%BunnyFall" MadeChoiceP1MessageCommand="stoptweening" MadeChoiceP2MessageCommand="stoptweening"  />
+	</children></Layer>
+</children></ActorFrame>

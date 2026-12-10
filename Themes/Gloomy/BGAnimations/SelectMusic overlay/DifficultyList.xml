@@ -1,0 +1,17 @@
+<ActorFrame Condition="not GAMESTATE:IsCourseMode()" Command="x,SCREEN_CENTER_X-93;y,28" SongInfoMessageCommand="queuecommand,Update" ><children>
+	<Layer File="@ThemeFile('difficultycloud.png')" Command="x,93;y,9" />
+	<ActorFrame InitCommand="%function() function DifficultyListCommand(self,t) i = self:getaux() self:x((i-1)*(36)) self:shadowlength(0) DifficultyListRow(self,i,t) if t == 'meter' then self:horizalign('left') self:addx(-12) self:y(8) self:zoom(0.8) end end end" />
+	<ActorFrame UpdateCommand="%DifficultyList" />
+	<Layer Condition="GAMESTATE:IsPlayerEnabled(PLAYER_1)" Type="ActorFrame" UpdateCommand="x,(listPointerY[1]-1)*36" ><children>
+		<Layer File="@ThemeFile('bird 2x1.png')" Command="x,4;y,-8;animate,0;queuecommand,SetWait" SetWaitCommand="%function(self) self:setstate(0) self:aux(1+2*math.random()) self:queuecommand('Wait') end"  WaitCommand="%function(self) self:sleep(0.1) self:aux(self:getaux()-0.1) if self:getaux() < 0 then self:queuecommand('Flap') else self:queuecommand('Wait') end end" FlapCommand="setstate,1;sleep,0.2;queuecommand,SetWait" />
+	</children></Layer>
+	<Layer Condition="GAMESTATE:IsPlayerEnabled(PLAYER_2)" Type="ActorFrame" UpdateCommand="x,(listPointerY[2]-1)*36" ><children>
+		<Layer File="@ThemeFile('bird 2x1.png')" Command="y,24;animate,0;queuecommand,SetWait" SetWaitCommand="%function(self) self:setstate(0) self:aux(1+2*math.random()) self:queuecommand('Wait') end"  WaitCommand="%function(self) self:sleep(0.1) self:aux(self:getaux()-0.1) if self:getaux() < 0 then self:queuecommand('Flap') else self:queuecommand('Wait') end end" FlapCommand="setstate,1;sleep,0.2;queuecommand,SetWait" />
+	</children></Layer>
+	<Layer Font="_num1" Text="" InitCommand="aux,1" UpdateCommand="%function(self) DifficultyListCommand(self,'meter') end" />
+	<Layer Font="_num1" Text="" InitCommand="aux,2" UpdateCommand="%function(self) DifficultyListCommand(self,'meter') end" />
+	<Layer Font="_num1" Text="" InitCommand="aux,3" UpdateCommand="%function(self) DifficultyListCommand(self,'meter') end" />
+	<Layer Font="_num1" Text="" InitCommand="aux,4" UpdateCommand="%function(self) DifficultyListCommand(self,'meter') end" />
+	<Layer Font="_num1" Text="" InitCommand="aux,5" UpdateCommand="%function(self) DifficultyListCommand(self,'meter') end" />
+	<Layer Font="_num1" Text="" InitCommand="aux,6" UpdateCommand="%function(self) DifficultyListCommand(self,'meter') end" />
+</children></ActorFrame>

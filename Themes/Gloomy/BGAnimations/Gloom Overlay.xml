@@ -1,0 +1,3 @@
+<ActorFrame><children>
+	<Layer File="@ThemeFile('Gloom.mpg')" InitCommand="x,SCREEN_CENTER_X;y,SCREEN_CENTER_Y" Command="%function(self) local x = SCREEN_WIDTH/self:GetWidth() local y = SCREEN_HEIGHT/self:GetHeight() self:zoom(math.min(x,y)) end" />
+</children></ActorFrame>

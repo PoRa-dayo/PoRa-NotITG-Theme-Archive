@@ -1,0 +1,71 @@
+<ActorFrame><children>
+	<ActorFrame 
+		InitCommand="%function() 
+			JudgeY = 20
+			function JudgmentLabel(self) self:shadowlength(0) self:diffuse(0,0,0,1) self:zoom(0.5) end 
+			function JudgeNumber(self) self:horizalign('right') self:shadowlength(0) self:diffuse(1,1,1,1) self:zoom(0.9) self:addy(4) self:addx(2) self:queuecommand('Set') end 
+			function StatsNumber(self) self:horizalign('right') self:shadowlength(0) self:diffuse(0.7,0.85,0.7,1) self:zoom(0.6) self:addy(6) self:addx(2) self:queuecommand('Set') end 
+			function GameplayJudgeNumber(self) for pn=1,2 do if GAMESTATE:IsPlayerEnabled(pn-1) then self:settext(judge[pn][self:getaux()]) self:sleep(0.05) self:queuecommand('Set') end end end
+
+		end" 
+	/>
+	<Layer Font="_num2" Text="scoreSub" 	Command="x,SCREEN_CENTER_X+200;y,SCREEN_CENTER_Y-50;queuecommand,Update"  />
+
+	<Layer Condition="GAMESTATE:IsPlayerEnabled(PLAYER_1)" Type="ActorFrame" InitCommand="queuecommand,Check" CheckCommand="%function(self) if isDead[1] then self:playcommand('Failed') else self:sleep(0.1) self:queuecommand('Check') end end" ><children> 
+
+		<Layer Type="Quad" InitCommand="stretchto,SCREEN_CENTER_X,0,SCREEN_RIGHT,SCREEN_BOTTOM;diffuse,0.02,0.75,0.91,1" FailedCommand="diffuse,0,0,0,1" />
+		<Layer File="@ThemeFile('grass_back_passed.png')" InitCommand="x,SCREEN_CENTER_X;y,SCREEN_CENTER_Y-143;cropleft,0.5" FailedCommand="%function(self) self:Load(Gloomy('grass_back_failed.png')) end" />
+		<Layer File="@ThemeFile('grass_front_passed.png')" InitCommand="x,SCREEN_CENTER_X;y,SCREEN_CENTER_Y+34;cropleft,0.5" FailedCommand="%function(self) self:Load(Gloomy('grass_front_failed.png')) end" />
+
+		<Layer Font="_num2" Text="Percent Score" InitCommand="x,SCREEN_CENTER_X+132;y,224;shadowlength,0;zoom,0.92;queuecommand,Set" SetCommand="%function(self) self:settext(string.format('%01.2f',scoreSub[1])) self:sleep(0.05) self:queuecommand('Set') end" FailedCommand="diffuse,0,0,0,1" />
+		<Layer Type="ActorFrame" Command="x,SCREEN_CENTER_X+222;y,271" ><children>
+
+			<Layer Font="_hero" Text="FANTASTIC" InitCommand="y,0*JudgeY;horizalign,left" Command="%JudgmentLabel" />
+			<Layer Font="_hero" Text="EXCELLENT" InitCommand="y,1*JudgeY;horizalign,left" Command="%JudgmentLabel" />
+			<Layer Font="_hero" Text="GREAT" InitCommand="y,2*JudgeY;horizalign,left" Command="%JudgmentLabel" />
+			<Layer Font="_hero" Text="DECENT" InitCommand="y,3*JudgeY;horizalign,left" Command="%JudgmentLabel" />
+			<Layer Font="_hero" Text="WAY OFF" InitCommand="y,4*JudgeY;horizalign,left" Command="%JudgmentLabel" />
+			<Layer Font="_hero" Text="MISS" InitCommand="y,5*JudgeY;horizalign,left" Command="%JudgmentLabel" />
+			<Layer Font="_hero" Text="MINES" InitCommand="y,125+0;horizalign,left" Command="%JudgmentLabel" FailedCommand="diffuse,0.53,0.53,0.53,1" />
+
+			<Layer Font="_num1" Text="" InitCommand="aux,1;y,0*JudgeY;x,-12" Command="%JudgeNumber" SetCommand="%GameplayJudgeNumber" FailedCommand="diffuse,0,0,0,1" />
+			<Layer Font="_num1" Text="" InitCommand="aux,2;y,1*JudgeY;x,-12" Command="%JudgeNumber" SetCommand="%GameplayJudgeNumber" FailedCommand="diffuse,0,0,0,1" />
+			<Layer Font="_num1" Text="" InitCommand="aux,3;y,2*JudgeY;x,-12" Command="%JudgeNumber" SetCommand="%GameplayJudgeNumber" FailedCommand="diffuse,0,0,0,1" />
+			<Layer Font="_num1" Text="" InitCommand="aux,4;y,3*JudgeY;x,-12" Command="%JudgeNumber" SetCommand="%GameplayJudgeNumber" FailedCommand="diffuse,0,0,0,1" />
+			<Layer Font="_num1" Text="" InitCommand="aux,5;y,4*JudgeY;x,-12" Command="%JudgeNumber" SetCommand="%GameplayJudgeNumber" FailedCommand="diffuse,0,0,0,1" />
+			<Layer Font="_num1" Text="" InitCommand="aux,6;y,5*JudgeY;x,-12" Command="%JudgeNumber" SetCommand="%GameplayJudgeNumber" FailedCommand="diffuse,0,0,0,1" />
+			<Layer Font="_num1" Text="" InitCommand="aux,9;y,125+0;x,-12"	 Command="%StatsNumber" SetCommand="%GameplayJudgeNumber" FailedCommand="diffuse,0.7,0.7,0.7,1" />
+
+		</children></Layer>
+	</children></Layer>
+
+	<Layer Condition="GAMESTATE:IsPlayerEnabled(PLAYER_2)" Type="ActorFrame" InitCommand="queuecommand,Check" CheckCommand="%function(self) if isDead[2] then self:playcommand('Failed') else self:sleep(0.1) self:queuecommand('Check') end end" ><children> 
+
+		<Layer Type="Quad" InitCommand="stretchto,0,0,SCREEN_CENTER_X,SCREEN_BOTTOM;diffuse,0.02,0.75,0.91,1" FailedCommand="diffuse,0,0,0,1" />
+		<Layer File="@ThemeFile('grass_back_passed.png')" InitCommand="x,SCREEN_CENTER_X;y,SCREEN_CENTER_Y-143;cropright,0.5" FailedCommand="%function(self) self:Load(Gloomy('grass_back_failed.png')) end" />
+		<Layer File="@ThemeFile('grass_front_passed.png')" InitCommand="x,SCREEN_CENTER_X;y,SCREEN_CENTER_Y+34;cropright,0.5" FailedCommand="%function(self) self:Load(Gloomy('grass_front_failed.png')) end" />
+
+		<Layer Font="_num2" Text="Percent Score" InitCommand="x,SCREEN_CENTER_X-132;y,224;shadowlength,0;zoom,0.92;queuecommand,Set" SetCommand="%function(self) self:settext(string.format('%01.2f',scoreSub[2])) self:sleep(0.05) self:queuecommand('Set') end" FailedCommand="diffuse,0,0,0,1" />
+		<Layer Type="ActorFrame" Command="x,SCREEN_CENTER_X-222;y,271" ><children>
+
+			<Layer Font="_hero" Text="FANTASTIC" InitCommand="y,0*JudgeY;horizalign,right" Command="%JudgmentLabel" />
+			<Layer Font="_hero" Text="EXCELLENT" InitCommand="y,1*JudgeY;horizalign,right" Command="%JudgmentLabel" />
+			<Layer Font="_hero" Text="GREAT" InitCommand="y,2*JudgeY;horizalign,right" Command="%JudgmentLabel" />
+			<Layer Font="_hero" Text="DECENT" InitCommand="y,3*JudgeY;horizalign,right" Command="%JudgmentLabel" />
+			<Layer Font="_hero" Text="WAY OFF" InitCommand="y,4*JudgeY;horizalign,right" Command="%JudgmentLabel" />
+			<Layer Font="_hero" Text="MISS" InitCommand="y,5*JudgeY;horizalign,right" Command="%JudgmentLabel" />
+			<Layer Font="_hero" Text="MINES" InitCommand="y,125+0;horizalign,right" Command="%JudgmentLabel" FailedCommand="diffuse,0.53,0.53,0.53,1" />
+
+			<Layer Font="_num1" Text="" InitCommand="aux,1;y,0*JudgeY;x,75" Command="%JudgeNumber" SetCommand="%GameplayJudgeNumber" FailedCommand="diffuse,0,0,0,1" />
+			<Layer Font="_num1" Text="" InitCommand="aux,2;y,1*JudgeY;x,75" Command="%JudgeNumber" SetCommand="%GameplayJudgeNumber" FailedCommand="diffuse,0,0,0,1" />
+			<Layer Font="_num1" Text="" InitCommand="aux,3;y,2*JudgeY;x,75" Command="%JudgeNumber" SetCommand="%GameplayJudgeNumber" FailedCommand="diffuse,0,0,0,1" />
+			<Layer Font="_num1" Text="" InitCommand="aux,4;y,3*JudgeY;x,75" Command="%JudgeNumber" SetCommand="%GameplayJudgeNumber" FailedCommand="diffuse,0,0,0,1" />
+			<Layer Font="_num1" Text="" InitCommand="aux,5;y,4*JudgeY;x,75" Command="%JudgeNumber" SetCommand="%GameplayJudgeNumber" FailedCommand="diffuse,0,0,0,1" />
+			<Layer Font="_num1" Text="" InitCommand="aux,6;y,5*JudgeY;x,75" Command="%JudgeNumber" SetCommand="%GameplayJudgeNumber" FailedCommand="diffuse,0,0,0,1" />
+			<Layer Font="_num1" Text="" InitCommand="aux,9;y,125+0;x,75" 	Command="%StatsNumber" SetCommand="%GameplayJudgeNumber" FailedCommand="diffuse,0.7,0.7,0.7,1" />
+
+		</children></Layer>
+	</children></Layer>
+
+
+</children></ActorFrame>

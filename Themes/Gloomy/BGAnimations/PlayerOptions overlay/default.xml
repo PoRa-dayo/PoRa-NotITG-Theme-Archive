@@ -1,0 +1,13 @@
+<ActorFrame><children>
+	<ActorFrame InitCommand="%function() rowY = 27 rowBase = 45 end" Command="queuemessage,SongInfo" />
+	<Layer File="Background.xml" />
+	<Layer File="Bearpocalypse.xml" />
+	<Layer File="@ThemeFile('StageAndTime')" />
+	<Layer
+		Font="_anja"
+		Text="BPM And Rate"
+		Command="shadowlength,0;zoom,.7;x,SCREEN_CENTER_X;y,SCREEN_CENTER_Y+155;diffuse,#CCCCCC;queuecommand,Update"
+		RateModChangedMessageCommand="queuecommand,Update"
+		UpdateCommand="%function(self) local s = BPMlabelRate() s = string.gsub(s,'Music ','') self:settext(s) end"
+	/>
+</children></ActorFrame>

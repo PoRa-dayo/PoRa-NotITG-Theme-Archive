@@ -1,0 +1,38 @@
+<ActorFrame><children>
+	<Layer File="@ThemeFile('songinfo.png')" Command="x,SCREEN_CENTER_X;y,127" />
+	<Layer Font="_hero" Text="RATE" Command="x,SCREEN_CENTER_X-133;y,120;horizalign,left;shadowlength,0;diffuse,0,0,0,1;zoom,0.6" InitCommand="%function(self) self:settext(string.format('%01.1f',modRate) .. 'x Rate') end" />
+	<Layer Font="_hero" Text="bpm" Command="x,SCREEN_CENTER_X+63;y,123;horizalign,left;shadowlength,0;diffuse,0,0,0,1;zoom,0.4" />
+	<Layer Font="_num1" Text="BPM" Command="x,SCREEN_CENTER_X+61;y,126;horizalign,right;shadowlength,0;diffuse,0,0,0,1;zoom,0.55" InitCommand="%AdjustedBPM" />
+	<Layer Font="_num1" Text="Time" Command="x,SCREEN_CENTER_X+99;y,126;horizalign,left;shadowlength,0;diffuse,0,0,0,1;zoom,0.55" InitCommand="%function(self) local s = string.sub(SongLength,0,string.len(SongLength)-3) if string.len(s) == 4 then s = 0 .. s end self:settext(s) end" />
+	<Layer File="@ThemeFile('difficultycloud.png')" Command="x,SCREEN_CENTER_X;y,11" />
+	<Layer Font="_evie" Text="Song Name" Command="x,SCREEN_CENTER_X;y,7;shadowlength,0;diffuse,0,0,0,1;zoom,0.5" InitCommand="%function(self) self:settext(MaxLength(GAMESTATE:GetCurrentSong():GetDisplayFullTitle(),46)) end" />
+
+	<Layer Condition="GAMESTATE:IsPlayerEnabled(PLAYER_1)" Type="ActorFrame" Command="%function(self) self:queuecommand('Set'); if Failed[1] then self:queuecommand('Failed') end end" ><children> 
+		<Layer Font="_evie" Text="Step Artist" InitCommand="x,SCREEN_CENTER_X-144;y,124" Command="horizalign,right;shadowlength,0;zoom,0.55;diffuse,0,0,0,1" SetCommand="%function(self) self:settext(GAMESTATE:GetCurrentSteps(PLAYER_1):GetDescription()) end" />
+		<Layer Font="_num2" Text="Difficulty" InitCommand="x,SCREEN_CENTER_X-145;y,105" Command="horizalign,right;shadowlength,0;zoom,0.48" SetCommand="%function(self) self:settext(Meter[1]) self:diffuse(DifficultyColorRGB(tonumber(Difficulty[1]))) end" />
+		<Layer Font="_num2" Text="Percent Score" InitCommand="x,SCREEN_CENTER_X-132;y,224;shadowlength,0;zoom,0.92" FailedCommand="diffuse,0,0,0,1" SetCommand="%function(self) local s = Screen():GetChild('PercentP1'):GetChild('PercentP1'):GetText(); s = string.gsub(s,'%%','') self:settext(string.format('%01.2f',s)) end" />
+
+		<Layer Font="_hero" Text="Mods" InitCommand="x,SCREEN_CENTER_X-132;y,390;wrapwidthpixels,200;zoom,0.55;shadowlength,0;horizalign,left;vertalign,top;diffuse,0.38,0.38,0.38,1;blend,add;queuecommand,Mods" ModsCommand="%function(self) self:settext(Screen():GetChild('PlayerOptionsP1'):GetText()) end" />
+
+		<Layer Font="_num2" Text="Card" Command="x,SCREEN_CENTER_X-268;y,SCREEN_CENTER_Y-212;shadowlength,0;zoom,0.36;diffuse,0,0,0,1;queuecommand,Set" SetCommand="%function(self) local s = _G[paneItemList[8]][1] if tonumber(s) then s = math.max(tonumber(s),GetScore(1)) s = string.format('%01.2f',s) end self:settext(s) end"/>
+		<Layer Font="_num2" Text="Machine" Command="x,SCREEN_CENTER_X-268;y,SCREEN_CENTER_Y-179;shadowlength,0;zoom,0.36;diffuse,0,0,0,1;queuecommand,Set" SetCommand="%function(self) highScore = _G[paneItemList[7]][1] if tonumber(highScore) then highScore = math.max(tonumber(highScore),GetScore(1)) if GAMESTATE:GetCurrentSteps(PLAYER_1) == GAMESTATE:GetCurrentSteps(PLAYER_2) then highScore = math.max(highScore,GetScore(2)) end highScore = string.format('%01.2f',highScore) end self:settext(highScore) end"/>
+
+		<Layer Font="_hero" Text="Your Record" Command="x,SCREEN_CENTER_X-268;y,SCREEN_CENTER_Y-226;shadowlength,0;zoom,0.55;diffuse,0,0,0,1" />
+		<Layer Font="_hero" Text="" Command="x,SCREEN_CENTER_X-268;y,SCREEN_CENTER_Y-194;shadowlength,0;zoom,0.55;diffuse,0,0,0,1;queuecommand,Set" SetCommand="%function(self) local s = _G[paneItemList[9]][1] if s == THEME:GetMetric('PaneDisplay','EmptyMachineHighScoreName') or s == '?' then s = 'High Score' else s = s .. ' Record' end if highScore ~= _G[paneItemList[7]][1] then s = 'New Record' end self:settext(s) end" />
+	</children></Layer>
+
+	<Layer Condition="GAMESTATE:IsPlayerEnabled(PLAYER_2)" Type="ActorFrame" Command="%function(self) self:queuecommand('Set'); if Failed[2] then self:queuecommand('Failed') end end" ><children>
+		<Layer Font="_evie" Text="Step Artist" InitCommand="x,SCREEN_CENTER_X+146;y,124" Command="horizalign,left;shadowlength,0;diffuse,0,0,0,1;zoom,0.55" SetCommand="%function(self) self:settext(GAMESTATE:GetCurrentSteps(PLAYER_2):GetDescription()) end" />
+		<Layer Font="_num2" Text="Difficulty" InitCommand="x,SCREEN_CENTER_X+145;y,105" Command="horizalign,left;shadowlength,0;zoom,0.48" SetCommand="%function(self) self:settext(Meter[2]) self:diffuse(DifficultyColorRGB(tonumber(Difficulty[2]))) end" />
+		<Layer Font="_num2" Text="Percent Score" InitCommand="x,SCREEN_CENTER_X+132;y,224;shadowlength,0;zoom,0.92" FailedCommand="diffuse,0,0,0,1" SetCommand="%function(self) local s = Screen():GetChild('PercentP2'):GetChild('PercentP2'):GetText(); s = string.gsub(s,'%%','') self:settext(string.format('%01.2f',s)) end" />
+
+		<Layer Font="_hero" Text="Mods" InitCommand="x,SCREEN_CENTER_X+24;y,390;wrapwidthpixels,200;zoom,0.55;shadowlength,0;horizalign,left;vertalign,top;diffuse,0.38,0.38,0.38,1;blend,add;queuecommand,Mods" ModsCommand="%function(self) self:settext(Screen():GetChild('PlayerOptionsP2'):GetText()) end" />
+
+		<Layer Font="_num2" Text="Card" Command="x,SCREEN_CENTER_X+266;y,SCREEN_CENTER_Y-212;shadowlength,0;zoom,0.36;diffuse,0,0,0,1;queuecommand,Set" SetCommand="%function(self) local s = _G[paneItemList[8]][2] if tonumber(s) then s = math.max(tonumber(s),GetScore(2)) s = string.format('%01.2f',s) end self:settext(s) end"/>
+		<Layer Font="_num2" Text="Machine" Command="x,SCREEN_CENTER_X+266;y,SCREEN_CENTER_Y-179;shadowlength,0;zoom,0.36;diffuse,0,0,0,1;queuecommand,Set" SetCommand="%function(self) highScore = _G[paneItemList[7]][2] if tonumber(highScore) then highScore = math.max(tonumber(highScore),GetScore(2)) if GAMESTATE:GetCurrentSteps(PLAYER_1) == GAMESTATE:GetCurrentSteps(PLAYER_2) then highScore = math.max(highScore,GetScore(1)) end highScore = string.format('%01.2f',highScore) end self:settext(highScore) end"/>
+
+		<Layer Font="_hero" Text="Your Record" Command="x,SCREEN_CENTER_X+266;y,SCREEN_CENTER_Y-226;shadowlength,0;zoom,0.55;diffuse,0,0,0,1" />
+		<Layer Font="_hero" Text="" Command="x,SCREEN_CENTER_X+266;y,SCREEN_CENTER_Y-194;shadowlength,0;zoom,0.55;diffuse,0,0,0,1;queuecommand,Set" SetCommand="%function(self) local s = _G[paneItemList[9]][2] if s == THEME:GetMetric('PaneDisplay','EmptyMachineHighScoreName') or s == '?' then s = 'High Score' else s = s .. ' Record' end if highScore ~= _G[paneItemList[7]][2] then s = 'New Record' end self:settext(s) end" />
+	</children></Layer>
+
+</children></ActorFrame>
