@@ -108,7 +108,44 @@
 
 		judgmentFontList = list
 	end
+    
+-- Hold Judgment List
+holdJudgmentList = { 'Bebas', 'Code', 'Love', 'mute', 'None', 'Wendy' }
+if FUCK_EXE then -- Auto load on NotITG
+    local list = { 'Default' }
+    
+    local dir = string.sub(THEME:GetPath(2,'','_blank.png'),9)
+    dir = string.sub(dir,1,string.find(dir,'/')-1)
+    for _,v in pairs({ GAMESTATE:GetFileStructure('Themes/'.. dir ..'/Graphics/_HoldJudgments/') }) do
+        local t, _, name = string.find(v, "(.+) %dx%d")
+        if t then table.insert( list, name )
+        else print('[Hold Judgment] Error in loading ' .. v)
+        end
+    end
 
+    holdJudgmentList = list
+end
+
+--NoteSkin list
+local noteskins = NOTESKIN:GetNoteSkinNames()
+NoteSkinList = {}
+local ind = 1
+local blacklist = {'arrowkun', 'arrowkun-notweens', 'cel2d', 'cel-cmd', 'cel-cmd-notweens', 'cel-glow2', 'cel-yuno', 'coin', 'controlcel', 'controlmetal', 'controlmetal2', 'couples-cmd', 'couplescontrol', 'de-default', 'divinentity', 'dunno', 'dunno2', 'justholds', 'metal2_dpad', 'metal-cmd', 'metal-cmdholds', 'metal-cmd-notweens', 'mindcode', 'minderror', 'mindgalaxykiss', 'mindkickmetal', 'mindnoshow', 'mindpressure', 'mindrockstarmetal', 'mindstarsmetal', 'mindtechmetal', 'pixel', 'proxynotes', 'shape', 'slow', 'solid_black', 'spikes2', 'splitter', 'spt'}
+
+for i, noteskin in ipairs(noteskins) do
+    local name = string.lower(noteskin)
+    local blacklisted = false
+    for _, blackName in ipairs(blacklist) do
+        if name == blackName then
+            blacklisted = true
+        end
+    end
+    if not blacklisted then
+        NoteSkinList[ind] = name
+        ind = ind+1
+    end
+end
+    
 -- Used with ThemeFiles function
 	themeDir = '_ThemeFiles'
 
@@ -127,7 +164,7 @@
 
 -- These will be the option rows available on the [nth] option screen. The 'NextScreen' row will be automatically added as long as there is more than 1 option screen.
 	playerOptions = {}
-	playerOptions[1] = { 'SpeedType','SpeedNumber','Mini','Perspective','NoteSkin','Turn','JudgmentFont','LifeBar','Compare','Rate' }
+	playerOptions[1] = { 'SpeedType','SpeedNumber','Mini','Perspective','NoteSkin','JudgmentFont','HoldJudgment','Turn','LifeBar','Compare','Rate' }
 	if FUCK_EXE and tonumber(GAMESTATE:GetVersionDate()) >= 20210420 then -- v4.2.0
 		playerOptions[2] = { 'MetaMods1','MetaMods2','MetaMods3','Turn','Accel','Scroll','Effect','Appearance','Handicap','InsertTaps','InsertOther','Hide','Ghost' }
 	else
@@ -152,7 +189,7 @@ function GetPref(str) return PREFSMAN:GetPreference(str) end
 function SetPref(str,val) return PREFSMAN:SetPreference(str,val) end
 function ThemeFile( file ) return THEME:GetPath( EC_GRAPHICS, '' , themeDir..'/'..file ) end
 function ThemeName() local str = string.sub(THEME:GetPath(2,'','_blank.png'),9) return string.sub(str,1,string.find(str,'/')-1) end
-function VocalizePath() return '/Themes/' .. tostring(Profile(0).Love and Profile(0).Love.Dir or 'Gloomy') .. '/Vocalize/' end   
+function VocalizePath() return '/Themes/' .. tostring(Profile(0).Love and Profile(0).Love.Dir or 'Gloomy') .. '/Vocalize/' end
 function IsType(a,t) return string.find(tostring(a),t) end
 function TableToString(t) local s = '' for i,v in ipairs(t) do s = s .. tostring(v) end return s end
 function GetStartScreen() SetPref("DelayedScreenLoad",false) if GetPref('BreakComboToGetItem') and GetInputType and GetInputType() == "" then return "ScreenArcadeStart" end return THEME:GetMetric('Common','FirstAttractScreen') end
@@ -196,7 +233,6 @@ end
 function CheckMod(pn,mod) return mod and GAMESTATE:PlayerIsUsingModifier(pn,mod) end
 function SummaryBranch() ForceSongAndSteps() if not scoreIndex then scoreIndex = 1 end if scoreIndex <= table.getn(AllScores) then return ScreenList('Summary') else scoreIndex = 1 return ScreenList('Ending') end end
 function Clock(val) local t = GlobalClock:GetSecsIntoEffect() if val then t = t - val end return t end
---function Clock(val) local t = 0 if val then t = t - val end return t end
 function MusicClock() return Screen():GetSecsIntoEffect() end
 
 --------------------------------
@@ -264,27 +300,31 @@ function JudgmentInit()
 		local mpn = math.mod(pn - 1, 2) + 1
 		local judgeIndex = ModCustom.JudgmentFont[mpn]
 		local judgeName = judgmentFontList[judgeIndex]
+        local holdIndex = ModCustom.HoldJudgment[mpn]
+		local holdName = holdJudgmentList[holdIndex]
 		if px then
-			px = px:GetChild('Judgment')
-			local pxc = px:GetChild('')
-			px:aux(mpn)
+            --Judgment font
+			local pj = px:GetChild('Judgment')
+			local pxc = pj:GetChild('')
+			pj:aux(mpn)
 			if judgeIndex ~= 1 then
 				pxc:Load( THEME:GetPath( EC_GRAPHICS, '', '_Judgments/'.. judgeName ))
-				-- special case for invisible judgment font
+                
+				-- special case for invisible judgment font START
 				if judgeName == 'Invisible' then
 					-- if selected, use every method possible to hide the judgment sprite in case a file loads an alternate judgment font
 					-- maybe a bit overkill 
-					for _, actor in ipairs{px, pxc} do
+					for _, actor in ipairs{pj, pxc} do
 						for i = 1, #invisibleSettings, 2 do
 							method = invisibleSettings[i]
 							value = invisibleSettings[i + 1]
-							if px[method] then
-								px[method](px, value)
+							if pj[method] then
+								pj[method](pj, value)
 							end
 						end
 					end
 					if FUCK_EXE then
-						for _, actor in ipairs{px, pxc} do
+						for _, actor in ipairs{pj, pxc} do
 							if actor.SetDrawFunction then
 								actor:SetDrawFunction(function() end)
 							end
@@ -293,8 +333,8 @@ function JudgmentInit()
 									for i = 1, #invisibleSettings, 2 do
 										method = invisibleSettings[i]
 										value = invisibleSettings[i + 1]
-										if px[method] then
-											px[method](px, value)
+										if pj[method] then
+											pj[method](pj, value)
 										end
 									end
 								end)
@@ -302,7 +342,20 @@ function JudgmentInit()
 						end
 					end
 				end
+                -- special case for invisible judgment font END
 			end
+            
+            --Hold judgment
+            if FUCK_EXE then
+                for col=0,15 do
+                    local ph = px:GetChild('HoldJudgmentCol'..col)
+                    local phc = ph:GetChild('')
+                    ph:aux(mpn)
+                    if holdIndex ~= 1 then
+                        phc:Load( THEME:GetPath( EC_GRAPHICS, '', '_HoldJudgments/'.. holdName ))
+                    end
+                end
+            end
 		end
 	end
 end
@@ -450,7 +503,7 @@ function UpdateMeasureText(pn)
 					str = math.floor((z[table.getn(z)][2] - z[table.getn(z)][1])/4) if str < 2 then str = '' end
 				end
 			end
-			if tonumber(str) and k and k[k[0]] and k[k[0]][1] <= GAMESTATE:GetSongBeat() then
+			if tonumber(str) and k and k[k[0]] and k[k[0]][1] <= GAMESTATE:GetSongBeat() and z[table.getn(z)] then
 				str = str .. '/' .. math.max(math.floor((k[k[0]][2] - z[table.getn(z)][1])/4),str) -- If current stream is longer than recorded, use current length.
 			end
 		end end
@@ -694,7 +747,7 @@ end
 function InitializeMods()
 	if GAMESTATE:GetEnv('Mods') then return end
 	ModsPlayer = { }
-	ModCustom = { LifeBar = {1,1}, JudgmentFont = {1,1}, Compare = {1,1}, Measure = {1,1} }
+	ModCustom = { LifeBar = {1,1}, JudgmentFont = {1,1}, HoldJudgment = {1,1}, Compare = {1,1}, Measure = {1,1} }
 	modRate = 1
 	CalculateSpeedMod()
 	ResetScores()
@@ -708,6 +761,7 @@ function LoadFromProfile()
 	for pn = 1,2 do if Player(pn) then local t = Profile(pn) if not t.Mods then t.Mods = {} end
 		for s,v in pairs(ModCustom) do v[pn] = tonumber(t.Mods[s]) or 1 end
 		for i,v in ipairs(judgmentFontList) do if t.Mods.JudgmentFont == v then ModCustom.JudgmentFont[pn] = i end end
+		for i,v in ipairs(holdJudgmentList) do if t.Mods.HoldJudgment == v then ModCustom.HoldJudgment[pn] = i end end
         if vocalize and Profile(pn).Voice then vocalize[pn] = Profile(pn).Voice end
 		LoadFloatFromProfile(pn,'Mini',t)
 		if t.Mods.Cover then ApplyMod('cover',pn) end
@@ -726,8 +780,9 @@ function SaveToProfile()
 	for pn = 1,2 do if Player(pn) then local t = Profile(pn)
 		if not t.Mods then t.Mods = {} end
 		for s,v in pairs(ModCustom) do t.Mods[s] = v[pn] end
-        if vocalize then Profile(pn).Voice = vocalize[pn] end
+		if vocalize then Profile(pn).Voice = vocalize[pn] end
 		t.Mods.JudgmentFont = judgmentFontList[ModCustom.JudgmentFont[pn]]
+        t.Mods.HoldJudgment = judgmentFontList[ModCustom.HoldJudgment[pn]]
 		t.Mods.Mini = OptionFromEvalPlayerOptions(pn,'mini')
 		GhostData(pn,'Compress')
 	end end
@@ -743,7 +798,15 @@ function OptionFromEvalPlayerOptions(pn,m)
 	return s
 end
 	
-function CapturePlayerMetric(self,str) if _G[str][1] or not Player(1) then _G[str][2] = self; self:aux(2) else _G[str][1] = self; self:aux(1) end end
+function CapturePlayerMetric(self,str)
+	if _G[str][1] or not Player(1) then
+		_G[str][2] = self;
+		self:aux(2)
+	else
+		_G[str][1] = self;
+		self:aux(1)
+	end
+end
 
 function SongInfo(self)
 	CapturePane()
@@ -967,8 +1030,8 @@ modRate = 1
 ModsPlayer = {}
 ModsMaster = {}
 ModsMaster.Perspective =	{ modlist = {'Overhead','Hallway','Distant','Incoming','Space'}, Select = 1 }
-ModsMaster.NoteSkin =		{ modlist = NOTESKIN:GetNoteSkinNames(), Select = 1 }
-ModsMaster.Turn =			{ modlist = {'Mirror','SoftShuffle','SmartBlender','Blender',}, default = 'no mirror,no left,no right,no shuffle,no supershuffle,no softshuffle, no spookyshuffle, no smartblender', mods = {'mirror','softshuffle','smartblender','supershuffle'} }
+ModsMaster.NoteSkin =		{ modlist = NoteSkinList, Select = 1 }
+ModsMaster.Turn =			{ modlist = {'Mirror','Left','Right','Shuffle','Blender'}, default = 'no mirror,no left,no right,no shuffle,no supershuffle', mods = {'mirror','left','right','shuffle','supershuffle'} }
 ModsMaster.Hide = 			{ modlist = {'Hide Targets','Hide Judgments','Hide Background'}, default ='no dark,no blind,no cover', mods = {'dark','blind','cover'} }
 ModsMaster.Accel =			{ modlist = {'Accel','Decel','Wave','Boomerang','Expand','Bump'}, default = 'no boost,no brake,no wave,no boomerang,no expand,no bumpy', mods = {'Boost','Brake','Wave','Boomerang','Expand','Bumpy'} }
 ModsMaster.Scroll = 		{ modlist = {'Reverse','Split','Alternate','Cross','Centered'}, default = 'no reverse,no split,no alternate,no cross,no centered' }
@@ -1012,6 +1075,7 @@ ModsMaster.Measure =		{ fnctn = 'MeasureOption', modlist = {-1,0,8,12,16,24,32} 
 ModsMaster.Compare =		{ fnctn = 'CompareOption' }
 ModsMaster.LifeBar =		{ fnctn = 'LifeBarOption' }
 ModsMaster.JudgmentFont =	{ fnctn = 'JudgmentOption' }
+ModsMaster.HoldJudgment =	{ fnctn = 'HoldJudgmentOption' }
 ModsMaster.Voice =			{ fnctn = 'VocalizeOption' }
 ModsMaster.Rate =			{ fnctn = 'RateMods' }
 ModsMaster.RateEdit =		{ fnctn = 'RateMods', arg = 'Edit' }
@@ -1331,6 +1395,7 @@ function CutOffTime()
 end
 
 function JudgmentOption() return CustomMod('Judgment Font','JudgmentFont',judgmentFontList) end
+function HoldJudgmentOption() return CustomMod('Hold Judgment','HoldJudgment',holdJudgmentList) end
 function LifeBarOption() return CustomMod('Life Bar Type','LifeBar',{'Normal','Surround'}) end
 function CompareOption()
 	local t = CustomMod('Compare Score','Compare',{ 'None' , 'Personal' , 'Machine' , 'Subtractive' })
@@ -1502,9 +1567,8 @@ function DifficultyListRow(self,k,t,pn)
 	local n = minFeet or (not minFeet and 0)
 	local z = feetBaseZoom or (not feetBaseZoo and 1)
 	local d = {}
-	
+
 	self:stopeffect()
-	
 	if Player(1) and listPointer[1] then
 		d[1] = k+listPointer[1]-listPointerY[1]
 	else
@@ -1525,7 +1589,7 @@ function DifficultyListRow(self,k,t,pn)
 			if t == 'difficulty' then if k - 1  < 5 then self:settext(string.upper(DifficultyToThemedString( k - 1 ))) else self:settext(s:GetDescription()) end self:diffuse(DifficultyColorRGB( k - 1 )) end
 			if t == 'meter' then self:settext(s:GetMeter()) self:diffuse(DifficultyColorRGB( k - 1 )) end
 			if t == 'feet' then self:zoomy(z) self:zoomx(math.min(s:GetMeter(),m)*z) self:customtexturerect(0,k/8,math.min(s:GetMeter(),m),(k+1)/8) end
-			if Song.GetUnlockMethod then
+            if Song.GetUnlockMethod then
 				if t and GAMESTATE:GetCurrentSong():GetUnlockMethod(s:GetDifficulty()) ~= '' then
 					self:glowshift() self:effectcolor1(1,.8,0,1) self:effectcolor2(1,.8,0,0) self:effectclock('bgm') self:effectperiod(1)
 					--Trace('fixed '..t)
@@ -1537,7 +1601,7 @@ function DifficultyListRow(self,k,t,pn)
 			if t == 'difficulty' then if k - 1 < 5 then self:settext(string.upper(DifficultyToThemedString( k - 1 ))) else self:settext('') end self:diffuse(DifficultyColorRGB()) end
 			if t == 'meter' then self:settext('') self:diffuse(DifficultyColorRGB( k - 1 )) end
 			if t == 'feet' then self:zoomy(z) self:zoomx(n*z) self:customtexturerect(0,0,n,1/8) end
-			self:stopeffect()
+            self:stopeffect()
 		end
 	else
 		if pn then s = d[pn]
@@ -1553,7 +1617,7 @@ function DifficultyListRow(self,k,t,pn)
 			if t == 'difficulty' then if s:GetDifficulty() < 5 then self:settext(string.upper(DifficultyToThemedString(s:GetDifficulty()))) else self:settext(s:GetDescription()) end self:diffuse(DifficultyColorRGB( s:GetDifficulty() )) end
 			if t == 'meter' then self:settext(s:GetMeter()) self:diffuse(DifficultyColorRGB( s:GetDifficulty() )) end
 			if t == 'feet' then self:zoomy(z) self:zoomx(math.min(s:GetMeter(),m)*z) self:customtexturerect(0,(s:GetDifficulty()+1)/8,math.min(s:GetMeter(),m),(s:GetDifficulty()+2)/8) end
-			if Song.GetUnlockMethod then
+            if Song.GetUnlockMethod then
 				if t and GAMESTATE:GetCurrentSong():GetUnlockMethod(s:GetDifficulty()) ~= '' then
 					self:glowshift() self:effectcolor1(1,.8,0,1) self:effectcolor2(1,.8,0,0) self:effectclock('bgm') self:effectperiod(1)
 					--Trace('nofixed '..t)
@@ -1565,13 +1629,13 @@ function DifficultyListRow(self,k,t,pn)
 			if t == 'difficulty' then self:settext('') end
 			if t == 'meter' then self:settext('') end
 			if t == 'feet' then self:zoom(0) end
-			self:stopeffect()
+            self:stopeffect()
 		end
 	end
 end
 
 function FixedDifficultyRows()
-	if not steps then return false end
+    if not steps then return false end
 	l = table.getn(steps)
 	if l > 5 then return false end
 	for i,v in ipairs(steps) do

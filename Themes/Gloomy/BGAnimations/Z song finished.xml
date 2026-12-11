@@ -1,0 +1,4 @@
+<ActorFrame><children>
+    # Delay the "CLEARED" animation in non-course mode by one second.
+    <Layer File="../_black" Condition="not GAMESTATE:IsCourseMode()" Command="diffusealpha,0;sleep,1"  />
+</children></ActorFrame>

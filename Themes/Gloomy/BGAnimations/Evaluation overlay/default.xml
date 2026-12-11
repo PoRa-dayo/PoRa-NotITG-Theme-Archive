@@ -5,7 +5,7 @@
 	<Layer File="@ThemeFile('Timmy.png')" Command="x,SCREEN_CENTER_X-22;y,164;zoom,0.45" />
     
     <!-- NotITG Offset Plot -->
-    <Layer File="OffsetPlot" InitCommand="%function(self)
+    <Layer File="../OffsetPlot" InitCommand="%function(self)
         if PlayModeName() == 'Rave' or PlayModeName() == 'Endless' then
             BX_CurCustomLife = {0.5, 0.5}
 			BX_DispCustomLife = {0.5, 0.5}

@@ -4,12 +4,17 @@ maxRows = 6
 JudgeY = 20
 judgeGraphWidth = 88
 judgeGraphHeight = 16
-judgmentFontList = { 'Gloomy' , 'Love' , 'Tactics', 'Chromatic', 'Deco', 'GrooveNights', 'FP', 'FtS' , 'ITG2' }
+if not FUCK_EXE then judgmentFontList = { 'Gloomy' , 'Love' , 'Tactics', 'Chromatic', 'Deco', 'GrooveNights', 'FP', 'FtS' , 'ITG2' } end
 voiceOption = true
 ShowAllInRow = true
 
-playerOptions[1] = { 'SpeedType','SpeedNumber','Mini','Perspective','NoteSkin','Turn','JudgmentFont','Voice','Rate' }
-playerOptions[2] = { 'Accel','Scroll','Effect','Appearance','Handicap','InsertTaps','InsertOther','Hide','Ghost','Compare','Measure','LifeBar' }
+if FUCK_EXE and tonumber(GAMESTATE:GetVersionDate()) >= 20210420 then -- v4.2.0
+    playerOptions[1] = { 'SpeedType','SpeedNumber','Mini','Perspective','NoteSkin','JudgmentFont','HoldJudgment','Turn','Voice','Rate' }
+    playerOptions[2] = { 'MetaMods1','MetaMods2','MetaMods3','Accel','Scroll','Effect','Appearance','Handicap','InsertTaps','InsertOther','Hide','Ghost','Compare','Measure','LifeBar' }
+else
+    playerOptions[1] = { 'SpeedType','SpeedNumber','Mini','Perspective','NoteSkin','JudgmentFont','Turn','Voice','Rate' }
+    playerOptions[2] = { 'Accel','Scroll','Effect','Appearance','Handicap','InsertTaps','InsertOther','Hide','Ghost','Compare','Measure','LifeBar' }
+end
 
 itemsLongRowP1X=SCREEN_CENTER_X-60
 itemsLongRowP2X=SCREEN_CENTER_X+140
