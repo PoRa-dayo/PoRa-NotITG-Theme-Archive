@@ -1,4 +1,9 @@
 <ActorFrame><children>
+    <ActorFrame InitCommand="%function()
+		local p = Profile(0)
+		if not p.Love then p.Love = {} end
+		p.Love.Dir = ThemeName()
+	end" />
 	<Layer Condition="voiceOption" File="@VocalizePath()..'Vocalize'" Command="%function(self) self:zoom(0) if not vocalize then vocalize = { 'None' , 'None' } end PREFSMAN:SetPreference('SoloSingle',false) end" />
 	<ActorFrame InitCommand="%function()
 		SetPref('EventMode',true)
