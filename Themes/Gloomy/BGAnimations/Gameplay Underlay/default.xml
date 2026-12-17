@@ -10,7 +10,7 @@
 	<Layer File="@ThemeFile('Tip.png')" Command="x,SCREEN_CENTER_X+13;y,87;zoom,0.4;blend,noeffect;zwrite,1" />
 	<Layer File="@ThemeFile('bloodstart.png')" Command="x,SCREEN_CENTER_X+1;y,43;ztest,1" />
 
-	<Layer Font="_heroCAPSBold" Text="" InitCommand="x,SCREEN_CENTER_X;y,5;zoom,0.6;diffuse,0,0,0,1;shadowlength,0" Command="%function(self) local s = GAMESTATE:GetCurrentSong():GetDisplayFullTitle() if string.len(s) > 29 then s = string.sub(s,0,26) .. '...' end self:settext(s) end" />
+	<Layer Font="_heroCAPSBold" Text="" InitCommand="x,SCREEN_CENTER_X;y,5;zoom,0.6;diffuse,0,0,0,1;shadowlength,0;maxwidth,492" Command="%function(self) local s = GAMESTATE:GetCurrentSong():GetDisplayFullTitle() if string.len(s) > 50 then s = string.sub(s,0,47) .. '...' end self:settext(s) end" />
 	<Layer Font="_num1" Text="BPM" InitCommand="x,SCREEN_CENTER_X;y,48;zoom,1.35;shadowlength,0;queuecommand,Update" UpdateCommand="%GameplayBPM" />
 
 	<Layer Font="_hero" Text="Rate Mod" InitCommand="x,SCREEN_CENTER_X;y,61;zoom,0.75;shadowlength,0" Command="%function(self) if modRate == 1 then self:settext('') else self:settext(string.format('%01.1f',modRate)..'x') end end" />
