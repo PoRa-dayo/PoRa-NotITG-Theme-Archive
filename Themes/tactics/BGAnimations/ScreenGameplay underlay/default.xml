@@ -21,6 +21,7 @@
     <Layer
 		Font="_ScreenEvaluation numbers"
 		Text=""
+        Condition="not GAMESTATE:PlayerUsingBothSides()"
 		InitCommand="%function(self) self:x(SCREEN_CENTER_X); self:y(SCREEN_TOP+113); self:zoom(1.2); self:zoomx(1.5); self:shadowlength(0) end"
 		OnCommand="queuecommand,Update"
 		UpdateCommand="%GameplayBPM"
