@@ -8,7 +8,17 @@
 	/>
 	<Layer Condition="GAMESTATE:IsPlayerEnabled(PLAYER_1)" Type="ActorFrame" Command="x,SCREEN_CENTER_X-175;y,66" ><children>
 		<Layer Font="_evie" Text="step artist" InitCommand="y,-27;x,31" Command="horizalign,right;shadowlength,0;diffuse,0,0,0,1;zoom,0.6;maxwidth,280" SongInfoMessageCommand="%function(self) local s = GAMESTATE:GetCurrentSteps(PLAYER_1) if s then self:settext(s:GetDescription()) else self:settext('') end end" />
-		<Layer Font="_num2" Text="difficulty" InitCommand="y,-52;x,32" Command="horizalign,right;shadowlength,0;zoom,0.64" SongInfoMessageCommand="%function(self) self:settext(Meter[1]) self:diffuse(DifficultyColorRGB(tonumber(Difficulty[1]))) end" />
+		<Layer Font="_num2" Text="difficulty" InitCommand="y,-52;x,32" Command="horizalign,right;shadowlength,0;zoom,0.64"
+            SongInfoMessageCommand="%function(self)
+                self:settext(Meter[1])
+                if not GAMESTATE:IsCourseMode() then
+                    self:diffuse(DifficultyColorRGB(tonumber(Difficulty[1])))
+                else
+                    local tr = GAMESTATE:GetCurrentTrail(PLAYER_1):GetDifficulty()
+                    self:diffuse(DifficultyColorRGB(tr))
+                end
+            end"
+        />
 
 		<Layer Font="_hero" Text="STEPS" InitCommand="y,0*PaneY" Command="%PaneLabel" />
 		<Layer Font="_hero" Text="JUMPS" InitCommand="y,1*PaneY" Command="%PaneLabel" />
@@ -25,16 +35,26 @@
 		<Layer Font="_num1" Text="rolls number" InitCommand="y,5*PaneY" Command="%PaneNumber" SongInfoMessageCommand="%function(self) self:settext(_G[paneItemList[6]][1]) end"/>
 
 		<Layer Font="_hero" Text="Your Record" Command="x,-12;y,287;shadowlength,0;zoom,0.55;diffuse,0,0,0,1" />
-		<Layer Font="_hero" Text="" Command="x,-12;y,321;shadowlength,0;zoom,0.55;diffuse,0,0,0,1" SongInfoMessageCommand="%function(self) local s = _G[paneItemList[9]][1] if s == THEME:GetMetric('PaneDisplay','EmptyMachineHighScoreName') or s == '?' then s = 'High Score' else s = s .. ' Record' end self:settext(s) end" />
+		<Layer Font="_hero" Text="" Command="x,-12;y,321;shadowlength,0;zoom,0.55;diffuse,0,0,0,1" SongInfoMessageCommand="%function(self) local s = _G[paneItemList[GAMESTATE:IsCourseMode() and 7 or 9]][1] if s == THEME:GetMetric('PaneDisplay','EmptyMachineHighScoreName') or s == '?' then s = 'High Score' else s = s .. ' Record' end self:settext(s) end" />
 
-		<Layer Font="_num2" Text="Card" Command="x,-12;y,301;shadowlength,0;zoom,0.36;diffuse,0,0,0,1" SongInfoMessageCommand="%function(self) local s = _G[paneItemList[8]][1] if tonumber(s) then s = string.format('%01.2f',s) end self:settext(s) end"/>
-		<Layer Font="_num2" Text="Machine" Command="x,-12;y,336;shadowlength,0;zoom,0.36;diffuse,0,0,0,1" SongInfoMessageCommand="%function(self) local s = _G[paneItemList[7]][1] if tonumber(s) then s = string.format('%01.2f',s) end self:settext(s) end"/>
+		<Layer Font="_num2" Text="Card" Command="x,-12;y,301;shadowlength,0;zoom,0.36;diffuse,0,0,0,1" SongInfoMessageCommand="%function(self) local s = _G[paneItemList[GAMESTATE:IsCourseMode() and 9 or 8]][1] s = string.gsub(s, '%%', '') if tonumber(s) then s = string.format('%01.2f',s) end self:settext(s) end"/>
+		<Layer Font="_num2" Text="Machine" Command="x,-12;y,336;shadowlength,0;zoom,0.36;diffuse,0,0,0,1" SongInfoMessageCommand="%function(self) local s = _G[paneItemList[GAMESTATE:IsCourseMode() and 8 or 7]][1] if tonumber(s) then s = string.format('%01.2f',s) end self:settext(s) end"/>
 
 	</children></Layer>
 	
 	<Layer Condition="GAMESTATE:IsPlayerEnabled(PLAYER_2)" Type="ActorFrame" Command="x,SCREEN_CENTER_X+186;y,66" ><children>
 		<Layer Font="_evie" Text="step artist" InitCommand="y,-27;x,-41" Command="horizalign,left;shadowlength,0;diffuse,0,0,0,1;zoom,0.6;maxwidth,280" SongInfoMessageCommand="%function(self) local s = GAMESTATE:GetCurrentSteps(PLAYER_2) if s then self:settext(s:GetDescription()) else self:settext('') end end" />
-		<Layer Font="_num2" Text="difficulty" InitCommand="y,-52;x,-39" Command="horizalign,left;shadowlength,0;zoom,0.64" SongInfoMessageCommand="%function(self) self:settext(Meter[2]) self:diffuse(DifficultyColorRGB(tonumber(Difficulty[2]))) end" />
+		<Layer Font="_num2" Text="difficulty" InitCommand="y,-52;x,-39" Command="horizalign,left;shadowlength,0;zoom,0.64"
+            SongInfoMessageCommand="%function(self)
+                self:settext(Meter[2])
+                if not GAMESTATE:IsCourseMode() then
+                    self:diffuse(DifficultyColorRGB(tonumber(Difficulty[2])))
+                else
+                    local tr = GAMESTATE:GetCurrentTrail(PLAYER_2):GetDifficulty()
+                    self:diffuse(DifficultyColorRGB(tr))
+                end
+            end"
+        />
 
 		<Layer Font="_hero" Text="STEPS" InitCommand="y,0*PaneY" Command="%PaneLabel" />
 		<Layer Font="_hero" Text="JUMPS" InitCommand="y,1*PaneY" Command="%PaneLabel" />
@@ -51,10 +71,10 @@
 		<Layer Font="_num1" Text="rolls number" InitCommand="y,5*PaneY" Command="%PaneNumber" SongInfoMessageCommand="%function(self) self:settext(_G[paneItemList[6]][2]) end"/>
 
 		<Layer Font="_hero" Text="Your Record" Command="x,4;y,287;shadowlength,0;zoom,0.55;diffuse,0,0,0,1" />
-		<Layer Font="_hero" Text="" Command="x,4;y,321;shadowlength,0;zoom,0.55;diffuse,0,0,0,1" SongInfoMessageCommand="%function(self) local s = _G[paneItemList[9]][2] if s == THEME:GetMetric('PaneDisplay','EmptyMachineHighScoreName') or s == '?' then s = 'High Score' else s = s .. ' Record' end self:settext(s) end" />
+		<Layer Font="_hero" Text="" Command="x,4;y,321;shadowlength,0;zoom,0.55;diffuse,0,0,0,1" SongInfoMessageCommand="%function(self) local s = _G[paneItemList[GAMESTATE:IsCourseMode() and 7 or 9]][2] if s == THEME:GetMetric('PaneDisplay','EmptyMachineHighScoreName') or s == '?' then s = 'High Score' else s = s .. ' Record' end self:settext(s) end" />
 
-		<Layer Font="_num2" Text="Card" Command="x,4;y,301;shadowlength,0;zoom,0.36;diffuse,0,0,0,1" SongInfoMessageCommand="%function(self) local s = _G[paneItemList[8]][2] if tonumber(s) then s = string.format('%01.2f',s) end self:settext(s) end"/>
-		<Layer Font="_num2" Text="Machine" Command="x,4;y,336;shadowlength,0;zoom,0.36;diffuse,0,0,0,1" SongInfoMessageCommand="%function(self) local s = _G[paneItemList[7]][2] if tonumber(s) then s = string.format('%01.2f',s) end self:settext(s) end"/>
+		<Layer Font="_num2" Text="Card" Command="x,4;y,301;shadowlength,0;zoom,0.36;diffuse,0,0,0,1" SongInfoMessageCommand="%function(self) local s = _G[paneItemList[GAMESTATE:IsCourseMode() and 9 or 8]][2] s = string.gsub(s, '%%', '') if tonumber(s) then s = string.format('%01.2f',s) end self:settext(s) end"/>
+		<Layer Font="_num2" Text="Machine" Command="x,4;y,336;shadowlength,0;zoom,0.36;diffuse,0,0,0,1" SongInfoMessageCommand="%function(self) local s = _G[paneItemList[GAMESTATE:IsCourseMode() and 8 or 7]][2] if tonumber(s) then s = string.format('%01.2f',s) end self:settext(s) end"/>
 
 	</children></Layer>
 </children></ActorFrame>
