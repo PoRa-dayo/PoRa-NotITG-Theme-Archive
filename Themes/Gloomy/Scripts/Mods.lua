@@ -305,16 +305,16 @@ function JudgmentInit()
 		if px then
             --Judgment font
 			local pj = px:GetChild('Judgment')
-			local pxc = pj:GetChild('')
-			pj:aux(mpn)
+			local pjc = pj:GetChild('')
+			pjc:aux(mpn)
 			if judgeIndex ~= 1 then
-				pxc:Load( THEME:GetPath( EC_GRAPHICS, '', '_Judgments/'.. judgeName ))
+				pjc:Load( THEME:GetPath( EC_GRAPHICS, '', '_Judgments/'.. judgeName ))
                 
 				-- special case for invisible judgment font START
 				if judgeName == 'Invisible' then
 					-- if selected, use every method possible to hide the judgment sprite in case a file loads an alternate judgment font
 					-- maybe a bit overkill 
-					for _, actor in ipairs{pj, pxc} do
+					for _, actor in ipairs{pj, pjc} do
 						for i = 1, #invisibleSettings, 2 do
 							method = invisibleSettings[i]
 							value = invisibleSettings[i + 1]
@@ -324,7 +324,7 @@ function JudgmentInit()
 						end
 					end
 					if FUCK_EXE then
-						for _, actor in ipairs{pj, pxc} do
+						for _, actor in ipairs{pj, pjc} do
 							if actor.SetDrawFunction then
 								actor:SetDrawFunction(function() end)
 							end
@@ -350,7 +350,7 @@ function JudgmentInit()
                 for col=0,15 do
                     local ph = px:GetChild('HoldJudgmentCol'..col)
                     local phc = ph:GetChild('')
-                    ph:aux(mpn)
+                    phc:aux(mpn)
                     if holdIndex ~= 1 then
                         phc:Load( THEME:GetPath( EC_GRAPHICS, '', '_HoldJudgments/'.. holdName ))
                     end
@@ -898,7 +898,8 @@ end
 
 function GetScore(pn)
 	
-	if EditMode or GAMESTATE:IsCourseMode() then return 0 end
+	--if EditMode or GAMESTATE:IsCourseMode() then return 0 end
+    if EditMode then return 0 end
 	
 	local s = 0
 	if Screen():GetChild('PercentP'..pn) then s = Screen():GetChild('PercentP'..pn):GetChild('PercentP'..pn):GetText() end

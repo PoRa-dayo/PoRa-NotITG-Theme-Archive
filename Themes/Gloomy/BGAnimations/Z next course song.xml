@@ -1,0 +1,42 @@
+<ActorFrame> <children>
+    --Z out
+    <Layer Type="Quad" OnCommand="hidden,1"
+    StartCommand="queuecommand,Audio"
+    AudioCommand="%function(self)
+        Sound('Common back')
+    end"/>
+	<Layer Type="Quad" InitCommand="diffuse,0,0,0,0;stretchto,SCREEN_LEFT,SCREEN_TOP,SCREEN_RIGHT,SCREEN_BOTTOM" StartCommand="sleep,0.6;diffuse,0,0,0,1;queuemessage,Black" FinishCommand="diffuse,0,0,0,0" />
+	<Layer Type="ActorFrame" Command="x,SCREEN_CENTER_X;y,SCREEN_CENTER_Y-30" StartCommand="%function() GLOOMYslashCount = 0 end" InitCommand="%function() GLOOMYslashCount = 0 function slash(self) self:zoom(1.4) self:zoomx(SCREEN_WIDTH/640*1.4) self:x(35*GLOOMYslashCount*(math.mod(GLOOMYslashCount,2)-0.5)) self:y(-60+65*(math.mod(GLOOMYslashCount+2,4))) self:rotationz(-15) self:rotationy(math.mod(180*GLOOMYslashCount,360)) self:sleep(GLOOMYslashCount*0.06) GLOOMYslashCount = GLOOMYslashCount + 1 self:queuecommand('Go') end end" ><children>
+		<Layer File="@ThemeFile('Claw mark.png')" StartCommand="%slash" InitCommand="cropbottom,1;cropright,1" GoCommand="linear,0.2;cropbottom,0;cropright,0" FinishCommand="cropbottom,1;cropright,1" />
+		<Layer File="@ThemeFile('Claw mark.png')" StartCommand="%slash" InitCommand="cropbottom,1;cropright,1" GoCommand="linear,0.2;cropbottom,0;cropright,0" FinishCommand="cropbottom,1;cropright,1" />
+		<Layer File="@ThemeFile('Claw mark.png')" StartCommand="%slash" InitCommand="cropbottom,1;cropright,1" GoCommand="linear,0.2;cropbottom,0;cropright,0" FinishCommand="cropbottom,1;cropright,1" />
+		<Layer File="@ThemeFile('Claw mark.png')" StartCommand="%slash" InitCommand="cropbottom,1;cropright,1" GoCommand="linear,0.2;cropbottom,0;cropright,0" FinishCommand="cropbottom,1;cropright,1" />
+		<Layer File="@ThemeFile('Claw mark.png')" StartCommand="%slash" InitCommand="cropbottom,1;cropright,1" GoCommand="linear,0.2;cropbottom,0;cropright,0" FinishCommand="cropbottom,1;cropright,1" />
+		<Layer File="@ThemeFile('Claw mark.png')" StartCommand="%slash" InitCommand="cropbottom,1;cropright,1" GoCommand="linear,0.2;cropbottom,0;cropright,0" FinishCommand="cropbottom,1;cropright,1" />
+		<Layer File="@ThemeFile('Claw mark.png')" StartCommand="%slash" InitCommand="cropbottom,1;cropright,1" GoCommand="linear,0.2;cropbottom,0;cropright,0" FinishCommand="cropbottom,1;cropright,1" />
+		<Layer File="@ThemeFile('Claw mark.png')" StartCommand="%slash" InitCommand="cropbottom,1;cropright,1" GoCommand="linear,0.2;cropbottom,0;cropright,0" FinishCommand="cropbottom,1;cropright,1" />
+		<Layer File="@ThemeFile('Claw mark.png')" StartCommand="%slash" InitCommand="cropbottom,1;cropright,1" GoCommand="linear,0.2;cropbottom,0;cropright,0" FinishCommand="cropbottom,1;cropright,1" />
+		<Layer File="@ThemeFile('Claw mark.png')" StartCommand="%slash" InitCommand="cropbottom,1;cropright,1" GoCommand="linear,0.2;cropbottom,0;cropright,0" FinishCommand="cropbottom,1;cropright,1" />
+	</children></Layer>
+    
+    --Z in
+    <Layer Type="Quad" OnCommand="hidden,1"
+    FinishCommand="queuecommand,Audio"
+    AudioCommand="%function(self)
+        Sound('Common transition')
+    end"/>
+    <Layer Type="ActorFrame" Command="x,SCREEN_CENTER_X;y,SCREEN_CENTER_Y-30" FinishCommand="%function() GLOOMYslashCount = 0 end" InitCommand="%function() GLOOMYslashCount = 0 function slash(self) self:zoom(1.4) self:zoomx(SCREEN_WIDTH/640*1.4) self:x(35*GLOOMYslashCount*(math.mod(GLOOMYslashCount,2)-0.5)) self:y(-60+65*(math.mod(GLOOMYslashCount+2,4))) self:rotationz(-15) self:rotationy(math.mod(180*GLOOMYslashCount,360)) self:sleep(GLOOMYslashCount*0.06) GLOOMYslashCount = GLOOMYslashCount + 1 self:queuecommand('Go') end end" ><children>
+		<Layer File="@ThemeFile('Claw mark.png')" FinishCommand="%slash" InitCommand="cropbottom,1;cropright,1;zwrite,1;blend,noeffect" GoCommand="linear,0.2;cropbottom,0;cropright,0;sleep,0.4;cropbottom,1;cropright,1" />
+		<Layer File="@ThemeFile('Claw mark.png')" FinishCommand="%slash" InitCommand="cropbottom,1;cropright,1;zwrite,1;blend,noeffect" GoCommand="linear,0.2;cropbottom,0;cropright,0;sleep,0.4;cropbottom,1;cropright,1" />
+		<Layer File="@ThemeFile('Claw mark.png')" FinishCommand="%slash" InitCommand="cropbottom,1;cropright,1;zwrite,1;blend,noeffect" GoCommand="linear,0.2;cropbottom,0;cropright,0;sleep,0.4;cropbottom,1;cropright,1" />
+		<Layer File="@ThemeFile('Claw mark.png')" FinishCommand="%slash" InitCommand="cropbottom,1;cropright,1;zwrite,1;blend,noeffect" GoCommand="linear,0.2;cropbottom,0;cropright,0;sleep,0.4;cropbottom,1;cropright,1" />
+		<Layer File="@ThemeFile('Claw mark.png')" FinishCommand="%slash" InitCommand="cropbottom,1;cropright,1;zwrite,1;blend,noeffect" GoCommand="linear,0.2;cropbottom,0;cropright,0;sleep,0.4;cropbottom,1;cropright,1" />
+		<Layer File="@ThemeFile('Claw mark.png')" FinishCommand="%slash" InitCommand="cropbottom,1;cropright,1;zwrite,1;blend,noeffect" GoCommand="linear,0.2;cropbottom,0;cropright,0;sleep,0.4;cropbottom,1;cropright,1" />
+		<Layer File="@ThemeFile('Claw mark.png')" FinishCommand="%slash" InitCommand="cropbottom,1;cropright,1;zwrite,1;blend,noeffect" GoCommand="linear,0.2;cropbottom,0;cropright,0;sleep,0.4;cropbottom,1;cropright,1" />
+		<Layer File="@ThemeFile('Claw mark.png')" FinishCommand="%slash" InitCommand="cropbottom,1;cropright,1;zwrite,1;blend,noeffect" GoCommand="linear,0.2;cropbottom,0;cropright,0;sleep,0.4;cropbottom,1;cropright,1" />
+		<Layer File="@ThemeFile('Claw mark.png')" FinishCommand="%slash" InitCommand="cropbottom,1;cropright,1;zwrite,1;blend,noeffect" GoCommand="linear,0.2;cropbottom,0;cropright,0;sleep,0.4;cropbottom,1;cropright,1" />
+		<Layer File="@ThemeFile('Claw mark.png')" FinishCommand="%slash" InitCommand="cropbottom,1;cropright,1;zwrite,1;blend,noeffect" GoCommand="linear,0.2;cropbottom,0;cropright,0;sleep,0.4;cropbottom,1;cropright,1" />
+	</children></Layer>
+    <Layer Type="Quad" InitCommand="ztest,1;stretchto,SCREEN_LEFT,SCREEN_TOP,SCREEN_RIGHT,SCREEN_BOTTOM;diffuse,0,0,0,0" FinishCommand="diffuse,0,0,0,1;sleep,0.6;diffuse,0,0,0,0" />
+
+</children> </ActorFrame>

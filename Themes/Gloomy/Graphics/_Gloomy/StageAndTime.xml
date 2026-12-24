@@ -3,7 +3,24 @@
 		Font="_anja" 
 		Text="Stage Text" 
 		InitCommand="x,SCREEN_CENTER_X-21;y,449;shadowlength,0;diffuse,0,0,0,1;horizalign,right" 
-		Command="%function(self) local str = 'SONG ' .. table.getn(AllScores)+1; self:settext(str) end" 
+        Command="%function(self) 
+            if not GAMESTATE:IsCourseMode() then
+                local str = 'SONG ' .. table.getn(AllScores)+1; self:settext(str)
+            else
+                local str = 'COURSE ' .. table.getn(AllScores)+1; self:settext(str)
+            end
+        end" 
+        CurrentSongChangedMessageCommand="playcommand,Update"
+        UpdateCommand="%function(self)
+            if GAMESTATE:IsCourseMode() then
+                local songind = GAMESTATE:GetCourseSongIndex()
+                if GAMESTATE:GetCurrentSong() and songind then
+                    self:settext('SONG '..songind+1)
+                else
+                    local str = 'COURSE ' .. table.getn(AllScores)+1; self:settext(str)
+                end
+            end
+        end"
 		P1FailCommand="diffuse,1,1,1,1" />
 	<Layer
 		Font="_num2" 

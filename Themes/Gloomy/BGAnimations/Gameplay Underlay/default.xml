@@ -10,17 +10,39 @@
 	<Layer File="@ThemeFile('Tip.png')" Command="x,SCREEN_CENTER_X+13;y,87;zoom,0.4;blend,noeffect;zwrite,1" />
 	<Layer File="@ThemeFile('bloodstart.png')" Command="x,SCREEN_CENTER_X+1;y,43;ztest,1" />
 
-	<Layer Font="_heroCAPSBold" Text="" InitCommand="x,SCREEN_CENTER_X;y,5;zoom,0.6;diffuse,0,0,0,1;shadowlength,0;maxwidth,492" Command="%function(self) local s = GAMESTATE:GetCurrentSong():GetDisplayFullTitle() if string.len(s) > 50 then s = string.sub(s,0,47) .. '...' end self:settext(s) end" />
-	<Layer Font="_num1" Text="BPM" InitCommand="x,SCREEN_CENTER_X;y,48;zoom,1.35;shadowlength,0;queuecommand,Update" UpdateCommand="%GameplayBPM" />
+	<Layer Font="_heroCAPSBold" Text="" InitCommand="x,SCREEN_CENTER_X;y,5;zoom,0.6;diffuse,0,0,0,1;shadowlength,0;maxwidth,492" Command="playcommand,Update" CurrentSongChangedMessageCommand="playcommand,Update" UpdateCommand="%function(self) local songg = GAMESTATE:GetCurrentSong() if songg then local s = songg:GetDisplayFullTitle() if string.len(s) > 50 then s = string.sub(s,0,47) .. '...' end self:settext(s) end end" />
+    <Layer Font="_num1" Text="BPM" InitCommand="x,SCREEN_CENTER_X;y,48;zoom,1.35;shadowlength,0;queuecommand,Update" UpdateCommand="%GameplayBPM" />
 
 	<Layer Font="_hero" Text="Rate Mod" InitCommand="x,SCREEN_CENTER_X;y,61;zoom,0.75;shadowlength,0" Command="%function(self) if modRate == 1 then self:settext('') else self:settext(string.format('%01.1f',modRate)..'x') end end" />
 	<Layer Type="ActorFrame" Condition="GAMESTATE:IsPlayerEnabled(PLAYER_1)" ><children>
 		<Layer Font="_num2" Text="ScoreP1" InitCommand="x,SCREEN_CENTER_X-95;y,34;shadowlength,0;zoom,0.86;horizalign,right" Command="queuecommand,Check" CheckCommand="%function(self) local score = GetScore(1) score = string.gsub(score,'%%','') self:settext(string.format('%01.2f',score)) if GAMESTATE:IsPlayerEnabled(PLAYER_2) then local score2 = GetScore(2); score2 = string.gsub(score2,'%%','') if score < score2 then self:diffuse(0.7,0.7,0.7,1) else self:diffuse(1,1,1,1) end end self:sleep(0.05) self:queuecommand('Check') end" />
-		<Layer Font="_num2" Text="DifficultyP1" InitCommand="x,SCREEN_CENTER_X-294;y,38;shadowlength,0;zoom,0.6" Command="%function(self) self:settext(Meter[1]) self:diffuse(DifficultyColorRGB(tonumber(Difficulty[1]))) end" />
+		<Layer Font="_num2" Text="DifficultyP1" Condition="not GAMESTATE:IsCourseMode()" InitCommand="x,SCREEN_CENTER_X-294;y,38;shadowlength,0;zoom,0.6" Command="%function(self) self:settext(Meter[1]) self:diffuse(DifficultyColorRGB(tonumber(Difficulty[1]))) end" />
+        <Layer Font="_num2" Text="DifficultyP1" Condition="GAMESTATE:IsCourseMode()" InitCommand="x,SCREEN_CENTER_X-294;y,38;shadowlength,0;zoom,0.6" CurrentStepsP1ChangedMessageCommand="playcommand,Update"
+            UpdateCommand="%function(self)
+                local st = GAMESTATE:GetCurrentSteps(PLAYER_1)
+                if st then
+                    self:settext(st:GetMeter())
+                    self:diffuse(DifficultyColorRGB(st:GetDifficulty()))
+                else
+                    self:settext('?')
+                end
+            end"
+        />
 	</children></Layer>
 	<Layer Type="ActorFrame" Condition="GAMESTATE:IsPlayerEnabled(PLAYER_2)" ><children>
 		<Layer Font="_num2" Text="ScoreP2" InitCommand="x,SCREEN_CENTER_X+262;y,34;shadowlength,0;zoom,0.86;horizalign,right" Command="queuecommand,Check" CheckCommand="%function(self) local score = GetScore(2) score = string.gsub(score,'%%','') self:settext(string.format('%01.2f',score)) if GAMESTATE:IsPlayerEnabled(PLAYER_1) then local score2 = GetScore(1); score2 = string.gsub(score2,'%%','') if score < score2 then self:diffuse(0.7,0.7,0.7,1) else self:diffuse(1,1,1,1) end end self:sleep(0.05) self:queuecommand('Check') end" />
-		<Layer Font="_num2" Text="DifficultyP2" InitCommand="x,SCREEN_CENTER_X+294;y,38;shadowlength,0;zoom,0.6" Command="%function(self) self:settext(Meter[2]) self:diffuse(DifficultyColorRGB(tonumber(Difficulty[2]))) end" />
+		<Layer Font="_num2" Text="DifficultyP2" Condition="not GAMESTATE:IsCourseMode()" InitCommand="x,SCREEN_CENTER_X+294;y,38;shadowlength,0;zoom,0.6" Command="%function(self) self:settext(Meter[2]) self:diffuse(DifficultyColorRGB(tonumber(Difficulty[2]))) end" />
+        <Layer Font="_num2" Text="DifficultyP2" Condition="GAMESTATE:IsCourseMode()" InitCommand="x,SCREEN_CENTER_X+294;y,38;shadowlength,0;zoom,0.6" CurrentStepsP2ChangedMessageCommand="playcommand,Update"
+            UpdateCommand="%function(self)
+                local st = GAMESTATE:GetCurrentSteps(PLAYER_2)
+                if st then
+                    self:settext(st:GetMeter())
+                    self:diffuse(DifficultyColorRGB(st:GetDifficulty()))
+                else
+                    self:settext('?')
+                end
+            end"
+        />
 	</children></Layer>
 	<Layer File="@ThemeFile('StageAndTime.xml')" Command="diffuse,1,1,1,1" />
     

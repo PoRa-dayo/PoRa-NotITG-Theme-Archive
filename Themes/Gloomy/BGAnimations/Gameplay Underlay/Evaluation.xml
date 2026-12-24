@@ -14,8 +14,8 @@
 	<Layer Condition="GAMESTATE:IsPlayerEnabled(PLAYER_1)" Type="ActorFrame" InitCommand="queuecommand,Check" CheckCommand="%function(self) if isDead[1] then self:playcommand('Failed') else self:sleep(0.1) self:queuecommand('Check') end end" ><children> 
 
 		<Layer Type="Quad" InitCommand="stretchto,SCREEN_CENTER_X,0,SCREEN_RIGHT,SCREEN_BOTTOM;diffuse,0.02,0.75,0.91,1" FailedCommand="diffuse,0,0,0,1" />
-		<Layer File="@ThemeFile('grass_back_passed.png')" InitCommand="x,SCREEN_CENTER_X;y,SCREEN_CENTER_Y-143;cropleft,0.5" FailedCommand="%function(self) self:Load(Gloomy('grass_back_failed.png')) end" />
-		<Layer File="@ThemeFile('grass_front_passed.png')" InitCommand="x,SCREEN_CENTER_X;y,SCREEN_CENTER_Y+34;cropleft,0.5" FailedCommand="%function(self) self:Load(Gloomy('grass_front_failed.png')) end" />
+		<Layer File="@ThemeFile('grass_back_passed.png')" InitCommand="x,SCREEN_CENTER_X;y,SCREEN_CENTER_Y-143;zoomtowidth,SCREEN_WIDTH+4;cropleft,0.5" FailedCommand="%function(self) self:Load(Gloomy('grass_back_failed.png')) end" />
+		<Layer File="@ThemeFile('grass_front_passed.png')" InitCommand="x,SCREEN_CENTER_X;y,SCREEN_CENTER_Y+34;zoomtowidth,SCREEN_WIDTH+4;cropleft,0.5" FailedCommand="%function(self) self:Load(Gloomy('grass_front_failed.png')) end" />
 
 		<Layer Font="_num2" Text="Percent Score" InitCommand="x,SCREEN_CENTER_X+132;y,224;shadowlength,0;zoom,0.92;queuecommand,Set" SetCommand="%function(self) self:settext(string.format('%01.2f',scoreSub[1])) self:sleep(0.05) self:queuecommand('Set') end" FailedCommand="diffuse,0,0,0,1" />
 		<Layer Type="ActorFrame" Command="x,SCREEN_CENTER_X+222;y,271" ><children>

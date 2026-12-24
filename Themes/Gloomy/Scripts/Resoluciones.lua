@@ -68,6 +68,11 @@ end
 -- holds the aspect ratio that the system will have once everything's set
 local temp_ratio = FloatToRatio( PREFSMAN:GetPreference("DisplayAspectRatio") )
 local temp_float = RatioToFloat( temp_ratio )
+-- !!!magic number
+GLOOMYRatioOrder = {}
+GLOOMYRatioOrder["4:3"] = 6
+GLOOMYRatioOrder["16:10"] = 7
+GLOOMYRatioOrder["16:9"] = 8
 
 -- This function only sets a temporary ratio for the other table to pick up on
 function LuaSetAspectRatio()	
@@ -92,6 +97,16 @@ function LuaSetAspectRatio()
 				if not fequ(ratio,temp_float) then
 					temp_ratio = Names[i]
 					temp_float = RatioToFloat( temp_ratio )
+                    
+                    -- !!!magic number
+                    for key,val in pairs(optionUnderlineSprite) do
+                        if val['Row'] and val['Row'] > 5 and val['Row'] < 9 then 
+                            for ind=1,3 do
+                                val[ind]:hidden(val['Row'] == GLOOMYRatioOrder[temp_ratio] and 0 or 1)
+                            end
+                        end
+                    end
+                    
 					MESSAGEMAN:Broadcast( "AspectRatioChanged" )
 					return
 				end

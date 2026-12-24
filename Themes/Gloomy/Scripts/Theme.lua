@@ -24,7 +24,7 @@ screenList.NameEntry = "TitleMenu"
 
 function GhostDataText(pn,check) 
 	if not GAMESTATE:GetCurrentSong() then 
-		return '',0 
+		return 'N/A',0 
 	elseif check ~= 0 and not PROFILEMAN:IsPersistentProfile( pn - 1 ) then 
 		return 'N/A',0 
 	elseif GhostData(pn,'Check',check) then 
