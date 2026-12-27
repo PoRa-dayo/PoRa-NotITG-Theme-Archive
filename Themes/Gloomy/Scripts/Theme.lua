@@ -51,3 +51,9 @@ TimedSet.Display = function(self,t,f)
 	self:settext(time)
 	
 end
+
+function EvaluationNextScreen()
+	if GAMESTATE:IsEventMode() then return "SelectMusic" end
+	if AllFailed() or IsFinalStage() then return SummaryBranch() end
+	return "SelectMusic"
+end
