@@ -5,7 +5,13 @@
 		InitCommand="x,SCREEN_CENTER_X-21;y,449;shadowlength,0;diffuse,0,0,0,1;horizalign,right" 
         Command="%function(self) 
             if not GAMESTATE:IsCourseMode() then
-                local str = 'SONG ' .. table.getn(AllScores)+1; self:settext(str)
+                local str = ''
+                if IsFinalStage() then
+                    str = 'FINAL SONG'
+                else
+                    str = 'SONG ' .. table.getn(AllScores)+1
+                end
+                self:settext(str)
             else
                 local str = 'COURSE ' .. table.getn(AllScores)+1; self:settext(str)
             end

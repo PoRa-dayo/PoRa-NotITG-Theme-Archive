@@ -6,8 +6,6 @@
 	end" />
 	<Layer Condition="voiceOption" File="@VocalizePath()..'Vocalize'" Command="%function(self) self:zoom(0) if not vocalize then vocalize = { 'None' , 'None' } end PREFSMAN:SetPreference('SoloSingle',false) end" />
 	<ActorFrame InitCommand="%function()
-		SetPref('EventMode',true)
-		SetPref('MenuTimer',false)
 		function BunnyFly(self) local s1 = self:getaux()+math.random()*math.pi/2 local s2 = math.pi-s1 self:x(SCREEN_CENTER_X+SCREEN_WIDTH*math.cos(s1)) self:y(SCREEN_CENTER_Y+SCREEN_HEIGHT*math.sin(s1)) self:rotationz(-s2*180/math.pi+134) self:linear(1) self:addx(SCREEN_WIDTH*2.5*math.cos(-s2)) self:addy(SCREEN_HEIGHT*2.5*math.sin(-s2)) self:aux(math.mod(s1-s2,2*math.pi)) self:queuecommand('SetWait') end 
 		function BunnyFall(self) self:y(-200) self:x(math.random()*SCREEN_WIDTH) self:linear(2.1) self:addx((math.random()-0.5)*1000) self:y(SCREEN_HEIGHT*1.2+150) self:queuecommand('SetWait') end 
 		function Twinkle(self) local z = self:GetZoom() self:linear(0.1) self:zoom(z*1.3) self:linear(0.1) self:zoom(z) self:queuecommand('SetWait') end
