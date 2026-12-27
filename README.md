@@ -650,6 +650,37 @@ An old tech and space-y DDR SuperNova-inspired theme, ported to NotITG.
 <img width="200" alt="NotITG-v4 9 1_nzAUj3fZU3" src="https://github.com/user-attachments/assets/5c18b6f8-6339-4f2a-80f1-dd629a1579b5" />
 
 
+# IN THE GROOVE: GLOOMY
+A simple deceptively cute-looking theme with bloody undertones, based on the Gloomy the Naughty Grizzly (Gloomy Bear) series created by Mori Chack. The theme was used for the Bearpocalypse 3 tournament.
+
+## Credits:
+-Original theme by Mad Matt, no longer maintained. Optimized for NotITG 4.9.1 by PoRa.
+
+## Changelogs:
+-Added "Play Mods" (takes you to 2P Regular immediately), "Edit Charts", Doubles Mode and Marathon Mode.\
+-Added custom window icon.\
+-Added a bunch of BGM and sound effects, some taken directly from various official Gloomy the Naughty Grizzly media.\
+-Fixed the issue that made the speedmod set at setdefault in modfiles get overwritten by player's speedmod.\
+-Added more system options for home use, including "Play Mode Type" from the original Simply Love to work with "Play Timer".\
+-Event Mode and Menu Timer can now be freely toggled on or off.\
+-Made noteskins use the entire NoteSkins folder, judgment fonts use the _Judgments folder, added Hold Judgment customizations.\
+-Mods now affect players 1-8.\
+-Added NotITG MetaMods.\
+-Added M speedmod.\
+-Added fullscreen/windowed, aspect ratio and resolution options.\
+-Theme fonts can now display more characters, including some Japanese characters.\
+-Since the detailed scores it uses is already similar to the 17-tier one, I also changed the score threshold in metrics.ini to a 17-tier one for consistency across themes.\
+-An icon of Gloomy now shows up in the song selection screen on whatever song you failed.\
+-Stitch.lua is implemented, alongside FailOverlays and the in-game console.\
+-Added step artist display in song selection screen.\
+-Added offset plot and spellcard viewer in results screen.
+
+<img width="200" alt="NotITG-v4 9 1_ijAmfgml6R" src="https://github.com/user-attachments/assets/69e2c8f8-d5ce-4753-b640-a659afc0437a" />
+<img width="200" alt="NotITG-v4 9 1_zfvftkkFsI" src="https://github.com/user-attachments/assets/986cd1c1-4ed0-43e5-a0f2-0d6115007052" />
+<img width="200" alt="NotITG-v4 9 1_DMol1eEr8U" src="https://github.com/user-attachments/assets/62c204dc-962e-4aee-bcb3-de8c4151a3fe" />
+<img width="200" alt="NotITG-v4 9 1_kFnHuHyiK5" src="https://github.com/user-attachments/assets/0409b74b-9e48-4d36-872c-0667e859deea" />
+<img width="200" alt="NotITG-v4 9 1_cXLxkAr1qH" src="https://github.com/user-attachments/assets/6d8cd71c-8571-4a49-b09c-912d61b9eb13" />
+
 # STEPMANIA 3.95 DEFAULT THEME
 These ***themes*** are ***Pissing*** me off...\
 I'm the original &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;***Stepmania***
