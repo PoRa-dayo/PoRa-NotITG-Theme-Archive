@@ -248,7 +248,7 @@ function Gameplay(self) EditMode = false; JudgmentInit() SurroundLife() Danger.T
 function EvaluationInit(self) TimedSet.Class = 2; RevertHideBG() RevertRateAdjust() self:queuecommand('FirstUpdate') end
 function Evaluation() CaptureJudgment() AddScoreToListFromEval() ApplyHideBG() SaveToProfile() end
 
-function ScreenEditInit(self) InitializeMods() holdJudgments = {} JudgmentInit() optionIndex = 'Edit' GameplayInit(self) end
+function ScreenEditInit(self) InitializeMods() holdJudgments = {} JudgmentInit() optionIndex = 'Edit' GhostDataCache = { } GameplayInit(self) end
 function ScreenEdit() EditMode = true; end
 
 ---------------------------------------
@@ -391,7 +391,7 @@ function HoldCommand(self,n) TrackJudgment(self,n) HoldTween(self) end
 
 function TrackJudgment(self,j,p)
 	local pn = p or math.max(self:getaux(),1)
-	if pn > 2 then return end
+	if pn > 2 or GAMESTATE:IsEditMode() then return end
 	
 	judge[pn].Score = GetScore(pn)
 	judge[pn][j] = judge[pn][j] + 1

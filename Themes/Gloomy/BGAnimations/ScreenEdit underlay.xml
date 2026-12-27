@@ -1,0 +1,32 @@
+<ActorFrame>
+	<children>
+		<BitmapText 
+			Font="_asap"
+			OnCommand="zoom,0.5;shadowlength,1;maxwidth,184;horizalign,left;x,SCREEN_LEFT+20;y,SCREEN_TOP+105;PlayCommand,Refresh"
+			RefreshCommand="%function(self) self:settext(GetEditStepsText()) self:sleep(0.5); self:queuecommand('Refresh') end" 
+		/>
+        <Layer
+            File="@GetBanner(GAMESTATE:GetCurrentSong())"
+            InitCommand="scaletoclipped,175,70;x,SCREEN_LEFT+90;y,SCREEN_CENTER_Y-170;queuecommand,Update" 
+            UpdateCommand="%function(self)
+				if FUCK_EXE then
+					self:visible(PREFSMAN:GetPreference('EditorShowSongTitle') and 1 or 0)
+				else
+					self:hidden(stitch('config').EditorShowSongTitle and 0 or 1)
+				end
+				
+				self:sleep(.1)
+				self:queuecommand('Update')
+				
+			end"
+        />
+		<BitmapText
+			Text="Press [ESC]::for Edit Menu::::Press [F1]::for Help Menu::::Press [ENTER]::for Area Menu"
+			Font="_asap"
+			InitCommand="ShadowLength,1;zoom,0.5;horizalign,left;x,SCREEN_LEFT+20;y,SCREEN_CENTER_Y"
+			OnCommand=""
+			OffCommand=""
+		/>
+		<ActorFrame Command="%ScreenEditInit" FirstUpdateCommand="%ScreenEdit" />
+	</children>
+</ActorFrame>
