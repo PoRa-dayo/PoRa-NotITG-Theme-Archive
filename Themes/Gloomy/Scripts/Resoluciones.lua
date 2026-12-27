@@ -70,9 +70,9 @@ local temp_ratio = FloatToRatio( PREFSMAN:GetPreference("DisplayAspectRatio") )
 local temp_float = RatioToFloat( temp_ratio )
 -- !!!magic number
 GLOOMYRatioOrder = {}
-GLOOMYRatioOrder["4:3"] = 6
-GLOOMYRatioOrder["16:10"] = 7
-GLOOMYRatioOrder["16:9"] = 8
+GLOOMYRatioOrder["4:3"] = 7
+GLOOMYRatioOrder["16:10"] = 8
+GLOOMYRatioOrder["16:9"] = 9
 
 -- This function only sets a temporary ratio for the other table to pick up on
 function LuaSetAspectRatio()	
@@ -100,7 +100,7 @@ function LuaSetAspectRatio()
                     
                     -- !!!magic number
                     for key,val in pairs(optionUnderlineSprite) do
-                        if val['Row'] and val['Row'] > 5 and val['Row'] < 9 then 
+                        if val['Row'] and val['Row'] > 6 and val['Row'] < 10 then 
                             for ind=1,3 do
                                 val[ind]:hidden(val['Row'] == GLOOMYRatioOrder[temp_ratio] and 0 or 1)
                             end

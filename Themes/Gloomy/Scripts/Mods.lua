@@ -1788,8 +1788,8 @@ end
 TimedSet.Timer = function(self)
 
 	TimedSet.Display(self)
---[[
-	if not GetPref('EventMode') then
+
+	if not GetPref('EventMode') and TimedSet.End then
 
 		local time = -Clock( TimedSet.End )
 
@@ -1821,7 +1821,7 @@ TimedSet.Timer = function(self)
 		end
 
 	end
-]]
+
 	self:sleep(1)
 	self:queuecommand('Timer')
 	
