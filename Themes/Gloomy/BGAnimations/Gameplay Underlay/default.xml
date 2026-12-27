@@ -1,8 +1,8 @@
 <ActorFrame><children>
 	<Layer Condition="false" File="Evaluation.xml" />
 	<ActorFrame Command="%GameplayInit" FirstUpdateCommand="%Gameplay" UpdateCommand="%GameplayUpdate"/>
-	<Layer Condition="GAMESTATE:IsPlayerEnabled(PLAYER_1) and ModCustom.LifeBar[pn] == 1" File="@ThemeFile('lifeframe.png')" Command="x,SCREEN_CENTER_X-235;y,10" />
-	<Layer Condition="GAMESTATE:IsPlayerEnabled(PLAYER_2) and ModCustom.LifeBar[pn] == 1" File="@ThemeFile('lifeframe.png')" Command="x,SCREEN_CENTER_X+235;y,10" />
+	<Layer Condition="GAMESTATE:IsPlayerEnabled(PLAYER_1) and ModCustom.LifeBar[1] == 1" File="@ThemeFile('lifeframe.png')" Command="x,SCREEN_CENTER_X-235;y,10" />
+	<Layer Condition="GAMESTATE:IsPlayerEnabled(PLAYER_2) and ModCustom.LifeBar[2] == 1" File="@ThemeFile('lifeframe.png')" Command="x,SCREEN_CENTER_X+235;y,10" />
 	<Layer Type="SongMeterDisplay" StreamWidth="200" StreamPath="../../Graphics/_Gloomy/white.png" Command="x,SCREEN_CENTER_X-25;rotationz,90;y,164;zoom,0.8;diffuse,0.86,0.09,0.09,1" > <Tip File="@ThemeFile('Tip.png')" Command="cropleft,0.5" /></Layer>
 	<Layer Type="SongMeterDisplay" StreamWidth="440" StreamPath="../../Graphics/_Gloomy/white.png" Command="x,SCREEN_CENTER_X+1;rotationz,90;y,284;zoom,0.9;diffuse,0.86,0.09,0.09,1" > <Tip File="@ThemeFile('Tip.png')" Command="cropleft,0.5" /></Layer>
 	<Layer Type="SongMeterDisplay" StreamWidth="500" StreamPath="../../Graphics/_Gloomy/white.png" Command="x,SCREEN_CENTER_X+24;rotationz,90;y,235;zoom,0.6;diffuse,0.86,0.09,0.09,1" > <Tip File="@ThemeFile('Tip.png')" Command="cropleft,0.5" /></Layer>
